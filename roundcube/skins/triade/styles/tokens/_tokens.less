@@ -5,25 +5,46 @@
  * As skins de identidade (triade_gobpb, triade_tern, triade_danaus) redefinem
  * apenas estes tokens em styles/_brand.less - nada mais precisa ser duplicado.
  *
- * ATENÇÃO: valores PROVISÓRIOS de laboratório. Substituir pelos valores do
+ * ATENÇÃO: cores PROVISÓRIAS de laboratório. Substituir pelos valores do
  * manual de marca oficial de cada cliente quando disponíveis.
  */
 
 // Identificação
 @triade-brand-id:              "triade";
 
-// Cores de marca
-@triade-color-primary:         #3346a8;   // ações, links, seleção
-@triade-color-primary-strong:  #24306b;   // menu lateral (taskmenu)
-@triade-color-accent:          #12a594;   // faixa de identidade, destaques
+// Cores de marca (as únicas que uma identidade precisa definir).
+// TRIADE: extraídas do logotipo e do fundo oficiais (brand-assets/triade).
+@triade-color-primary:         #0f2f80;   // ações, links, seleção, foco (azul do fundo oficial)
+@triade-color-primary-strong:  #001530;   // azul-marinho do logotipo: menu lateral e parede
+@triade-color-accent:          #f7a701;   // dourado do símbolo
+
+// Rampa neutra derivada da cor forte da marca (nenhum cinza solto).
+// Os passos são fixos; a matiz vem de cada identidade automaticamente.
+@triade-n-0:                   #ffffff;
+@triade-n-50:                  mix(@triade-color-primary-strong, #ffffff, 4%);
+@triade-n-100:                 mix(@triade-color-primary-strong, #ffffff, 8%);
+@triade-n-200:                 mix(@triade-color-primary-strong, #ffffff, 16%);
+@triade-n-300:                 mix(@triade-color-primary-strong, #ffffff, 28%);
+@triade-n-500:                 mix(@triade-color-primary-strong, #3a3d45, 30%);
+@triade-n-700:                 mix(@triade-color-primary-strong, #23252b, 22%);
+@triade-n-900:                 mix(@triade-color-primary-strong, #111216, 18%);
 
 // Superfícies
-@triade-color-login-bg:        #eef1f8;
-@triade-color-brand-bar:       @triade-color-accent;
-@triade-brand-bar-height:      4px;
+@triade-color-login-bg:        @triade-n-0;           // balcão (lado do formulário)
+@triade-color-wall:            @triade-color-primary-strong;
+@triade-wall-image:            url("../../images/login-fundo.webp"); // metade esquerda do login
+@triade-color-wall-ink:        #ffffff;
+@triade-color-wall-ink-soft:   mix(#ffffff, @triade-color-wall, 78%);
+@triade-color-wall-rule:       mix(#ffffff, @triade-color-wall, 22%);
 
-// Tipografia (Roboto vem do Elastic; trocar aqui quando houver fonte própria)
-@triade-font-family:           Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+// Estado de erro (contraste AA sobre branco)
+@triade-color-danger:          #b3261e;
+@triade-color-danger-bg:       mix(@triade-color-danger, #ffffff, 7%);
+@triade-color-danger-border:   mix(@triade-color-danger, #ffffff, 35%);
 
-// Forma
-@triade-radius:                .3rem;
+// Tipografia: Atkinson Hyperlegible Next (SIL OFL), escolhida por legibilidade
+// (requisito de acessibilidade). Trocar aqui quando o manual de marca definir outra.
+@triade-font-family:           "Atkinson Hyperlegible Next", Roboto, "Segoe UI", system-ui, sans-serif;
+
+// Forma e espaçamento do login
+@triade-radius:                .375rem;

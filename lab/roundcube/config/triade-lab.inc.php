@@ -56,3 +56,4 @@ $config['password_driver'] = 'sql';
 $config['password_db_dsn'] = '';
 $config['password_query'] = 'SELECT 1 FROM DUAL WHERE 1 = 0';
 $config['password_minimum_length'] = 12;
+

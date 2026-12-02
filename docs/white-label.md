@@ -26,9 +26,18 @@ conflito com a skin `gobpb` já existente na produção de referência.
 | Logo reduzido (menu lateral) | `images/logo-small.svg` + `skin_logo["*"]` | |
 | Favicon | `images/favicon.svg` + `skin_logo["[favicon]"]` | |
 | Nome do produto (título da página) | `meta.json > config.product_name` | |
-| Título/subtítulo da tela de login | `config.triade_login_title` / `triade_login_subtitle` | |
+| Marca na parede do login (texto) | `config.triade_wall_mark` | nome em escala arquitetônica |
+| Marca na parede do login (imagem) | `config.triade_wall_logo` | opcional: versão clara do logo, caminho `skins/<skin>/images/...` |
+| Frase sob a marca | `config.triade_login_subtitle` | |
+| Logo do login no modo escuro | `images/logo-dark.svg` + `skin_logo["login[dark]"]` | placeholder |
 | Suporte (e-mail/telefone) | `config.triade_support_email` / `triade_support_phone` | `support_url` também é suportado |
 | Cor da barra do navegador móvel | `meta.json > meta.theme-color` | |
+
+Comunicado da tela de login (`triade_login_notice_title`, `_text`, `_url`,
+`_label`) é conteúdo da implantação, não da skin: defina no arquivo de
+configuração do cliente (no lab: `lab/roundcube/config/triade-lab.inc.php`).
+Textos fixos da interface (título "Entrar na sua conta", rótulos do diretório,
+"E-mail") ficam em `triade/localization/<idioma>.inc`.
 
 Chaves em `meta.json > config` são aplicadas pelo Roundcube como configuração
 e adicionadas a `dont_override` enquanto a skin estiver ativa.

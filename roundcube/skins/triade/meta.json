@@ -4,20 +4,19 @@
 	"license": "Creative Commons Attribution-ShareAlike",
 	"license-url": "http://creativecommons.org/licenses/by-sa/3.0/",
 	"extends": "elastic",
+	"localization": true,
 	"config": {
 		"triade_brand": "triade",
-		"triade_login_title": "TRIADE Webmail",
-		"triade_login_subtitle": "Acesse sua caixa de correio corporativa",
-		"triade_support_email": "suporte@triade.test",
-		"triade_support_phone": "(00) 0000-0000",
+		"triade_wall_mark": "",
 		"skin_logo": {
-			"login": "skins/triade/images/logo.svg",
-			"*": "skins/triade/images/logo-small.svg",
-			"[favicon]": "skins/triade/images/favicon.svg"
+			"login": "skins/triade/images/triade-logotipo.webp",
+			"login[dark]": "skins/triade/images/triade-logotipo-negativo.webp",
+			"*": "skins/triade/images/triade-simbolo-quadrado.webp",
+			"[favicon]": "skins/triade/images/favicon.png"
 		}
 	},
 	"meta": {
-		"theme-color": "#24306b",
-		"msapplication-navbutton-color": "#24306b"
+		"theme-color": "#001530",
+		"msapplication-navbutton-color": "#001530"
 	}
 }

@@ -33,11 +33,15 @@ const BRANDS = [
   { skin: 'triade_danaus', brand: 'danaus', title: 'Webmail DANAUS', menu: 'rgb(90, 42, 14)' },
 ];
 
-test.describe.configure({ mode: 'serial' });
+test.describe.configure({ mode: 'serial', timeout: 120_000 }); // troca de skin recarrega a página: é lenta
 
 test.describe('Arquitetura white-label (skins de identidade herdando triade)', () => {
   test('arquivos de identidade servidos para todas as marcas', async ({ request }) => {
-    for (const s of ['triade', ...BRANDS.map((b) => b.skin)]) {
+    for (const f of ['styles/styles.min.css', 'images/triade-logotipo.webp', 'images/triade-logotipo-negativo.webp', 'images/triade-simbolo-quadrado.webp', 'images/favicon.png', 'images/login-fundo.webp']) {
+      const r = await request.get(`/skins/triade/${f}`);
+      expect(r.status(), `triade/${f}`).toBe(200);
+    }
+    for (const s of BRANDS.map((b) => b.skin)) {
       for (const f of ['styles/styles.min.css', 'images/logo.svg', 'images/logo-small.svg', 'images/favicon.svg']) {
         const r = await request.get(`/skins/${s}/${f}`);
         expect(r.status(), `${s}/${f}`).toBe(200);

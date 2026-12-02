@@ -20,12 +20,13 @@ triade/
 │   ├── embed.less, print.less
 │   ├── tokens/_tokens.less   # design tokens (fonte única de cores/tipografia/forma)
 │   ├── tokens/_elastic-map.less  # tokens -> variáveis do Elastic
-│   ├── components/           # regras próprias (camada fina)
+│   ├── components/           # _typography, _identity, _login (tela "recepção")
 │   └── *.css, *.min.css      # GERADOS por scripts/build.ps1 (não editar)
-├── js/triade.js              # JavaScript complementar
-├── images/                   # logo.svg, logo-small.svg, favicon.svg (placeholders)
+├── localization/             # textos da skin (pt_BR, en_US): título do login, rótulos
+├── js/triade.js              # JavaScript complementar (rótulo "E-mail" no login)
+├── images/                   # logo.svg, logo-dark.svg, logo-small.svg, favicon.svg (placeholders)
 │   └── icons/                # ícones próprios (futuro)
-└── fonts/                    # tipografia própria (futuro)
+└── fonts/                    # Atkinson Hyperlegible Next (OFL), self-hosted
 ```
 
 Compilação: `scripts/build.ps1` (gera `styles.css` **e** `styles.min.css`).

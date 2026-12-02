@@ -11,7 +11,7 @@ test('plugin password renderiza sob a skin TRIADE', async ({ page }) => {
   await expect(page.locator('input[name="_confpasswd"]')).toBeVisible();
   // botão principal herda a cor primária TRIADE
   const bg = await page.locator('.formbuttons button.mainaction, button.submit').first().evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(bg).toBe('rgb(51, 70, 168)');
+  expect(bg).toBe('rgb(15, 47, 128)');
   expect(await page.locator('link[href*="styles.min.css"]').getAttribute('href')).toContain('skins/triade/');
   await shot(page, '09-plugin-password');
 });

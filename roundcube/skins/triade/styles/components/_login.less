@@ -1,0 +1,507 @@
+/**
+ * Tela de login "recepção": parede de marca (metade esquerda, imagem ou cor da
+ * identidade, sem cantos) + balcão (metade direita).
+ * Template: templates/login.html (balcão primeiro no HTML; a grade inverte).
+ * Tudo vem dos tokens; identidades não mexem aqui.
+ *
+ * Escala de espaço (múltiplos de 4px): 8 · 12 · 16 · 20 · 24 · 32 · 40 · 56.
+ */
+
+.task-login #layout {
+    background-color: @triade-color-login-bg;
+}
+
+.task-login #layout-content.triade-login {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); // 50% / 50%
+    grid-template-areas: "wall desk";
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    text-align: left;
+    background-color: @triade-color-login-bg;
+    overflow-y: auto;
+}
+
+/*** Parede de marca ***/
+
+.triade-wall {
+    grid-area: wall;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    min-height: 100%;
+    padding: 3.5rem;
+    background: @triade-color-wall @triade-wall-image center / cover no-repeat;
+    color: @triade-color-wall-ink;
+
+    ::selection {
+        background-color: @triade-color-wall-ink;
+        color: @triade-color-wall;
+    }
+}
+
+// Marca no alto da parede; comunicado e diretório assentam na base.
+.triade-wall-identity {
+    flex: 1 0 auto;
+}
+
+.triade-wall-mark {
+    width: max-content; // triade.js mede a largura para ajustar o letreiro à parede
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(3.5rem, 6.4vw, 6rem); // tamanho sem JavaScript
+    font-weight: 800;
+    line-height: .9;
+    letter-spacing: -.03em;
+    overflow-wrap: normal;
+    text-wrap: balance;
+
+    &.is-fitted {
+        max-width: none;
+    }
+}
+
+.triade-wall-logo {
+    display: block;
+    max-width: 22rem;
+    max-height: 8rem;
+}
+
+.triade-wall-tagline {
+    margin: 1.25rem 0 0;
+    font-size: 1.25rem;
+    color: @triade-color-wall-ink-soft;
+}
+
+.triade-wall-notice {
+    max-width: 32rem;
+}
+
+.triade-wall-notice-title {
+    margin: 0 0 .5rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: inherit;
+}
+
+.triade-wall-notice-text {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: @triade-color-wall-ink-soft;
+}
+
+.triade-wall-notice-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 1.25rem;
+    padding: 0 1.25rem;
+    border: 1px solid @triade-color-wall-rule;
+    border-radius: @triade-radius;
+    background-color: darken(@triade-color-wall, 7%);
+    color: @triade-color-wall-ink;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s cubic-bezier(.16, 1, .3, 1);
+
+    &:hover,
+    &:focus {
+        background-color: darken(@triade-color-wall, 13%);
+        color: @triade-color-wall-ink;
+        text-decoration: none;
+    }
+}
+
+.triade-wall-directory {
+    margin: 0;
+    border-top: 1px solid @triade-color-wall-rule;
+}
+
+.triade-wall-row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: center;
+    min-height: 3rem;
+    border-bottom: 1px solid @triade-color-wall-rule;
+
+    dt {
+        font-size: .9375rem;
+        font-weight: 400;
+        color: @triade-color-wall-ink-soft;
+    }
+
+    dd {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        overflow-wrap: anywhere; // e-mails longos quebram em vez de vazar
+    }
+
+    a {
+        color: @triade-color-wall-ink;
+        text-decoration: underline;
+        text-decoration-color: @triade-color-wall-rule;
+        text-underline-offset: .2em;
+
+        &:hover {
+            text-decoration-color: @triade-color-wall-ink;
+        }
+    }
+}
+
+.triade-wall a:focus-visible {
+    outline: 2px solid @triade-color-wall-ink;
+    outline-offset: 3px;
+}
+
+/*** Balcão (formulário) ***/
+
+.triade-desk {
+    grid-area: desk;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+}
+
+.triade-desk-inner {
+    width: 100%;
+    max-width: 25rem;
+}
+
+.task-login .triade-desk #logo {
+    position: static;
+    top: auto;
+    display: block;
+    max-width: 15rem;
+    max-height: 4rem;
+    margin: 0 0 3.5rem;
+}
+
+.triade-desk-title {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -.015em;
+    color: @triade-n-900;
+}
+
+.triade-desk-lead {
+    margin: .5rem 0 2.5rem;
+    font-size: 1.0625rem;
+    color: @triade-n-500;
+}
+
+.triade-login-alert {
+    margin: -1rem 0 1.5rem;
+    padding: .75rem 1rem;
+    border: 1px solid @triade-color-danger-border;
+    border-radius: @triade-radius;
+    background-color: @triade-color-danger-bg;
+    color: @triade-color-danger;
+    font-size: .9375rem;
+    font-weight: 600;
+    line-height: 1.45;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.task-login .triade-desk #login-form {
+    position: static;
+    top: auto;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+
+    table,
+    tbody,
+    tr.form-group.row,
+    td.input {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    tr.form-group.row {
+        margin-bottom: 1.25rem;
+    }
+
+    // O ui.js do Elastic esconde o rótulo e usa placeholder + ícone; aqui o rótulo volta a ser visível.
+    td.title {
+        display: block !important;
+        padding: 0;
+        margin: 0 0 .5rem;
+        text-align: left;
+
+        label {
+            margin: 0;
+            font-size: .9375rem;
+            font-weight: 600;
+            color: @triade-n-900;
+        }
+    }
+
+    .input-group-prepend {
+        display: none;
+    }
+
+    input.form-control {
+        flex: none;
+        width: 100%;
+        height: 3.25rem;
+        padding: 0 1rem;
+        border: 1.5px solid @triade-n-300;
+        border-radius: @triade-radius !important;
+        background-color: @triade-n-0;
+        color: @triade-n-900;
+        font-size: 1.0625rem;
+        transition: border-color .2s cubic-bezier(.16, 1, .3, 1), box-shadow .2s cubic-bezier(.16, 1, .3, 1);
+
+        &::placeholder {
+            color: transparent;
+        }
+
+        &:hover {
+            border-color: @triade-n-500;
+        }
+
+        &:focus {
+            border-color: @triade-color-primary;
+            box-shadow: 0 0 0 3px fade(@triade-color-primary, 22%);
+            outline: none;
+        }
+
+        &[aria-invalid="true"] {
+            border-color: @triade-color-danger;
+        }
+    }
+
+    .formbuttons {
+        margin: 2rem 0 0;
+    }
+
+    #rcmloginsubmit {
+        height: 3.25rem;
+        border-radius: @triade-radius;
+        font-size: 1.0625rem;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: none !important;
+        transition: background-color .2s cubic-bezier(.16, 1, .3, 1);
+
+        &:hover {
+            background-color: darken(@triade-color-primary, 8%);
+            border-color: darken(@triade-color-primary, 8%);
+        }
+
+        &:focus-visible {
+            outline: 2px solid @triade-color-primary;
+            outline-offset: 3px;
+        }
+    }
+}
+
+.task-login .triade-desk #login-footer {
+    margin-top: 1.5rem;
+    font-size: .875rem;
+    color: @triade-n-500;
+    text-align: left;
+
+    &:empty {
+        display: none;
+    }
+}
+
+/*** Celular e janelas estreitas: a parede vira faixa de identidade no topo ***/
+
+@media screen and (max-width: @screen-width-small) {
+    .task-login #layout-content.triade-login {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "identity" "desk" "notice" "directory";
+        align-content: start;
+        padding: 0;
+    }
+
+    .triade-wall {
+        display: contents;
+
+        // Faixa superior com a cor/imagem da identidade (a parede vira faixa)
+        &::before {
+            content: "";
+            grid-area: identity;
+            min-height: 7.5rem;
+            background: @triade-color-wall @triade-wall-image center / cover no-repeat;
+        }
+    }
+
+    .triade-wall-identity {
+        position: relative;
+        grid-area: identity;
+        padding: 1.5rem;
+        color: @triade-color-wall-ink;
+    }
+
+    .triade-wall-mark {
+        font-size: 2.75rem;
+    }
+
+    .triade-wall-tagline {
+        margin-top: .5rem;
+        font-size: 1.0625rem;
+    }
+
+    .triade-desk {
+        padding: 2rem 1.5rem 2.5rem;
+    }
+
+    .triade-desk-lead {
+        margin-bottom: 2rem;
+    }
+
+    // Comunicado e diretório depois do formulário, separados por fio, sem caixa.
+    .triade-wall-notice,
+    .triade-wall-directory {
+        margin: 0 1.5rem 2rem;
+        color: @triade-n-900;
+    }
+
+    .triade-wall-notice {
+        grid-area: notice;
+        padding-top: 1.5rem;
+        border-top: 1px solid @triade-n-200;
+    }
+
+    .triade-wall-notice-title {
+        font-size: 1.125rem;
+    }
+
+    .triade-wall-notice-text {
+        font-size: 1rem;
+        color: @triade-n-700;
+    }
+
+    .triade-wall-notice-link {
+        border-color: @triade-color-primary;
+        background-color: transparent;
+        color: @triade-color-primary;
+
+        &:hover,
+        &:focus {
+            background-color: @triade-n-100;
+            color: @triade-color-primary;
+        }
+    }
+
+    .triade-wall-directory {
+        grid-area: directory;
+        border-top-color: @triade-n-200;
+    }
+
+    .triade-wall-row {
+        border-bottom-color: @triade-n-200;
+
+        dt {
+            color: @triade-n-500;
+        }
+
+        a {
+            color: @triade-color-primary;
+            text-decoration-color: @triade-n-300;
+        }
+    }
+}
+
+/*** Modo escuro: a parede mantém a cor da marca; o balcão segue o Elastic escuro ***/
+
+html.dark-mode {
+    .task-login #layout,
+    .task-login #layout-content.triade-login {
+        background-color: @color-dark-background;
+    }
+
+    .triade-desk-title,
+    .task-login .triade-desk #login-form td.title label {
+        color: #eef0f2;
+    }
+
+    .triade-desk-lead,
+    .task-login .triade-desk #login-footer {
+        color: @color-dark-font;
+    }
+
+    .triade-login-alert {
+        border-color: fade(#ffb4ab, 45%);
+        background-color: fade(#ffb4ab, 10%);
+        color: #ffdad6;
+    }
+
+    // O Elastic escurece o botão primário no modo escuro; aqui ele mantém a cor da marca.
+    .task-login .triade-desk #login-form #rcmloginsubmit {
+        border-color: @triade-color-primary;
+        background-color: @triade-color-primary;
+        color: #ffffff;
+
+        &:hover {
+            border-color: lighten(@triade-color-primary, 6%);
+            background-color: lighten(@triade-color-primary, 6%);
+        }
+    }
+
+    .task-login .triade-desk #login-form input.form-control {
+        border-color: @color-dark-input-border;
+        background-color: @color-dark-input-background;
+        color: #eef0f2;
+
+        &:focus {
+            border-color: lighten(@triade-color-primary, 18%);
+            box-shadow: 0 0 0 3px fade(lighten(@triade-color-primary, 18%), 30%);
+        }
+
+        &[aria-invalid="true"] {
+            border-color: #ffb4ab;
+        }
+    }
+
+    @media screen and (max-width: @screen-width-small) {
+        .triade-wall-notice,
+        .triade-wall-directory {
+            color: @color-dark-font;
+        }
+
+        .triade-wall-notice {
+            border-top-color: @color-dark-border;
+        }
+
+        .triade-wall-notice-text,
+        .triade-wall-row dt {
+            color: @color-dark-font;
+        }
+
+        .triade-wall-row {
+            border-bottom-color: @color-dark-border;
+
+            a {
+                color: lighten(@triade-color-primary, 30%);
+            }
+        }
+
+        .triade-wall-directory {
+            border-top-color: @color-dark-border;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .triade-wall-notice-link,
+    .task-login .triade-desk #login-form input.form-control,
+    .task-login .triade-desk #login-form #rcmloginsubmit {
+        transition: none;
+    }
+}

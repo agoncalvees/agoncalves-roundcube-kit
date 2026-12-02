@@ -2,41 +2,72 @@
 <!--
 	TRIADE: sobrescreve skins/elastic/templates/login.html (Roundcube 1.6.20).
 	Derivado do Elastic (c) The Roundcube Dev Team - CC BY-SA 3.0.
-	Diferença: bloco .triade-login-brand (título/subtítulo da identidade) e
-	linha de suporte configurável. Textos vêm de config (meta.json da skin).
+	Composição "recepção": balcão (logo, título, formulário do Roundcube) e parede
+	de marca (imagem de fundo da identidade e, opcionalmente, nome, comunicado e
+	diretório de suporte - cada bloco só aparece se configurado). O balcão vem
+	primeiro no HTML para que leitores de tela e o Tab cheguem ao formulário antes;
+	a grade coloca a parede à esquerda. Textos vêm de config e da localização da skin.
 -->
 
-<h1 class="voice"><roundcube:object name="productname" /> <roundcube:label name="login" /></h1>
+<roundcube:add_label name="triade_login_username" />
+<roundcube:add_label name="triade_login_failed" />
+<roundcube:add_label name="loginfailed" />
 
-<div id="layout-content" class="selected no-navbar" role="main">
-	<div class="triade-login-brand" data-triade-brand="<roundcube:var name='config:triade_brand' />">
-		<roundcube:object name="logo" src="/images/logo.svg" id="logo" alt="Logo" />
-		<roundcube:if condition="config:triade_login_title" />
-			<h2 class="triade-login-title"><roundcube:var name="config:triade_login_title" /></h2>
-		<roundcube:endif />
-		<roundcube:if condition="config:triade_login_subtitle" />
-			<p class="triade-login-subtitle"><roundcube:var name="config:triade_login_subtitle" /></p>
-		<roundcube:endif />
-	</div>
-	<roundcube:form id="login-form" name="login-form" method="post" class="propform">
-	<roundcube:object name="loginform" form="login-form" size="40" submit=true class="form-control" />
-		<div id="login-footer" role="contentinfo">
-			<roundcube:object name="productname" condition="config:display_product_info &gt; 0" />
-			<roundcube:object name="version" condition="config:display_product_info == 2" />
-			<roundcube:if condition="config:support_url" />
-				&nbsp;&bull;&nbsp; <a href="<roundcube:var name='config:support_url' />" target="_blank" class="support-link"><roundcube:label name="support" /></a>
-			<roundcube:endif />
-			<roundcube:if condition="config:triade_support_email || config:triade_support_phone" />
-				<div class="triade-login-support">
-					<roundcube:label name="support" />:
-					<roundcube:var name="config:triade_support_email" />
-					<roundcube:if condition="config:triade_support_email && config:triade_support_phone" />&nbsp;&bull;&nbsp;<roundcube:endif />
-					<roundcube:var name="config:triade_support_phone" />
+<div id="layout-content" class="selected no-navbar triade-login" role="main">
+	<section class="triade-desk">
+		<div class="triade-desk-inner">
+			<roundcube:object name="logo" src="/images/logo.svg" id="logo" alt="Logo" />
+			<h1 class="triade-desk-title"><roundcube:label name="triade_login_heading" /></h1>
+			<p class="triade-desk-lead"><roundcube:label name="triade_login_lead" /></p>
+			<div id="triade-login-alert" class="triade-login-alert" role="alert" hidden></div>
+			<roundcube:form id="login-form" name="login-form" method="post" class="propform">
+			<roundcube:object name="loginform" form="login-form" size="40" submit=true class="form-control" />
+				<div id="login-footer" role="contentinfo">
+					<roundcube:object name="version" condition="config:display_product_info == 2" />
+					<roundcube:container name="loginfooter" id="login-footer" />
 				</div>
-			<roundcube:endif />
-			<roundcube:container name="loginfooter" id="login-footer" />
+			</form>
 		</div>
-	</form>
+	</section>
+
+	<section class="triade-wall" data-triade-brand="<roundcube:var name='config:triade_brand' />">
+		<roundcube:if condition="config:triade_wall_logo || config:triade_wall_mark || config:triade_login_subtitle" />
+		<div class="triade-wall-identity">
+			<roundcube:if condition="config:triade_wall_logo" />
+				<img class="triade-wall-logo" id="triade-wall-mark" src="<roundcube:var name='config:triade_wall_logo' />" alt="<roundcube:var name='config:product_name' />">
+			<roundcube:else />
+				<p class="triade-wall-mark" id="triade-wall-mark"><roundcube:var name="config:triade_wall_mark" /></p>
+			<roundcube:endif />
+			<roundcube:if condition="config:triade_login_subtitle" />
+				<p class="triade-wall-tagline"><roundcube:var name="config:triade_login_subtitle" /></p>
+			<roundcube:endif />
+		</div>
+		<roundcube:endif />
+		<roundcube:if condition="config:triade_login_notice_title" />
+			<div class="triade-wall-notice">
+				<h2 class="triade-wall-notice-title"><roundcube:var name="config:triade_login_notice_title" /></h2>
+				<roundcube:if condition="config:triade_login_notice_text" />
+					<p class="triade-wall-notice-text"><roundcube:var name="config:triade_login_notice_text" /></p>
+				<roundcube:endif />
+				<roundcube:if condition="config:triade_login_notice_url" />
+					<a class="triade-wall-notice-link" href="<roundcube:var name='config:triade_login_notice_url' />" target="_blank" rel="noopener"><roundcube:var name="config:triade_login_notice_label" /></a>
+				<roundcube:endif />
+			</div>
+		<roundcube:endif />
+		<roundcube:if condition="config:triade_support_email || config:triade_support_phone || config:support_url" />
+			<dl class="triade-wall-directory">
+				<roundcube:if condition="config:triade_support_email" />
+					<div class="triade-wall-row"><dt><roundcube:label name="triade_directory_support" /></dt><dd><a href="mailto:<roundcube:var name='config:triade_support_email' />"><roundcube:var name="config:triade_support_email" /></a></dd></div>
+				<roundcube:endif />
+				<roundcube:if condition="config:triade_support_phone" />
+					<div class="triade-wall-row"><dt><roundcube:label name="triade_directory_phone" /></dt><dd><roundcube:var name="config:triade_support_phone" /></dd></div>
+				<roundcube:endif />
+				<roundcube:if condition="config:support_url" />
+					<div class="triade-wall-row"><dt><roundcube:label name="triade_directory_help" /></dt><dd><a href="<roundcube:var name='config:support_url' />" target="_blank" rel="noopener" class="support-link"><roundcube:label name="support" /></a></dd></div>
+				<roundcube:endif />
+			</dl>
+		<roundcube:endif />
+	</section>
 </div>
 
 <noscript>

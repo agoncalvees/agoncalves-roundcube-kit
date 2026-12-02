@@ -22,6 +22,8 @@ descrito em `skins/elastic/README.md` da instalação do Roundcube:
 - Font Awesome 5 Free (fontes: SIL OFL 1.1; ícones: CC BY 4.0) - https://fontawesome.com/
 - Fonte Roboto (Apache License 2.0)
 
+Fonte própria incluída: Atkinson Hyperlegible Next (SIL OFL 1.1), em `fonts/`.
+
 O Roundcube Webmail em si é licenciado sob GNU GPL v3 ou posterior, com
 exceções para skins e plugins; ele não é distribuído neste pacote.
 

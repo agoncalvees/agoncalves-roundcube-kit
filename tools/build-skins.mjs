@@ -5,7 +5,7 @@
  * As skins importam "../../elastic/styles/...". Como o Elastic não faz parte
  * deste repositório, scripts/build.ps1 extrai uma cópia somente-leitura da
  * imagem oficial do Roundcube para .cache/upstream/skins/elastic. Aqui montamos
- * uma árvore temporária (.cache/stage/skins) com elastic + skins TRIADE e
+ * uma árvore temporária (.cache/stage-<pid>/skins) com elastic + skins TRIADE e
  * compilamos lá, gravando <entry>.css e <entry>.min.css em roundcube/skins/<skin>/styles.
  *
  * Uso: node tools/build-skins.mjs [skin ...]
@@ -19,7 +19,8 @@ import CleanCSS from 'less-plugin-clean-css';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skinsDir = path.join(root, 'roundcube', 'skins');
 const upstream = path.join(root, '.cache', 'upstream', 'skins', 'elastic');
-const stage = path.join(root, '.cache', 'stage', 'skins');
+// diretório por processo: o modo watch e um build manual podem rodar ao mesmo tempo
+const stage = path.join(root, '.cache', `stage-${process.pid}`, 'skins');
 const ENTRIES = ['styles', 'embed', 'print'];
 
 if (!fs.existsSync(path.join(upstream, 'styles', 'styles.less'))) {
@@ -66,4 +67,5 @@ for (const skin of skins) {
     }
   }
 }
+fs.rmSync(path.dirname(stage), { recursive: true, force: true });
 process.exit(failures ? 1 : 0);
