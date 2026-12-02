@@ -1,0 +1,24 @@
+{
+	"name": "TRIADE · DANAUS",
+	"author": "TRIADE - derivado do Elastic (Aleksander Machniak / The Roundcube Dev Team)",
+	"license": "Creative Commons Attribution-ShareAlike",
+	"license-url": "http://creativecommons.org/licenses/by-sa/3.0/",
+	"extends": "triade",
+	"config": {
+		"product_name": "Webmail DANAUS",
+		"triade_brand": "danaus",
+		"triade_login_title": "Webmail DANAUS",
+		"triade_login_subtitle": "Identidade provisória de laboratório",
+		"triade_support_email": "suporte@danaus.test",
+		"triade_support_phone": "(00) 0000-0000",
+		"skin_logo": {
+			"login": "skins/triade_danaus/images/logo.svg",
+			"*": "skins/triade_danaus/images/logo-small.svg",
+			"[favicon]": "skins/triade_danaus/images/favicon.svg"
+		}
+	},
+	"meta": {
+		"theme-color": "#5a2a0e",
+		"msapplication-navbutton-color": "#5a2a0e"
+	}
+}

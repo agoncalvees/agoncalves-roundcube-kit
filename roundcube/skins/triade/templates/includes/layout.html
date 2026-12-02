@@ -1,0 +1,59 @@
+<roundcube:add_label name="back" />
+<roundcube:add_label name="errortitle" />
+<roundcube:add_label name="options" />
+<roundcube:add_label name="plaintoggle" />
+<roundcube:add_label name="htmltoggle" />
+<roundcube:add_label name="previous" />
+<roundcube:add_label name="next" />
+<roundcube:add_label name="select" />
+<roundcube:add_label name="close" />
+<roundcube:add_label name="browse" />
+<roundcube:add_label name="choosefile" />
+<roundcube:add_label name="choosefiles" />
+<roundcube:object name="doctype" value="html5" />
+<roundcube:if condition="!env:framed || env:extwin" />
+<html>
+<roundcube:else />
+<html class="iframe">
+<roundcube:endif />
+<head>
+<!--
+		TRIADE: sobrescreve skins/elastic/templates/includes/layout.html (Roundcube 1.6.20).
+		Derivado do Elastic (c) The Roundcube Dev Team - CC BY-SA 3.0.
+		Diferença: as folhas da skin são carregadas de skins/<skin ativa>/styles/ em vez de
+		"/styles/styles.css". Motivo: um caminho "/..." em template herdado é resolvido
+		primeiro no Elastic; o pacote Debian traz elastic/styles/styles.css, o que faria o
+		CSS do Elastic vencer o da skin TRIADE/identidade. Toda skin da família triade
+		precisa ter styles/styles.css (+ .min.css) compilados (scripts/build.ps1).
+	-->
+	<roundcube:object name="meta" />
+	<roundcube:object name="links" />
+	<link rel="stylesheet" href="/deps/bootstrap.min.css">
+	<roundcube:if condition="config:devel_mode" />
+		<link rel="stylesheet/less" href="skins/<roundcube:var name='env:skin' />/styles/styles.less">
+		<roundcube:if condition="env:action == 'print'" />
+		<link rel="stylesheet/less" href="skins/<roundcube:var name='env:skin' />/styles/print.less">
+		<roundcube:endif />
+		<script src="/deps/less.min.js" data-env="development"></script>
+	<roundcube:else />
+		<link rel="stylesheet" href="skins/<roundcube:var name='env:skin' />/styles/styles.css">
+		<roundcube:if condition="env:action == 'print'" />
+		<link rel="stylesheet" href="skins/<roundcube:var name='env:skin' />/styles/print.css">
+		<roundcube:endif />
+	<roundcube:endif />
+	<roundcube:if condition="env:action != 'print' && !config:devel_mode && config:dark_mode_support" />
+		<script>
+		try {
+			if (document.cookie.indexOf('colorMode=dark') > -1
+				|| (document.cookie.indexOf('colorMode=light') === -1 && window.matchMedia('(prefers-color-scheme: dark)').matches)
+			) {
+				document.documentElement.className += ' dark-mode';
+			}
+		} catch (e) { }
+		</script>
+	<roundcube:endif />
+</head>
+<body class="task-<roundcube:exp expression="env:error_task ?: env:task ?: 'error'"> action-<roundcube:exp expression="asciiwords(env:action, true, '-') ?: 'none'">">
+	<roundcube:if condition="!env:framed || env:extwin" />
+		<div id="<roundcube:exp expression="env:action == 'print' ? 'print-' : ''">layout">
+	<roundcube:endif />

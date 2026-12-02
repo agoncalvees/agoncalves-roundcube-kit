@@ -1,0 +1,110 @@
+# TRIADE Webmail - laboratório local (NÃO é configuração de produção)
+#
+# - Roundcube 1.6.20 (imagem oficial, mesma versão/PHP da produção de referência)
+# - MariaDB 11.8 (mesma série do Debian 13)
+# - GreenMail: servidor IMAP/SMTP de teste em memória. Nunca faz relay para fora:
+#   toda mensagem é entregue localmente.
+#
+# Rede "backend" é internal: sem rota para a internet. Somente o Roundcube
+# participa também da rede "frontend", necessária para publicar a porta
+# exclusivamente em 127.0.0.1:8080.
+
+name: triade-webmail
+
+services:
+  db:
+    image: mariadb:11.8.10
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: roundcube
+      MARIADB_USER: roundcube
+      MARIADB_PASSWORD: ${LAB_DB_PASSWORD:?defina em .env}
+      MARIADB_ROOT_PASSWORD: ${LAB_DB_ROOT_PASSWORD:?defina em .env}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mail:
+    image: greenmail/standalone:2.1.16
+    restart: unless-stopped
+    environment:
+      # Somente SMTP (3025) e IMAP (3143). Login = e-mail completo.
+      GREENMAIL_OPTS: >-
+        -Dgreenmail.setup.test.smtp
+        -Dgreenmail.setup.test.imap
+        -Dgreenmail.hostname=0.0.0.0
+        -Dgreenmail.users.login=email
+        -Dgreenmail.users=admin:${LAB_PASS_ADMIN}@triade.test,comercial:${LAB_PASS_COMERCIAL}@triade.test,suporte:${LAB_PASS_SUPORTE}@triade.test
+    networks: [backend]
+
+  roundcube:
+    image: roundcube/roundcubemail:1.6.20-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${LAB_HTTP_PORT:-8080}:80"
+    environment:
+      ROUNDCUBEMAIL_DB_TYPE: mysql
+      ROUNDCUBEMAIL_DB_HOST: db
+      ROUNDCUBEMAIL_DB_NAME: roundcube
+      ROUNDCUBEMAIL_DB_USER: roundcube
+      ROUNDCUBEMAIL_DB_PASSWORD: ${LAB_DB_PASSWORD}
+      ROUNDCUBEMAIL_DES_KEY: ${LAB_DES_KEY:?defina em .env}
+      ROUNDCUBEMAIL_DEFAULT_HOST: mail
+      ROUNDCUBEMAIL_DEFAULT_PORT: "3143"
+      ROUNDCUBEMAIL_SMTP_SERVER: mail
+      ROUNDCUBEMAIL_SMTP_PORT: "3025"
+      # Skin ativa: triade (padrão) ou uma identidade: triade_gobpb, triade_tern, triade_danaus
+      ROUNDCUBEMAIL_SKIN: ${LAB_SKIN:-triade}
+      # password: somente para validar a UI do plugin sob a skin (troca de senha NÃO funciona no lab)
+      ROUNDCUBEMAIL_PLUGINS: archive,zipdownload,markasjunk,password
+      ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE: 10M
+      ROUNDCUBEMAIL_LOCALE: pt_BR.UTF-8 UTF-8
+      # 1 = compila LESS no navegador (devel_mode do Roundcube); 0 = usa .min.css
+      LAB_DEVEL_MODE: ${LAB_DEVEL_MODE:-0}
+    volumes:
+      # Configuração do laboratório (incluída automaticamente pelo entrypoint oficial)
+      - ./lab/roundcube/config:/var/roundcube/config:ro
+      # Skins em desenvolvimento (bind mounts: edição no Windows reflete sem rebuild)
+      - ./roundcube/skins/triade:/var/www/html/skins/triade:ro
+      - ./roundcube/skins/triade_gobpb:/var/www/html/skins/triade_gobpb:ro
+      - ./roundcube/skins/triade_tern:/var/www/html/skins/triade_tern:ro
+      - ./roundcube/skins/triade_danaus:/var/www/html/skins/triade_danaus:ro
+    networks: [backend, frontend]
+
+  # Ferramenta: popular caixas (docker compose --profile tools run --rm seeder)
+  seeder:
+    image: python:3.13-slim
+    profiles: [tools]
+    depends_on: [mail]
+    environment:
+      LAB_IMAP_HOST: mail
+      LAB_IMAP_PORT: "3143"
+      LAB_SMTP_HOST: mail
+      LAB_SMTP_PORT: "3025"
+      LAB_PASS_ADMIN: ${LAB_PASS_ADMIN}
+      LAB_PASS_COMERCIAL: ${LAB_PASS_COMERCIAL}
+      LAB_PASS_SUPORTE: ${LAB_PASS_SUPORTE}
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./lab/seed:/seed:ro
+    working_dir: /tmp
+    entrypoint: ["python", "-I", "/seed/seed.py"]
+    networks: [backend]
+
+networks:
+  backend:
+    internal: true
+  frontend: {}
+
+volumes:
+  db_data:

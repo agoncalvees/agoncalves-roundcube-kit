@@ -1,0 +1,24 @@
+{
+	"name": "TRIADE · TERN",
+	"author": "TRIADE - derivado do Elastic (Aleksander Machniak / The Roundcube Dev Team)",
+	"license": "Creative Commons Attribution-ShareAlike",
+	"license-url": "http://creativecommons.org/licenses/by-sa/3.0/",
+	"extends": "triade",
+	"config": {
+		"product_name": "Webmail TERN",
+		"triade_brand": "tern",
+		"triade_login_title": "Webmail TERN",
+		"triade_login_subtitle": "Identidade provisória de laboratório",
+		"triade_support_email": "suporte@tern.test",
+		"triade_support_phone": "(00) 0000-0000",
+		"skin_logo": {
+			"login": "skins/triade_tern/images/logo.svg",
+			"*": "skins/triade_tern/images/logo-small.svg",
+			"[favicon]": "skins/triade_tern/images/favicon.svg"
+		}
+	},
+	"meta": {
+		"theme-color": "#0b4f6c",
+		"msapplication-navbutton-color": "#0b4f6c"
+	}
+}

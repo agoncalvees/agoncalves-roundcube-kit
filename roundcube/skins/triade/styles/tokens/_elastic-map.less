@@ -1,0 +1,13 @@
+/**
+ * Mapeamento dos tokens TRIADE -> variáveis do Elastic.
+ *
+ * O LESS avalia variáveis de forma "lazy": a última definição global vence.
+ * Por isso, redefinir aqui as variáveis do Elastic (colors.less/variables.less)
+ * altera todo o tema herdado sem copiar nenhum arquivo do Elastic.
+ */
+
+@color-main:                    @triade-color-primary;
+@color-taskmenu-background:     @triade-color-primary-strong;
+@color-taskmenu-button-action:  lighten(@triade-color-accent, 10%);
+@color-taskmenu-button-action-hover: lighten(@triade-color-accent, 20%);
+@color-link:                    @triade-color-primary;

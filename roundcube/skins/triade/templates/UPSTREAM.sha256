@@ -1,0 +1,6 @@
+# Templates do Elastic (Roundcube 1.6.20) dos quais os overrides TRIADE derivam.
+# scripts/test.ps1 compara estes hashes com a imagem em uso: se mudarem após
+# atualizar o Roundcube, revise as diferenças e reaplique-as nos overrides.
+37cc65e5680752f8070705ae3ca25c42a5325754fc1a78a0aea0c57b92190074  skins/elastic/templates/login.html
+d8cab445ae5c03fca799712f6fe943396d71922e2c3a5fa8df2eb99bf34ab6c1  skins/elastic/templates/includes/footer.html
+51360ac756060b290e2c1154cbc2673776e145f55da855469dbae51ad81ca4bf  skins/elastic/templates/includes/layout.html

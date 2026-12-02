@@ -1,0 +1,17 @@
+{
+  "name": "triade-webmail",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Skin TRIADE (white-label) para Roundcube 1.6 - laboratório local",
+  "license": "SEE LICENSE IN roundcube/skins/triade/LICENSE.md",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-skins.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "less": "^4.9.1",
+    "less-plugin-clean-css": "^1.6.0"
+  }
+}

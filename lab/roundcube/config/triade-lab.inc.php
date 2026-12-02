@@ -1,0 +1,58 @@
+<?php
+/*
+ * TRIADE Webmail - configuração do LABORATÓRIO local.
+ *
+ * Incluída automaticamente pelo entrypoint da imagem oficial
+ * (todo *.php em /var/roundcube/config/ é incluído após config.docker.inc.php).
+ * Não contém nenhuma configuração copiada da produção.
+ */
+
+// Idioma e fuso
+$config['language'] = 'pt_BR';
+$config['timezone'] = 'America/Sao_Paulo';
+$config['date_format'] = 'd/m/Y';
+
+// Nome do produto padrão (as skins de identidade podem sobrescrever via meta.json)
+$config['product_name'] = 'TRIADE Webmail';
+$config['display_product_info'] = 1;
+
+// Login sempre pelo e-mail completo; servidor IMAP fixo (GreenMail interno)
+$config['login_autocomplete'] = 0;
+$config['username_domain'] = '';
+
+// SMTP do GreenMail com autenticação do próprio usuário
+$config['smtp_user'] = '%u';
+$config['smtp_pass'] = '%p';
+
+// Pastas especiais
+$config['create_default_folders'] = true;
+$config['drafts_mbox'] = 'Drafts';
+$config['sent_mbox'] = 'Sent';
+$config['junk_mbox'] = 'Junk';
+$config['trash_mbox'] = 'Trash';
+$config['skip_deleted'] = true;
+$config['flag_for_deletion'] = false;
+
+// Sem serviços externos: corretor ortográfico local (pspell) desativado,
+// sem verificação de atualizações, sem imagens remotas por padrão.
+$config['enable_spellcheck'] = false;
+$config['show_images'] = 0;
+
+// Permite alternar entre skins no laboratório (Configurações > Preferências > Interface)
+$config['skins_allowed'] = ['triade', 'triade_gobpb', 'triade_tern', 'triade_danaus', 'elastic'];
+
+// Laboratório: mensagens de erro detalhadas nos logs (stdout do container)
+$config['log_driver'] = 'stdout';
+$config['debug_level'] = 1;
+
+// Recarregamento de CSS/JS a cada alteração: o Roundcube já anexa ?s=<mtime>
+// às URLs dos arquivos da skin. devel_mode compila LESS no navegador (opcional):
+$config['devel_mode'] = getenv('LAB_DEVEL_MODE') === '1';
+
+// Plugin password (core): habilitado apenas para validar a interface sob a skin
+// TRIADE. O GreenMail não permite troca de senha; o driver abaixo é um stub
+// local que sempre recusa a operação. NÃO reflete a configuração de produção.
+$config['password_driver'] = 'sql';
+$config['password_db_dsn'] = '';
+$config['password_query'] = 'SELECT 1 FROM DUAL WHERE 1 = 0';
+$config['password_minimum_length'] = 12;

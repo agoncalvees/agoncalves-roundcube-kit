@@ -1,0 +1,83 @@
+/**
+ * Componentes de identidade TRIADE (camada fina sobre o Elastic).
+ * Alteração visual inicial e verificável - NÃO é o redesign definitivo.
+ */
+
+// Tokens expostos em runtime (JS complementar, testes e futuras customizações)
+:root {
+    --triade-brand: @triade-brand-id;
+    --triade-color-primary: @triade-color-primary;
+    --triade-color-primary-strong: @triade-color-primary-strong;
+    --triade-color-accent: @triade-color-accent;
+}
+
+// Faixa de identidade no topo de todas as telas principais
+html:not(.iframe) body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: @triade-brand-bar-height;
+    background: @triade-color-brand-bar;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+/*** Tela de login ***/
+
+body.task-login {
+    background-color: @triade-color-login-bg;
+}
+
+.task-login #layout-content {
+    background-color: transparent;
+}
+
+.triade-login-brand {
+    position: relative;
+    top: 12vh;
+    margin: 0 auto;
+    max-width: 320px;
+
+    #logo {
+        top: 0;
+        max-height: 72px;
+    }
+}
+
+.triade-login-title {
+    margin: 1rem 0 .25rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: @triade-color-primary-strong;
+}
+
+.triade-login-subtitle {
+    margin: 0;
+    color: #55606a;
+}
+
+.task-login #login-form {
+    top: 15vh;
+}
+
+.triade-login-support {
+    margin-top: .5rem;
+    font-size: 90%;
+}
+
+html.dark-mode {
+    body.task-login {
+        background-color: inherit;
+    }
+
+    .triade-login-title {
+        color: inherit;
+    }
+
+    .triade-login-subtitle {
+        color: inherit;
+        opacity: .8;
+    }
+}

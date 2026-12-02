@@ -1,0 +1,25 @@
+# Segredos/valores locais (o .env.example é versionado)
+.env
+.lab/
+
+# Dependências e caches
+node_modules/
+.cache/
+
+# CSS compilado das skins (gerado por scripts/build.ps1)
+roundcube/skins/*/styles/*.css
+
+# Saídas
+dist/
+test-results/
+playwright-report/
+blob-report/
+__pycache__/
+*.pyc
+
+# Sistema/editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/

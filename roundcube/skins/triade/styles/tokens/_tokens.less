@@ -1,0 +1,29 @@
+/**
+ * TRIADE design tokens (base / identidade padrão TRIADE)
+ *
+ * Fonte única de verdade para cores, tipografia e forma.
+ * As skins de identidade (triade_gobpb, triade_tern, triade_danaus) redefinem
+ * apenas estes tokens em styles/_brand.less - nada mais precisa ser duplicado.
+ *
+ * ATENÇÃO: valores PROVISÓRIOS de laboratório. Substituir pelos valores do
+ * manual de marca oficial de cada cliente quando disponíveis.
+ */
+
+// Identificação
+@triade-brand-id:              "triade";
+
+// Cores de marca
+@triade-color-primary:         #3346a8;   // ações, links, seleção
+@triade-color-primary-strong:  #24306b;   // menu lateral (taskmenu)
+@triade-color-accent:          #12a594;   // faixa de identidade, destaques
+
+// Superfícies
+@triade-color-login-bg:        #eef1f8;
+@triade-color-brand-bar:       @triade-color-accent;
+@triade-brand-bar-height:      4px;
+
+// Tipografia (Roboto vem do Elastic; trocar aqui quando houver fonte própria)
+@triade-font-family:           Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+// Forma
+@triade-radius:                .3rem;

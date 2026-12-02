@@ -1,0 +1,69 @@
+import { test, expect } from '@playwright/test';
+import { cssVar, login, shot } from './helpers.js';
+
+// Troca a skin na preferência do usuário (Configurações > Preferências > Interface)
+async function setSkin(page, skin) {
+  await page.goto('/?_task=settings&_action=edit-prefs&_section=general&_framed=1');
+  await page.locator(`input[name="_skin"][value="${skin}"]`).check();
+  await Promise.all([
+    // _action=save-prefs vai no corpo do POST (campo oculto do formulário)
+    page.waitForResponse((r) => r.request().method() === 'POST' && (r.request().postData() || '').includes('save-prefs')),
+    page.evaluate(() => window.rcmail.command('save')),
+  ]);
+  // Ao trocar a skin o Roundcube recarrega a página; aguarda esse reload terminar.
+  await page.waitForTimeout(1500);
+  await page.waitForLoadState('load');
+}
+
+async function gotoMail(page) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      await page.goto('/?_task=mail');
+      return;
+    } catch (e) {
+      if (!String(e).includes('ERR_ABORTED') || i === 2) throw e;
+      await page.waitForTimeout(1000);
+    }
+  }
+}
+
+const BRANDS = [
+  { skin: 'triade_gobpb', brand: 'gobpb', title: 'Webmail GOBPB', menu: 'rgb(31, 94, 58)' },
+  { skin: 'triade_tern', brand: 'tern', title: 'Webmail TERN', menu: 'rgb(11, 79, 108)' },
+  { skin: 'triade_danaus', brand: 'danaus', title: 'Webmail DANAUS', menu: 'rgb(90, 42, 14)' },
+];
+
+test.describe.configure({ mode: 'serial' });
+
+test.describe('Arquitetura white-label (skins de identidade herdando triade)', () => {
+  test('arquivos de identidade servidos para todas as marcas', async ({ request }) => {
+    for (const s of ['triade', ...BRANDS.map((b) => b.skin)]) {
+      for (const f of ['styles/styles.min.css', 'images/logo.svg', 'images/logo-small.svg', 'images/favicon.svg']) {
+        const r = await request.get(`/skins/${s}/${f}`);
+        expect(r.status(), `${s}/${f}`).toBe(200);
+      }
+    }
+  });
+
+  for (const b of BRANDS) {
+    test(`identidade ${b.brand} aplicada sem duplicar templates`, async ({ page }) => {
+      await login(page, 'suporte');
+      await setSkin(page, b.skin);
+      await gotoMail(page);
+      await expect(page.locator('#messagelist tbody tr').first()).toBeVisible();
+      expect(await page.evaluate(() => window.rcmail.env.skin)).toBe(b.skin);
+      expect(await cssVar(page, '--triade-brand')).toBe(b.brand);
+      expect(await page.locator('#layout-menu').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(b.menu);
+      await expect(page.locator('#layout-menu #logo')).toHaveAttribute('src', new RegExp(`skins/${b.skin}/images/logo-small\\.svg`));
+      expect(await page.title()).toContain(b.title);
+      await shot(page, `08-identidade-${b.brand}`);
+    });
+  }
+
+  test.afterAll(async ({ browser }) => {
+    const page = await browser.newPage();
+    await login(page, 'suporte');
+    await setSkin(page, 'triade');
+    await page.close();
+  });
+});
