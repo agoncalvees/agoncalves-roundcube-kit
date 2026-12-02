@@ -12,6 +12,7 @@ triade-skins-<versão>/
 ├── skins/triade_gobpb/    identidade (estende triade)
 ├── skins/triade_tern/
 ├── skins/triade_danaus/
+├── plugins/triade/        plugin da skin (Aparência, configuração por cliente; GPLv3+)
 ├── INSTALL.md             este documento
 ├── LICENSE.md             CC BY-SA 3.0 (derivado do Elastic)
 └── MANIFEST.sha256        hash de cada arquivo
@@ -35,6 +36,10 @@ sudo cp -r skins/triade skins/triade_* /usr/share/roundcube/skins/
 sudo chown -R root:root /usr/share/roundcube/skins/triade*
 sudo find /usr/share/roundcube/skins/triade* -type d -exec chmod 755 {} +
 sudo find /usr/share/roundcube/skins/triade* -type f -exec chmod 644 {} +
+sudo cp -r plugins/triade /usr/share/roundcube/plugins/
+sudo chown -R root:root /usr/share/roundcube/plugins/triade
+sudo find /usr/share/roundcube/plugins/triade -type d -exec chmod 755 {} +
+sudo find /usr/share/roundcube/plugins/triade -type f -exec chmod 644 {} +
 cd /usr/share/roundcube && sudo bin/updatecss.sh --dir skins/triade   # opcional
 ```
 
@@ -43,7 +48,11 @@ ou por host):
 
 ```php
 $config['skin'] = 'triade';            // ou triade_gobpb / triade_tern / triade_danaus
+$config['plugins'][] = 'triade';       // opcional: sem ele a skin funciona, só sem "Aparência"
 ```
+
+O plugin não age quando a skin ativa não é da família `triade`. Configuração por
+cliente: ver `plugins/triade/README.md`.
 
 Revisar antes a interação com o plugin **xskin** (ver
 `docs/compatibilidade-plugins.md`).
@@ -53,5 +62,7 @@ Revisar antes a interação com o plugin **xskin** (ver
 ```php
 $config['skin'] = '<skin anterior>';
 ```
-e remover `/usr/share/roundcube/skins/triade*`. Usuários com a preferência
+e remover `/usr/share/roundcube/skins/triade*`, `'triade'` de
+`$config['plugins']` e `/usr/share/roundcube/plugins/triade`. A preferência
+`triade_density` fica gravada nos usuários e é ignorada sem o plugin. Usuários com a preferência
 apontando para uma skin removida voltam automaticamente para a skin do sistema.

@@ -38,6 +38,9 @@ test.describe('Pior caso - desktop', () => {
 
   test('nomes cortados mostram o nome completo ao passar o mouse', async ({ page }) => {
     await login(page, 'limites');
+    // Pastas recolhidas ficam salvas na conta; abre todas para chegar ao nível 5.
+    const collapsed = page.locator('#mailboxlist .treetoggle.collapsed:visible');
+    while (await collapsed.count()) await collapsed.first().click();
     const deep = page.locator('#mailboxlist li[aria-level="5"] > a');
     await deep.hover();
     await expect(deep).toHaveAttribute('title', 'Pendências do jurídico');

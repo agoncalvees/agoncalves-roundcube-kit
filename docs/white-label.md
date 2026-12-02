@@ -33,6 +33,8 @@ conflito com a skin `gobpb` já existente na produção de referência.
 | Logo do login | `images/logo-dark.svg` + `skin_logo["login"]` e `["login[dark]"]` | versão para fundo escuro nos dois modos (o login é sempre sobre a parede) |
 | Suporte (e-mail/telefone) | `config.triade_support_email` / `triade_support_phone` | `support_url` também é suportado |
 | Cor da barra do navegador móvel | `meta.json > meta.theme-color` | |
+| Recursos do plugin `triade` ligados | `meta.json > config.triade_features` | ex.: `{"density": false}`; ausente = ligado. Ver `roundcube/plugins/triade/README.md` |
+| Densidade padrão da lista | `config.triade_density_default` | `normal` (Elastic) ou `compact`; o usuário muda em Preferências > Aparência |
 
 Comunicado da tela de login (`triade_login_notice_title`, `_text`, `_url`,
 `_label`) é conteúdo da implantação, não da skin: defina no arquivo de

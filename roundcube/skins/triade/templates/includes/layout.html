@@ -25,6 +25,8 @@
 		primeiro no Elastic; o pacote Debian traz elastic/styles/styles.css, o que faria o
 		CSS do Elastic vencer o da skin TRIADE/identidade. Toda skin da família triade
 		precisa ter styles/styles.css (+ .min.css) compilados (scripts/build.ps1).
+		Também: <body> recebe "triade-compact" quando o plugin triade define
+		env:triade_density = compact (Preferências > Aparência). Sem o plugin, nada muda.
 	-->
 	<roundcube:object name="meta" />
 	<roundcube:object name="links" />
@@ -53,7 +55,7 @@
 		</script>
 	<roundcube:endif />
 </head>
-<body class="task-<roundcube:exp expression="env:error_task ?: env:task ?: 'error'"> action-<roundcube:exp expression="asciiwords(env:action, true, '-') ?: 'none'">">
+<body class="task-<roundcube:exp expression="env:error_task ?: env:task ?: 'error'"> action-<roundcube:exp expression="asciiwords(env:action, true, '-') ?: 'none'"><roundcube:exp expression="env:triade_density == 'compact' ? ' triade-compact' : ''">">
 	<roundcube:if condition="!env:framed || env:extwin" />
 		<div id="<roundcube:exp expression="env:action == 'print' ? 'print-' : ''">layout">
 	<roundcube:endif />

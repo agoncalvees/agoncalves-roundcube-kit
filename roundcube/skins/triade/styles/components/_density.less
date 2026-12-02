@@ -1,0 +1,29 @@
+// Densidade "Compacta" (plugin triade, Preferências > Aparência).
+// O <body> recebe .triade-compact por includes/layout.html. Só no desktop com
+// mouse: no toque o Elastic usa linhas maiores (@listing-touch-line-height) e a
+// área de toque não deve encolher.
+
+@triade-compact-line-height: floor(2 * @page-font-size); // 28px; Elastic: 35px
+
+html:not(.touch) body.triade-compact {
+    .listing tbody td,
+    .listing li {
+        line-height: @triade-compact-line-height;
+    }
+
+    // Lista de mensagens em duas linhas (assunto + remetente/data)
+    .messagelist td.subject span {
+        line-height: 1.6em;
+    }
+
+    // O ícone de status (ponto de não lida) tem altura fixa de 2rem no Elastic
+    // (rem, porque o :before usa fonte de .4 a 1rem)
+    .messagelist td.subject span.msgicon.status:before {
+        height: 1.6rem;
+    }
+
+    .messagelist td.flags > span {
+        height: 1.5em;
+        line-height: 1.5em;
+    }
+}

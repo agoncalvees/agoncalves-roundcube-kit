@@ -1,0 +1,11 @@
+{
+    "name": "triade/triade",
+    "type": "roundcube-plugin",
+    "description": "Recursos de servidor da skin TRIADE (preferências de aparência, configuração por cliente).",
+    "license": "GPL-3.0-or-later",
+    "version": "0.1.0",
+    "require": {
+        "php": ">=7.3.0",
+        "roundcube/plugin-installer": ">=0.1.3"
+    }
+}

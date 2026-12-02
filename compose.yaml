@@ -66,7 +66,8 @@ services:
       # Skin ativa: triade (padrão) ou uma identidade: triade_gobpb, triade_tern, triade_danaus
       ROUNDCUBEMAIL_SKIN: ${LAB_SKIN:-triade}
       # password: somente para validar a UI do plugin sob a skin (troca de senha NÃO funciona no lab)
-      ROUNDCUBEMAIL_PLUGINS: archive,zipdownload,markasjunk,password
+      # triade: plugin próprio da skin (Preferências > Aparência, configuração por cliente)
+      ROUNDCUBEMAIL_PLUGINS: archive,zipdownload,markasjunk,password,triade
       ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE: 10M
       ROUNDCUBEMAIL_LOCALE: pt_BR.UTF-8 UTF-8
       # 1 = compila LESS no navegador (devel_mode do Roundcube); 0 = usa .min.css
@@ -79,6 +80,7 @@ services:
       - ./roundcube/skins/triade_gobpb:/var/www/html/skins/triade_gobpb:ro
       - ./roundcube/skins/triade_tern:/var/www/html/skins/triade_tern:ro
       - ./roundcube/skins/triade_danaus:/var/www/html/skins/triade_danaus:ro
+      - ./roundcube/plugins/triade:/var/www/html/plugins/triade:ro
     networks: [backend, frontend]
 
   # Ferramenta: popular caixas (docker compose --profile tools run --rm seeder)

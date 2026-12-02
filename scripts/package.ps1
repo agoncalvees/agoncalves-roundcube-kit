@@ -2,8 +2,9 @@
 .SYNOPSIS
     Empacota as skins TRIADE para implantação futura em Debian (Roundcube 1.6).
 .DESCRIPTION
-    Compila os estilos, copia somente as skins TRIADE (nunca o Elastic nem o
-    core do Roundcube) e gera dist/triade-skins-<versão>.tar.gz + SHA256SUMS.
+    Compila os estilos, copia somente as skins TRIADE e o plugin triade (nunca o
+    Elastic nem o core do Roundcube) e gera dist/triade-skins-<versão>.tar.gz +
+    SHA256SUMS.
     NÃO implanta nada: a instalação no servidor é manual, conforme
     docs/deploy-debian.md, e depende de aprovação e janela de mudança.
 .PARAMETER SkipBuild
@@ -28,6 +29,8 @@ foreach ($s in $skins) {
     }
     Copy-Item $s.FullName (Join-Path $stage 'skins') -Recurse
 }
+New-Item -ItemType Directory -Force (Join-Path $stage 'plugins') | Out-Null
+Copy-Item (Join-Path $LabRoot 'roundcube\plugins\triade') (Join-Path $stage 'plugins') -Recurse
 Copy-Item (Join-Path $LabRoot 'docs\deploy-debian.md') (Join-Path $stage 'INSTALL.md')
 Copy-Item (Join-Path $LabRoot 'roundcube\skins\triade\LICENSE.md') (Join-Path $stage 'LICENSE.md')
 
