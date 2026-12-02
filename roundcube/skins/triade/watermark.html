@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+	TRIADE: sobrescreve skins/elastic/watermark.html (Roundcube 1.6.20).
+	Derivado do Elastic (c) The Roundcube Dev Team - CC BY-SA 3.0.
+	Painel de leitura sem mensagem aberta ("Discreto"): superfície neutra da marca
+	e o símbolo da identidade bem apagado. O Elastic mostrava o logo do Roundcube.
+	O símbolo e a cor vêm da página principal (logo do menu e --triade-surface-empty),
+	então cada identidade (triade_*) usa os seus sem duplicar este arquivo.
+-->
+<html>
+<head>
+<meta charset="UTF-8">
+<title></title>
+<style>
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body {
+  display: grid;
+  place-items: center;
+  background-color: var(--surface, #f5f6f7);
+}
+html.dark-mode body { background-color: #21292c; }
+img {
+  width: 112px;
+  max-width: 30%;
+  filter: grayscale(1);
+  opacity: .09;
+}
+html.dark-mode img {
+  filter: grayscale(1) brightness(2);
+  opacity: .08;
+}
+</style>
+<script>
+  // Modo escuro: segue a página principal (o ui.js do Elastic também atualiza este
+  // quadro ao alternar o modo); sem acesso a ela, a mesma regra do Elastic.
+  try {
+    var dark = parent !== window && parent.document.documentElement.classList.contains('dark-mode');
+    if (dark || (parent === window && (document.cookie.indexOf('colorMode=dark') > -1
+      || (document.cookie.indexOf('colorMode=light') === -1 && window.matchMedia('(prefers-color-scheme: dark)').matches)))
+    ) {
+      document.documentElement.className += ' dark-mode';
+    }
+  } catch (e) { }
+</script>
+</head>
+<body>
+<img id="triade-mark" src="images/triade-simbolo-quadrado.webp" alt="">
+<script>
+  // Símbolo e superfície da identidade em uso.
+  try {
+    var root = parent.document.documentElement;
+    var logo = parent.document.querySelector('#layout-menu #logo, #layout-menu .logo');
+    var surface = parent.getComputedStyle(root).getPropertyValue('--triade-surface-empty').trim();
+    if (logo && logo.getAttribute('src')) {
+      document.getElementById('triade-mark').src = logo.src;
+    }
+    if (surface) {
+      document.documentElement.style.setProperty('--surface', surface);
+    }
+  } catch (e) { }
+</script>
+</body>
+</html>

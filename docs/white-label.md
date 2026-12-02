@@ -22,14 +22,15 @@ conflito com a skin `gobpb` já existente na produção de referência.
 | Item | Onde | Observação |
 |---|---|---|
 | Cores (primária, menu, destaque, fundo do login) | `styles/_brand.less` | tokens de `triade/styles/tokens/_tokens.less` |
-| Logo da tela de login | `images/logo.svg` + `meta.json > config.skin_logo.login` | placeholder provisório |
-| Logo reduzido (menu lateral) | `images/logo-small.svg` + `skin_logo["*"]` | |
+| Logo reduzido (menu lateral) | `images/logo-small.svg` + `skin_logo["*"]` | também aparece apagado no painel de leitura vazio (`triade/watermark.html` lê o logo do menu; não copie esse arquivo) |
 | Favicon | `images/favicon.svg` + `skin_logo["[favicon]"]` | |
 | Nome do produto (título da página) | `meta.json > config.product_name` | |
-| Marca na parede do login (texto) | `config.triade_wall_mark` | nome em escala arquitetônica |
-| Marca na parede do login (imagem) | `config.triade_wall_logo` | opcional: versão clara do logo, caminho `skins/<skin>/images/...` |
-| Frase sob a marca | `config.triade_login_subtitle` | |
-| Logo do login no modo escuro | `images/logo-dark.svg` + `skin_logo["login[dark]"]` | placeholder |
+| Imagem de fundo do login (página inteira) | `@triade-wall-image` em `styles/_brand.less` | `none` = só a cor da parede; a imagem precisa de área lisa no centro |
+| Botão "Entrar" | `@triade-login-action` / `@triade-login-action-ink` | ≥3:1 contra a parede e texto ≥4,5:1 |
+| "Criar email" no menu lateral | `@triade-color-compose-on-rail` | padrão: destaque clareado; defina quando o destaque não der ≥4,5:1 sobre `@triade-color-primary-strong` (danaus, gobpb) |
+| Texto secundário (remetente, data, dicas) | `@triade-secondary-tint` | padrão 40%; baixe se o remetente ficar abaixo de 4,5:1 (gobpb usa 33%). O teste `03-white-label` mede o contraste de cada identidade |
+| Frase sob o logo do login | `config.triade_login_subtitle` | |
+| Logo do login | `images/logo-dark.svg` + `skin_logo["login"]` e `["login[dark]"]` | versão para fundo escuro nos dois modos (o login é sempre sobre a parede) |
 | Suporte (e-mail/telefone) | `config.triade_support_email` / `triade_support_phone` | `support_url` também é suportado |
 | Cor da barra do navegador móvel | `meta.json > meta.theme-color` | |
 

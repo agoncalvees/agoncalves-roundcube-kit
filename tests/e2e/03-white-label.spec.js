@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { cssVar, login, shot } from './helpers.js';
+import { cssVar, login, shot, textContrast } from './helpers.js';
 
 // Troca a skin na preferência do usuário (Configurações > Preferências > Interface)
 async function setSkin(page, skin) {
@@ -60,7 +60,19 @@ test.describe('Arquitetura white-label (skins de identidade herdando triade)', (
       expect(await page.locator('#layout-menu').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(b.menu);
       await expect(page.locator('#layout-menu #logo')).toHaveAttribute('src', new RegExp(`skins/${b.skin}/images/logo-small\\.svg`));
       expect(await page.title()).toContain(b.title);
+      // Painel de leitura vazio: watermark.html da triade, com o símbolo da identidade.
+      await expect(page.locator('#messagecontframe')).toHaveAttribute('src', /skins\/triade\/watermark\.html/);
+      await expect(page.frameLocator('#messagecontframe').locator('#triade-mark')).toHaveAttribute('src', new RegExp(`skins/${b.skin}/images/logo-small\\.svg`));
+      // Contraste da marca no app: "Criar email" no trilho, contador de não lidas
+      // (fundo = primária) e, no modo escuro, o item ativo do menu.
+      expect(await textContrast(page.locator('#taskmenu a.compose'))).toBeGreaterThanOrEqual(4.5);
+      expect(await textContrast(page.locator('#mailboxlist .unreadcount').first())).toBeGreaterThanOrEqual(4.5);
       await shot(page, `08-identidade-${b.brand}`);
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await gotoMail(page);
+      await expect(page.locator('html')).toHaveClass(/dark-mode/);
+      expect(await textContrast(page.locator('#taskmenu a.selected'))).toBeGreaterThanOrEqual(4.5);
+      await page.emulateMedia({ colorScheme: 'light' });
     });
   }
 

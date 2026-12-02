@@ -7,12 +7,11 @@
 	"config": {
 		"product_name": "Webmail DANAUS",
 		"triade_brand": "danaus",
-		"triade_wall_mark": "DANAUS",
 		"triade_login_subtitle": "Webmail corporativo · identidade provisória",
 		"triade_support_email": "suporte@danaus.test",
 		"triade_support_phone": "(00) 0000-0000",
 		"skin_logo": {
-			"login": "skins/triade_danaus/images/logo.svg",
+			"login": "skins/triade_danaus/images/logo-dark.svg",
 			"login[dark]": "skins/triade_danaus/images/logo-dark.svg",
 			"*": "skins/triade_danaus/images/logo-small.svg",
 			"[favicon]": "skins/triade_danaus/images/favicon.svg"

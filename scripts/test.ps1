@@ -81,12 +81,15 @@ try {
 if (-not $InfraOnly) {
     Write-LabStep 'Testes end-to-end (Playwright)'
     Test-LabNode
+    # Conta de pior caso usada por tests/e2e/05-pior-caso.spec.js (só cria se faltar: ~2 min).
+    Invoke-LabCompose --profile tools run --rm seeder --limites --se-vazia
     Push-Location $LabRoot
     try {
         $env:LAB_URL = $url
         $env:LAB_PASS_ADMIN = Get-LabEnvValue 'LAB_PASS_ADMIN'
         $env:LAB_PASS_COMERCIAL = Get-LabEnvValue 'LAB_PASS_COMERCIAL'
         $env:LAB_PASS_SUPORTE = Get-LabEnvValue 'LAB_PASS_SUPORTE'
+        $env:LAB_PASS_LIMITES = Get-LabEnvValue 'LAB_PASS_LIMITES'
         $pwArgs = @('playwright', 'test')
         if ($Headed) { $pwArgs += '--headed' }
         & npx @pwArgs

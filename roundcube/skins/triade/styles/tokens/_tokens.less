@@ -17,6 +17,18 @@
 @triade-color-primary:         #0f2f80;   // ações, links, seleção, foco (azul do fundo oficial)
 @triade-color-primary-strong:  #001530;   // azul-marinho do logotipo: menu lateral e parede
 @triade-color-accent:          #f7a701;   // dourado do símbolo
+// "Criar email" no trilho do menu (fundo = primária forte): ≥4,5:1. Padrão: o destaque
+// clareado; identidades cujo destaque não contrasta com o trilho definem o seu.
+@triade-color-compose-on-rail: lighten(@triade-color-accent, 10%);
+// Primária sobre o fundo escuro do Elastic (#21292c): botão e foco no modo escuro.
+// Calculada para ≥3:1 contra o fundo e ≥4,5:1 do texto branco. Cada identidade define a sua.
+// Botão "Entrar" sobre a parede do login: ≥3:1 contra a parede, texto ≥4,5:1.
+@triade-login-action:          @triade-color-accent;
+@triade-login-action-ink:      @triade-color-primary-strong;
+@triade-color-primary-on-dark: #3b6ce8;   // lighten(primária, 29%)
+// Texto/link da marca no modo escuro (ex.: pasta selecionada, links, citações):
+// ≥4,5:1 sobre a seleção do Elastic escuro (#374549) e sobre o fundo (#21292c).
+@triade-color-link-on-dark:    #96b0f3;   // lighten(primária, 49%)
 
 // Rampa neutra derivada da cor forte da marca (nenhum cinza solto).
 // Os passos são fixos; a matiz vem de cada identidade automaticamente.
@@ -28,9 +40,11 @@
 @triade-n-500:                 mix(@triade-color-primary-strong, #3a3d45, 30%);
 @triade-n-700:                 mix(@triade-color-primary-strong, #23252b, 22%);
 @triade-n-900:                 mix(@triade-color-primary-strong, #111216, 18%);
+// Texto secundário (remetente, data, dicas) = texto clareado nesta proporção.
+// Elastic: 40%. Identidades cuja matiz clareia mais baixam o valor para manter ≥4,5:1.
+@triade-secondary-tint:        40%;
 
 // Superfícies
-@triade-color-login-bg:        @triade-n-0;           // balcão (lado do formulário)
 @triade-color-wall:            @triade-color-primary-strong;
 @triade-wall-image:            url("../../images/login-fundo.webp"); // metade esquerda do login
 @triade-color-wall-ink:        #ffffff;

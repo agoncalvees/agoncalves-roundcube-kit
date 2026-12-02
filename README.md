@@ -31,6 +31,7 @@ projeto Compose `triade-webmail`, separado de qualquer outro projeto da distro.
 .\scripts\stop.ps1             # para (use -Down para remover containers; -Purge apaga o banco)
 .\scripts\build.ps1            # compila as skins (-Watch recompila ao salvar .less)
 .\scripts\seed.ps1 -Reset      # recria as mensagens fictícias (-Check só conta)
+.\scripts\seed.ps1 -Limites    # recria a conta de pior caso (nomes longos, RTL, 1.284 msgs; ~2 min)
 .\scripts\test.ps1             # verificações de infraestrutura + Playwright
 .\scripts\package.ps1          # gera dist\triade-skins-<versão>.tar.gz
 .\scripts\start.ps1 -Skin triade_tern   # sobe com outra identidade como padrão

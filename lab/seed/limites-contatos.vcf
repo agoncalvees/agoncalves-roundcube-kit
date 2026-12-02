@@ -1,0 +1,3613 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:Aleksandra Wiśniewska-Kowalczyk
+N:Wiśniewska-Kowalczyk;Aleksandra;;;
+EMAIL;TYPE=work:aleksandra.wisniewska-kowalczyk@northwind-industries-holdings.example.com
+EMAIL;TYPE=home:aleksandra.juridico@northwind-industries-holdings.example.com
+EMAIL;TYPE=work:aleksandra.contratos@northwind-industries-holdings.example.com
+EMAIL;TYPE=home:aleksandra.financeiro@northwind-industries-holdings.example.com
+EMAIL;TYPE=work:aleksandra.diretoria@northwind-industries-holdings.example.com
+EMAIL;TYPE=home:aleksandra.pessoal@northwind-industries-holdings.example.com
+EMAIL;TYPE=work:aleksandra.backup@northwind-industries-holdings.example.com
+EMAIL;TYPE=home:aleksandra.antigo@northwind-industries-holdings.example.com
+EMAIL;TYPE=work:aleksandra.eventos@northwind-industries-holdings.example.com
+EMAIL;TYPE=home:aleksandra.faturamento@northwind-industries-holdings.example.com
+TEL;TYPE=work:+48 22 555 0100
+TEL;TYPE=cell:+48 600 555 010
+TEL;TYPE=home:+55 (11) 5555-0100
+TEL;TYPE=fax:+55 (11) 9 5555-0101
+TEL;TYPE=work:+1 (212) 555-0102 ext. 4471
+ORG:Northwind Industries Holdings — Diretoria Jurídica, Contratos, Aditivos e Notificações Extrajudiciais
+TITLE:Diretora Jurídica Adjunta de Contratos Internacionais e Compliance Regulatório
+ADR;TYPE=work:;;Avenida Brigadeiro Faria Lima, 4.509 — Torre Norte, 23º andar, conjunto 2.301;São Paulo;SP;04538-133;Brasil
+URL:https://portal.northwind-industries-holdings.example.com/pessoas/aleksandra-wisniewska-kowalczyk/perfil-completo?aba=contratos
+BDAY:1984-02-29
+NOTE:Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico. Preferência de contato: e-mail jurídico.
+CATEGORIES:Fornecedores homologados — contratos de suporte, manutenção e aditivos 2026,Diretoria,Jurídico
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Christopher Alexander Montgomery III
+N:Montgomery;Christopher;Alexander;;III
+EMAIL;TYPE=work:cmontgomery@example.org
+CATEGORIES:Fornecedores homologados — contratos de suporte, manutenção e aditivos 2026
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:
+N:;;;;
+EMAIL;TYPE=work:bartholomew.fitzgerald.konfigurationsaenderung@northwind-industries-holdings.example.com
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:J
+N:J;;;;
+EMAIL;TYPE=work:j@b.test
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:王秀英
+N:王;秀英;;;
+EMAIL;TYPE=work:wang.xiuying@kehu.example
+ORG:客户资料有限公司
+CATEGORIES:客户
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:نور الهدى عبد الرحمن
+N:عبد الرحمن;نور الهدى;;;
+EMAIL;TYPE=work:nour@example.org
+TEL;TYPE=work:+966 11 555 0199
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Đặng Thị Ngọc Hân
+N:Đặng;Thị Ngọc Hân;;;
+EMAIL;TYPE=work:ngochan@example.org
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:👩🏽‍💻 Priya 🚀
+N:Priya;;;;
+EMAIL;TYPE=work:priya@example.org
+CATEGORIES:🚀 Lançamentos
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Seán O'Brien-Ó Súilleabháin
+N:O'Brien-Ó Súilleabháin;Seán;;;
+EMAIL;TYPE=work:sean.obrien@example.org
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:<script>alert(1)</script> & **negrito**
+N:;;;;
+EMAIL;TYPE=work:xss@example.org
+NOTE:<b>tag</b> & &amp;
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Benachrichtigungseinstellungen-Konfigurationsänderung-Kundenportal-Produktivumgebung
+N:;;;;
+EMAIL;TYPE=work:notificacoes@example.org
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Somente Telefone
+N:;Somente Telefone;;;
+TEL;TYPE=work:+55 (11) 5555-0199
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:María José de la Cruz y Fernández
+N:de la Cruz y Fernández;María José;;;
+EMAIL;TYPE=work:mj.cruz@example.org
+CATEGORIES:Jurídico
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 001
+N:de volume 001;Contato;;;
+EMAIL;TYPE=work:volume-001@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 002
+N:de volume 002;Contato;;;
+EMAIL;TYPE=work:volume-002@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 003
+N:de volume 003;Contato;;;
+EMAIL;TYPE=work:volume-003@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 004
+N:de volume 004;Contato;;;
+EMAIL;TYPE=work:volume-004@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 005
+N:de volume 005;Contato;;;
+EMAIL;TYPE=work:volume-005@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 006
+N:de volume 006;Contato;;;
+EMAIL;TYPE=work:volume-006@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 007
+N:de volume 007;Contato;;;
+EMAIL;TYPE=work:volume-007@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 008
+N:de volume 008;Contato;;;
+EMAIL;TYPE=work:volume-008@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 009
+N:de volume 009;Contato;;;
+EMAIL;TYPE=work:volume-009@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 010
+N:de volume 010;Contato;;;
+EMAIL;TYPE=work:volume-010@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 011
+N:de volume 011;Contato;;;
+EMAIL;TYPE=work:volume-011@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 012
+N:de volume 012;Contato;;;
+EMAIL;TYPE=work:volume-012@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 013
+N:de volume 013;Contato;;;
+EMAIL;TYPE=work:volume-013@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 014
+N:de volume 014;Contato;;;
+EMAIL;TYPE=work:volume-014@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 015
+N:de volume 015;Contato;;;
+EMAIL;TYPE=work:volume-015@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 016
+N:de volume 016;Contato;;;
+EMAIL;TYPE=work:volume-016@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 017
+N:de volume 017;Contato;;;
+EMAIL;TYPE=work:volume-017@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 018
+N:de volume 018;Contato;;;
+EMAIL;TYPE=work:volume-018@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 019
+N:de volume 019;Contato;;;
+EMAIL;TYPE=work:volume-019@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 020
+N:de volume 020;Contato;;;
+EMAIL;TYPE=work:volume-020@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 021
+N:de volume 021;Contato;;;
+EMAIL;TYPE=work:volume-021@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 022
+N:de volume 022;Contato;;;
+EMAIL;TYPE=work:volume-022@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 023
+N:de volume 023;Contato;;;
+EMAIL;TYPE=work:volume-023@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 024
+N:de volume 024;Contato;;;
+EMAIL;TYPE=work:volume-024@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 025
+N:de volume 025;Contato;;;
+EMAIL;TYPE=work:volume-025@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 026
+N:de volume 026;Contato;;;
+EMAIL;TYPE=work:volume-026@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 027
+N:de volume 027;Contato;;;
+EMAIL;TYPE=work:volume-027@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 028
+N:de volume 028;Contato;;;
+EMAIL;TYPE=work:volume-028@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 029
+N:de volume 029;Contato;;;
+EMAIL;TYPE=work:volume-029@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 030
+N:de volume 030;Contato;;;
+EMAIL;TYPE=work:volume-030@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 031
+N:de volume 031;Contato;;;
+EMAIL;TYPE=work:volume-031@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 032
+N:de volume 032;Contato;;;
+EMAIL;TYPE=work:volume-032@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 033
+N:de volume 033;Contato;;;
+EMAIL;TYPE=work:volume-033@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 034
+N:de volume 034;Contato;;;
+EMAIL;TYPE=work:volume-034@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 035
+N:de volume 035;Contato;;;
+EMAIL;TYPE=work:volume-035@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 036
+N:de volume 036;Contato;;;
+EMAIL;TYPE=work:volume-036@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 037
+N:de volume 037;Contato;;;
+EMAIL;TYPE=work:volume-037@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 038
+N:de volume 038;Contato;;;
+EMAIL;TYPE=work:volume-038@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 039
+N:de volume 039;Contato;;;
+EMAIL;TYPE=work:volume-039@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 040
+N:de volume 040;Contato;;;
+EMAIL;TYPE=work:volume-040@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 041
+N:de volume 041;Contato;;;
+EMAIL;TYPE=work:volume-041@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 042
+N:de volume 042;Contato;;;
+EMAIL;TYPE=work:volume-042@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 043
+N:de volume 043;Contato;;;
+EMAIL;TYPE=work:volume-043@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 044
+N:de volume 044;Contato;;;
+EMAIL;TYPE=work:volume-044@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 045
+N:de volume 045;Contato;;;
+EMAIL;TYPE=work:volume-045@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 046
+N:de volume 046;Contato;;;
+EMAIL;TYPE=work:volume-046@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 047
+N:de volume 047;Contato;;;
+EMAIL;TYPE=work:volume-047@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 048
+N:de volume 048;Contato;;;
+EMAIL;TYPE=work:volume-048@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 049
+N:de volume 049;Contato;;;
+EMAIL;TYPE=work:volume-049@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 050
+N:de volume 050;Contato;;;
+EMAIL;TYPE=work:volume-050@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 051
+N:de volume 051;Contato;;;
+EMAIL;TYPE=work:volume-051@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 052
+N:de volume 052;Contato;;;
+EMAIL;TYPE=work:volume-052@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 053
+N:de volume 053;Contato;;;
+EMAIL;TYPE=work:volume-053@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 054
+N:de volume 054;Contato;;;
+EMAIL;TYPE=work:volume-054@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 055
+N:de volume 055;Contato;;;
+EMAIL;TYPE=work:volume-055@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 056
+N:de volume 056;Contato;;;
+EMAIL;TYPE=work:volume-056@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 057
+N:de volume 057;Contato;;;
+EMAIL;TYPE=work:volume-057@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 058
+N:de volume 058;Contato;;;
+EMAIL;TYPE=work:volume-058@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 059
+N:de volume 059;Contato;;;
+EMAIL;TYPE=work:volume-059@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 060
+N:de volume 060;Contato;;;
+EMAIL;TYPE=work:volume-060@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 061
+N:de volume 061;Contato;;;
+EMAIL;TYPE=work:volume-061@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 062
+N:de volume 062;Contato;;;
+EMAIL;TYPE=work:volume-062@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 063
+N:de volume 063;Contato;;;
+EMAIL;TYPE=work:volume-063@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 064
+N:de volume 064;Contato;;;
+EMAIL;TYPE=work:volume-064@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 065
+N:de volume 065;Contato;;;
+EMAIL;TYPE=work:volume-065@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 066
+N:de volume 066;Contato;;;
+EMAIL;TYPE=work:volume-066@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 067
+N:de volume 067;Contato;;;
+EMAIL;TYPE=work:volume-067@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 068
+N:de volume 068;Contato;;;
+EMAIL;TYPE=work:volume-068@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 069
+N:de volume 069;Contato;;;
+EMAIL;TYPE=work:volume-069@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 070
+N:de volume 070;Contato;;;
+EMAIL;TYPE=work:volume-070@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 071
+N:de volume 071;Contato;;;
+EMAIL;TYPE=work:volume-071@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 072
+N:de volume 072;Contato;;;
+EMAIL;TYPE=work:volume-072@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 073
+N:de volume 073;Contato;;;
+EMAIL;TYPE=work:volume-073@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 074
+N:de volume 074;Contato;;;
+EMAIL;TYPE=work:volume-074@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 075
+N:de volume 075;Contato;;;
+EMAIL;TYPE=work:volume-075@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 076
+N:de volume 076;Contato;;;
+EMAIL;TYPE=work:volume-076@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 077
+N:de volume 077;Contato;;;
+EMAIL;TYPE=work:volume-077@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 078
+N:de volume 078;Contato;;;
+EMAIL;TYPE=work:volume-078@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 079
+N:de volume 079;Contato;;;
+EMAIL;TYPE=work:volume-079@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 080
+N:de volume 080;Contato;;;
+EMAIL;TYPE=work:volume-080@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 081
+N:de volume 081;Contato;;;
+EMAIL;TYPE=work:volume-081@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 082
+N:de volume 082;Contato;;;
+EMAIL;TYPE=work:volume-082@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 083
+N:de volume 083;Contato;;;
+EMAIL;TYPE=work:volume-083@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 084
+N:de volume 084;Contato;;;
+EMAIL;TYPE=work:volume-084@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 085
+N:de volume 085;Contato;;;
+EMAIL;TYPE=work:volume-085@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 086
+N:de volume 086;Contato;;;
+EMAIL;TYPE=work:volume-086@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 087
+N:de volume 087;Contato;;;
+EMAIL;TYPE=work:volume-087@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 088
+N:de volume 088;Contato;;;
+EMAIL;TYPE=work:volume-088@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 089
+N:de volume 089;Contato;;;
+EMAIL;TYPE=work:volume-089@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 090
+N:de volume 090;Contato;;;
+EMAIL;TYPE=work:volume-090@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 091
+N:de volume 091;Contato;;;
+EMAIL;TYPE=work:volume-091@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 092
+N:de volume 092;Contato;;;
+EMAIL;TYPE=work:volume-092@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 093
+N:de volume 093;Contato;;;
+EMAIL;TYPE=work:volume-093@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 094
+N:de volume 094;Contato;;;
+EMAIL;TYPE=work:volume-094@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 095
+N:de volume 095;Contato;;;
+EMAIL;TYPE=work:volume-095@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 096
+N:de volume 096;Contato;;;
+EMAIL;TYPE=work:volume-096@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 097
+N:de volume 097;Contato;;;
+EMAIL;TYPE=work:volume-097@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 098
+N:de volume 098;Contato;;;
+EMAIL;TYPE=work:volume-098@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 099
+N:de volume 099;Contato;;;
+EMAIL;TYPE=work:volume-099@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 100
+N:de volume 100;Contato;;;
+EMAIL;TYPE=work:volume-100@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 101
+N:de volume 101;Contato;;;
+EMAIL;TYPE=work:volume-101@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 102
+N:de volume 102;Contato;;;
+EMAIL;TYPE=work:volume-102@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 103
+N:de volume 103;Contato;;;
+EMAIL;TYPE=work:volume-103@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 104
+N:de volume 104;Contato;;;
+EMAIL;TYPE=work:volume-104@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 105
+N:de volume 105;Contato;;;
+EMAIL;TYPE=work:volume-105@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 106
+N:de volume 106;Contato;;;
+EMAIL;TYPE=work:volume-106@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 107
+N:de volume 107;Contato;;;
+EMAIL;TYPE=work:volume-107@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 108
+N:de volume 108;Contato;;;
+EMAIL;TYPE=work:volume-108@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 109
+N:de volume 109;Contato;;;
+EMAIL;TYPE=work:volume-109@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 110
+N:de volume 110;Contato;;;
+EMAIL;TYPE=work:volume-110@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 111
+N:de volume 111;Contato;;;
+EMAIL;TYPE=work:volume-111@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 112
+N:de volume 112;Contato;;;
+EMAIL;TYPE=work:volume-112@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 113
+N:de volume 113;Contato;;;
+EMAIL;TYPE=work:volume-113@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 114
+N:de volume 114;Contato;;;
+EMAIL;TYPE=work:volume-114@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 115
+N:de volume 115;Contato;;;
+EMAIL;TYPE=work:volume-115@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 116
+N:de volume 116;Contato;;;
+EMAIL;TYPE=work:volume-116@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 117
+N:de volume 117;Contato;;;
+EMAIL;TYPE=work:volume-117@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 118
+N:de volume 118;Contato;;;
+EMAIL;TYPE=work:volume-118@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 119
+N:de volume 119;Contato;;;
+EMAIL;TYPE=work:volume-119@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 120
+N:de volume 120;Contato;;;
+EMAIL;TYPE=work:volume-120@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 121
+N:de volume 121;Contato;;;
+EMAIL;TYPE=work:volume-121@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 122
+N:de volume 122;Contato;;;
+EMAIL;TYPE=work:volume-122@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 123
+N:de volume 123;Contato;;;
+EMAIL;TYPE=work:volume-123@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 124
+N:de volume 124;Contato;;;
+EMAIL;TYPE=work:volume-124@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 125
+N:de volume 125;Contato;;;
+EMAIL;TYPE=work:volume-125@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 126
+N:de volume 126;Contato;;;
+EMAIL;TYPE=work:volume-126@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 127
+N:de volume 127;Contato;;;
+EMAIL;TYPE=work:volume-127@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 128
+N:de volume 128;Contato;;;
+EMAIL;TYPE=work:volume-128@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 129
+N:de volume 129;Contato;;;
+EMAIL;TYPE=work:volume-129@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 130
+N:de volume 130;Contato;;;
+EMAIL;TYPE=work:volume-130@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 131
+N:de volume 131;Contato;;;
+EMAIL;TYPE=work:volume-131@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 132
+N:de volume 132;Contato;;;
+EMAIL;TYPE=work:volume-132@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 133
+N:de volume 133;Contato;;;
+EMAIL;TYPE=work:volume-133@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 134
+N:de volume 134;Contato;;;
+EMAIL;TYPE=work:volume-134@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 135
+N:de volume 135;Contato;;;
+EMAIL;TYPE=work:volume-135@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 136
+N:de volume 136;Contato;;;
+EMAIL;TYPE=work:volume-136@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 137
+N:de volume 137;Contato;;;
+EMAIL;TYPE=work:volume-137@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 138
+N:de volume 138;Contato;;;
+EMAIL;TYPE=work:volume-138@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 139
+N:de volume 139;Contato;;;
+EMAIL;TYPE=work:volume-139@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 140
+N:de volume 140;Contato;;;
+EMAIL;TYPE=work:volume-140@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 141
+N:de volume 141;Contato;;;
+EMAIL;TYPE=work:volume-141@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 142
+N:de volume 142;Contato;;;
+EMAIL;TYPE=work:volume-142@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 143
+N:de volume 143;Contato;;;
+EMAIL;TYPE=work:volume-143@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 144
+N:de volume 144;Contato;;;
+EMAIL;TYPE=work:volume-144@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 145
+N:de volume 145;Contato;;;
+EMAIL;TYPE=work:volume-145@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 146
+N:de volume 146;Contato;;;
+EMAIL;TYPE=work:volume-146@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 147
+N:de volume 147;Contato;;;
+EMAIL;TYPE=work:volume-147@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 148
+N:de volume 148;Contato;;;
+EMAIL;TYPE=work:volume-148@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 149
+N:de volume 149;Contato;;;
+EMAIL;TYPE=work:volume-149@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 150
+N:de volume 150;Contato;;;
+EMAIL;TYPE=work:volume-150@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 151
+N:de volume 151;Contato;;;
+EMAIL;TYPE=work:volume-151@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 152
+N:de volume 152;Contato;;;
+EMAIL;TYPE=work:volume-152@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 153
+N:de volume 153;Contato;;;
+EMAIL;TYPE=work:volume-153@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 154
+N:de volume 154;Contato;;;
+EMAIL;TYPE=work:volume-154@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 155
+N:de volume 155;Contato;;;
+EMAIL;TYPE=work:volume-155@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 156
+N:de volume 156;Contato;;;
+EMAIL;TYPE=work:volume-156@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 157
+N:de volume 157;Contato;;;
+EMAIL;TYPE=work:volume-157@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 158
+N:de volume 158;Contato;;;
+EMAIL;TYPE=work:volume-158@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 159
+N:de volume 159;Contato;;;
+EMAIL;TYPE=work:volume-159@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 160
+N:de volume 160;Contato;;;
+EMAIL;TYPE=work:volume-160@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 161
+N:de volume 161;Contato;;;
+EMAIL;TYPE=work:volume-161@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 162
+N:de volume 162;Contato;;;
+EMAIL;TYPE=work:volume-162@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 163
+N:de volume 163;Contato;;;
+EMAIL;TYPE=work:volume-163@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 164
+N:de volume 164;Contato;;;
+EMAIL;TYPE=work:volume-164@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 165
+N:de volume 165;Contato;;;
+EMAIL;TYPE=work:volume-165@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 166
+N:de volume 166;Contato;;;
+EMAIL;TYPE=work:volume-166@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 167
+N:de volume 167;Contato;;;
+EMAIL;TYPE=work:volume-167@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 168
+N:de volume 168;Contato;;;
+EMAIL;TYPE=work:volume-168@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 169
+N:de volume 169;Contato;;;
+EMAIL;TYPE=work:volume-169@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 170
+N:de volume 170;Contato;;;
+EMAIL;TYPE=work:volume-170@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 171
+N:de volume 171;Contato;;;
+EMAIL;TYPE=work:volume-171@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 172
+N:de volume 172;Contato;;;
+EMAIL;TYPE=work:volume-172@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 173
+N:de volume 173;Contato;;;
+EMAIL;TYPE=work:volume-173@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 174
+N:de volume 174;Contato;;;
+EMAIL;TYPE=work:volume-174@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 175
+N:de volume 175;Contato;;;
+EMAIL;TYPE=work:volume-175@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 176
+N:de volume 176;Contato;;;
+EMAIL;TYPE=work:volume-176@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 177
+N:de volume 177;Contato;;;
+EMAIL;TYPE=work:volume-177@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 178
+N:de volume 178;Contato;;;
+EMAIL;TYPE=work:volume-178@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 179
+N:de volume 179;Contato;;;
+EMAIL;TYPE=work:volume-179@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 180
+N:de volume 180;Contato;;;
+EMAIL;TYPE=work:volume-180@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 181
+N:de volume 181;Contato;;;
+EMAIL;TYPE=work:volume-181@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 182
+N:de volume 182;Contato;;;
+EMAIL;TYPE=work:volume-182@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 183
+N:de volume 183;Contato;;;
+EMAIL;TYPE=work:volume-183@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 184
+N:de volume 184;Contato;;;
+EMAIL;TYPE=work:volume-184@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 185
+N:de volume 185;Contato;;;
+EMAIL;TYPE=work:volume-185@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 186
+N:de volume 186;Contato;;;
+EMAIL;TYPE=work:volume-186@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 187
+N:de volume 187;Contato;;;
+EMAIL;TYPE=work:volume-187@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 188
+N:de volume 188;Contato;;;
+EMAIL;TYPE=work:volume-188@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 189
+N:de volume 189;Contato;;;
+EMAIL;TYPE=work:volume-189@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 190
+N:de volume 190;Contato;;;
+EMAIL;TYPE=work:volume-190@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 191
+N:de volume 191;Contato;;;
+EMAIL;TYPE=work:volume-191@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 192
+N:de volume 192;Contato;;;
+EMAIL;TYPE=work:volume-192@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 193
+N:de volume 193;Contato;;;
+EMAIL;TYPE=work:volume-193@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 194
+N:de volume 194;Contato;;;
+EMAIL;TYPE=work:volume-194@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 195
+N:de volume 195;Contato;;;
+EMAIL;TYPE=work:volume-195@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 196
+N:de volume 196;Contato;;;
+EMAIL;TYPE=work:volume-196@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 197
+N:de volume 197;Contato;;;
+EMAIL;TYPE=work:volume-197@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 198
+N:de volume 198;Contato;;;
+EMAIL;TYPE=work:volume-198@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 199
+N:de volume 199;Contato;;;
+EMAIL;TYPE=work:volume-199@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 200
+N:de volume 200;Contato;;;
+EMAIL;TYPE=work:volume-200@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 201
+N:de volume 201;Contato;;;
+EMAIL;TYPE=work:volume-201@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 202
+N:de volume 202;Contato;;;
+EMAIL;TYPE=work:volume-202@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 203
+N:de volume 203;Contato;;;
+EMAIL;TYPE=work:volume-203@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 204
+N:de volume 204;Contato;;;
+EMAIL;TYPE=work:volume-204@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 205
+N:de volume 205;Contato;;;
+EMAIL;TYPE=work:volume-205@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 206
+N:de volume 206;Contato;;;
+EMAIL;TYPE=work:volume-206@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 207
+N:de volume 207;Contato;;;
+EMAIL;TYPE=work:volume-207@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 208
+N:de volume 208;Contato;;;
+EMAIL;TYPE=work:volume-208@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 209
+N:de volume 209;Contato;;;
+EMAIL;TYPE=work:volume-209@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 210
+N:de volume 210;Contato;;;
+EMAIL;TYPE=work:volume-210@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 211
+N:de volume 211;Contato;;;
+EMAIL;TYPE=work:volume-211@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 212
+N:de volume 212;Contato;;;
+EMAIL;TYPE=work:volume-212@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 213
+N:de volume 213;Contato;;;
+EMAIL;TYPE=work:volume-213@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 214
+N:de volume 214;Contato;;;
+EMAIL;TYPE=work:volume-214@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 215
+N:de volume 215;Contato;;;
+EMAIL;TYPE=work:volume-215@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 216
+N:de volume 216;Contato;;;
+EMAIL;TYPE=work:volume-216@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 217
+N:de volume 217;Contato;;;
+EMAIL;TYPE=work:volume-217@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 218
+N:de volume 218;Contato;;;
+EMAIL;TYPE=work:volume-218@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 219
+N:de volume 219;Contato;;;
+EMAIL;TYPE=work:volume-219@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 220
+N:de volume 220;Contato;;;
+EMAIL;TYPE=work:volume-220@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 221
+N:de volume 221;Contato;;;
+EMAIL;TYPE=work:volume-221@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 222
+N:de volume 222;Contato;;;
+EMAIL;TYPE=work:volume-222@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 223
+N:de volume 223;Contato;;;
+EMAIL;TYPE=work:volume-223@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 224
+N:de volume 224;Contato;;;
+EMAIL;TYPE=work:volume-224@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 225
+N:de volume 225;Contato;;;
+EMAIL;TYPE=work:volume-225@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 226
+N:de volume 226;Contato;;;
+EMAIL;TYPE=work:volume-226@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 227
+N:de volume 227;Contato;;;
+EMAIL;TYPE=work:volume-227@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 228
+N:de volume 228;Contato;;;
+EMAIL;TYPE=work:volume-228@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 229
+N:de volume 229;Contato;;;
+EMAIL;TYPE=work:volume-229@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 230
+N:de volume 230;Contato;;;
+EMAIL;TYPE=work:volume-230@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 231
+N:de volume 231;Contato;;;
+EMAIL;TYPE=work:volume-231@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 232
+N:de volume 232;Contato;;;
+EMAIL;TYPE=work:volume-232@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 233
+N:de volume 233;Contato;;;
+EMAIL;TYPE=work:volume-233@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 234
+N:de volume 234;Contato;;;
+EMAIL;TYPE=work:volume-234@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 235
+N:de volume 235;Contato;;;
+EMAIL;TYPE=work:volume-235@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 236
+N:de volume 236;Contato;;;
+EMAIL;TYPE=work:volume-236@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 237
+N:de volume 237;Contato;;;
+EMAIL;TYPE=work:volume-237@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 238
+N:de volume 238;Contato;;;
+EMAIL;TYPE=work:volume-238@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 239
+N:de volume 239;Contato;;;
+EMAIL;TYPE=work:volume-239@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 240
+N:de volume 240;Contato;;;
+EMAIL;TYPE=work:volume-240@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 241
+N:de volume 241;Contato;;;
+EMAIL;TYPE=work:volume-241@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 242
+N:de volume 242;Contato;;;
+EMAIL;TYPE=work:volume-242@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 243
+N:de volume 243;Contato;;;
+EMAIL;TYPE=work:volume-243@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 244
+N:de volume 244;Contato;;;
+EMAIL;TYPE=work:volume-244@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 245
+N:de volume 245;Contato;;;
+EMAIL;TYPE=work:volume-245@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 246
+N:de volume 246;Contato;;;
+EMAIL;TYPE=work:volume-246@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 247
+N:de volume 247;Contato;;;
+EMAIL;TYPE=work:volume-247@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 248
+N:de volume 248;Contato;;;
+EMAIL;TYPE=work:volume-248@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 249
+N:de volume 249;Contato;;;
+EMAIL;TYPE=work:volume-249@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 250
+N:de volume 250;Contato;;;
+EMAIL;TYPE=work:volume-250@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 251
+N:de volume 251;Contato;;;
+EMAIL;TYPE=work:volume-251@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 252
+N:de volume 252;Contato;;;
+EMAIL;TYPE=work:volume-252@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 253
+N:de volume 253;Contato;;;
+EMAIL;TYPE=work:volume-253@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 254
+N:de volume 254;Contato;;;
+EMAIL;TYPE=work:volume-254@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 255
+N:de volume 255;Contato;;;
+EMAIL;TYPE=work:volume-255@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 256
+N:de volume 256;Contato;;;
+EMAIL;TYPE=work:volume-256@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 257
+N:de volume 257;Contato;;;
+EMAIL;TYPE=work:volume-257@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 258
+N:de volume 258;Contato;;;
+EMAIL;TYPE=work:volume-258@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 259
+N:de volume 259;Contato;;;
+EMAIL;TYPE=work:volume-259@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 260
+N:de volume 260;Contato;;;
+EMAIL;TYPE=work:volume-260@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 261
+N:de volume 261;Contato;;;
+EMAIL;TYPE=work:volume-261@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 262
+N:de volume 262;Contato;;;
+EMAIL;TYPE=work:volume-262@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 263
+N:de volume 263;Contato;;;
+EMAIL;TYPE=work:volume-263@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 264
+N:de volume 264;Contato;;;
+EMAIL;TYPE=work:volume-264@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 265
+N:de volume 265;Contato;;;
+EMAIL;TYPE=work:volume-265@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 266
+N:de volume 266;Contato;;;
+EMAIL;TYPE=work:volume-266@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 267
+N:de volume 267;Contato;;;
+EMAIL;TYPE=work:volume-267@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 268
+N:de volume 268;Contato;;;
+EMAIL;TYPE=work:volume-268@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 269
+N:de volume 269;Contato;;;
+EMAIL;TYPE=work:volume-269@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 270
+N:de volume 270;Contato;;;
+EMAIL;TYPE=work:volume-270@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 271
+N:de volume 271;Contato;;;
+EMAIL;TYPE=work:volume-271@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 272
+N:de volume 272;Contato;;;
+EMAIL;TYPE=work:volume-272@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 273
+N:de volume 273;Contato;;;
+EMAIL;TYPE=work:volume-273@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 274
+N:de volume 274;Contato;;;
+EMAIL;TYPE=work:volume-274@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 275
+N:de volume 275;Contato;;;
+EMAIL;TYPE=work:volume-275@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 276
+N:de volume 276;Contato;;;
+EMAIL;TYPE=work:volume-276@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 277
+N:de volume 277;Contato;;;
+EMAIL;TYPE=work:volume-277@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 278
+N:de volume 278;Contato;;;
+EMAIL;TYPE=work:volume-278@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 279
+N:de volume 279;Contato;;;
+EMAIL;TYPE=work:volume-279@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 280
+N:de volume 280;Contato;;;
+EMAIL;TYPE=work:volume-280@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 281
+N:de volume 281;Contato;;;
+EMAIL;TYPE=work:volume-281@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 282
+N:de volume 282;Contato;;;
+EMAIL;TYPE=work:volume-282@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 283
+N:de volume 283;Contato;;;
+EMAIL;TYPE=work:volume-283@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 284
+N:de volume 284;Contato;;;
+EMAIL;TYPE=work:volume-284@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 285
+N:de volume 285;Contato;;;
+EMAIL;TYPE=work:volume-285@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 286
+N:de volume 286;Contato;;;
+EMAIL;TYPE=work:volume-286@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 287
+N:de volume 287;Contato;;;
+EMAIL;TYPE=work:volume-287@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 288
+N:de volume 288;Contato;;;
+EMAIL;TYPE=work:volume-288@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 289
+N:de volume 289;Contato;;;
+EMAIL;TYPE=work:volume-289@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 290
+N:de volume 290;Contato;;;
+EMAIL;TYPE=work:volume-290@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 291
+N:de volume 291;Contato;;;
+EMAIL;TYPE=work:volume-291@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 292
+N:de volume 292;Contato;;;
+EMAIL;TYPE=work:volume-292@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 293
+N:de volume 293;Contato;;;
+EMAIL;TYPE=work:volume-293@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 294
+N:de volume 294;Contato;;;
+EMAIL;TYPE=work:volume-294@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 295
+N:de volume 295;Contato;;;
+EMAIL;TYPE=work:volume-295@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 296
+N:de volume 296;Contato;;;
+EMAIL;TYPE=work:volume-296@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 297
+N:de volume 297;Contato;;;
+EMAIL;TYPE=work:volume-297@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 298
+N:de volume 298;Contato;;;
+EMAIL;TYPE=work:volume-298@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 299
+N:de volume 299;Contato;;;
+EMAIL;TYPE=work:volume-299@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 300
+N:de volume 300;Contato;;;
+EMAIL;TYPE=work:volume-300@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 301
+N:de volume 301;Contato;;;
+EMAIL;TYPE=work:volume-301@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 302
+N:de volume 302;Contato;;;
+EMAIL;TYPE=work:volume-302@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 303
+N:de volume 303;Contato;;;
+EMAIL;TYPE=work:volume-303@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 304
+N:de volume 304;Contato;;;
+EMAIL;TYPE=work:volume-304@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 305
+N:de volume 305;Contato;;;
+EMAIL;TYPE=work:volume-305@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 306
+N:de volume 306;Contato;;;
+EMAIL;TYPE=work:volume-306@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 307
+N:de volume 307;Contato;;;
+EMAIL;TYPE=work:volume-307@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 308
+N:de volume 308;Contato;;;
+EMAIL;TYPE=work:volume-308@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 309
+N:de volume 309;Contato;;;
+EMAIL;TYPE=work:volume-309@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 310
+N:de volume 310;Contato;;;
+EMAIL;TYPE=work:volume-310@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 311
+N:de volume 311;Contato;;;
+EMAIL;TYPE=work:volume-311@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 312
+N:de volume 312;Contato;;;
+EMAIL;TYPE=work:volume-312@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 313
+N:de volume 313;Contato;;;
+EMAIL;TYPE=work:volume-313@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 314
+N:de volume 314;Contato;;;
+EMAIL;TYPE=work:volume-314@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 315
+N:de volume 315;Contato;;;
+EMAIL;TYPE=work:volume-315@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 316
+N:de volume 316;Contato;;;
+EMAIL;TYPE=work:volume-316@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 317
+N:de volume 317;Contato;;;
+EMAIL;TYPE=work:volume-317@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 318
+N:de volume 318;Contato;;;
+EMAIL;TYPE=work:volume-318@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 319
+N:de volume 319;Contato;;;
+EMAIL;TYPE=work:volume-319@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 320
+N:de volume 320;Contato;;;
+EMAIL;TYPE=work:volume-320@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 321
+N:de volume 321;Contato;;;
+EMAIL;TYPE=work:volume-321@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 322
+N:de volume 322;Contato;;;
+EMAIL;TYPE=work:volume-322@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 323
+N:de volume 323;Contato;;;
+EMAIL;TYPE=work:volume-323@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 324
+N:de volume 324;Contato;;;
+EMAIL;TYPE=work:volume-324@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 325
+N:de volume 325;Contato;;;
+EMAIL;TYPE=work:volume-325@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 326
+N:de volume 326;Contato;;;
+EMAIL;TYPE=work:volume-326@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 327
+N:de volume 327;Contato;;;
+EMAIL;TYPE=work:volume-327@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 328
+N:de volume 328;Contato;;;
+EMAIL;TYPE=work:volume-328@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 329
+N:de volume 329;Contato;;;
+EMAIL;TYPE=work:volume-329@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 330
+N:de volume 330;Contato;;;
+EMAIL;TYPE=work:volume-330@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 331
+N:de volume 331;Contato;;;
+EMAIL;TYPE=work:volume-331@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 332
+N:de volume 332;Contato;;;
+EMAIL;TYPE=work:volume-332@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 333
+N:de volume 333;Contato;;;
+EMAIL;TYPE=work:volume-333@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 334
+N:de volume 334;Contato;;;
+EMAIL;TYPE=work:volume-334@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 335
+N:de volume 335;Contato;;;
+EMAIL;TYPE=work:volume-335@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 336
+N:de volume 336;Contato;;;
+EMAIL;TYPE=work:volume-336@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 337
+N:de volume 337;Contato;;;
+EMAIL;TYPE=work:volume-337@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 338
+N:de volume 338;Contato;;;
+EMAIL;TYPE=work:volume-338@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 339
+N:de volume 339;Contato;;;
+EMAIL;TYPE=work:volume-339@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 340
+N:de volume 340;Contato;;;
+EMAIL;TYPE=work:volume-340@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 341
+N:de volume 341;Contato;;;
+EMAIL;TYPE=work:volume-341@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 342
+N:de volume 342;Contato;;;
+EMAIL;TYPE=work:volume-342@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 343
+N:de volume 343;Contato;;;
+EMAIL;TYPE=work:volume-343@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 344
+N:de volume 344;Contato;;;
+EMAIL;TYPE=work:volume-344@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 345
+N:de volume 345;Contato;;;
+EMAIL;TYPE=work:volume-345@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 346
+N:de volume 346;Contato;;;
+EMAIL;TYPE=work:volume-346@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 347
+N:de volume 347;Contato;;;
+EMAIL;TYPE=work:volume-347@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 348
+N:de volume 348;Contato;;;
+EMAIL;TYPE=work:volume-348@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 349
+N:de volume 349;Contato;;;
+EMAIL;TYPE=work:volume-349@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 350
+N:de volume 350;Contato;;;
+EMAIL;TYPE=work:volume-350@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 351
+N:de volume 351;Contato;;;
+EMAIL;TYPE=work:volume-351@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 352
+N:de volume 352;Contato;;;
+EMAIL;TYPE=work:volume-352@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 353
+N:de volume 353;Contato;;;
+EMAIL;TYPE=work:volume-353@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 354
+N:de volume 354;Contato;;;
+EMAIL;TYPE=work:volume-354@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 355
+N:de volume 355;Contato;;;
+EMAIL;TYPE=work:volume-355@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 356
+N:de volume 356;Contato;;;
+EMAIL;TYPE=work:volume-356@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 357
+N:de volume 357;Contato;;;
+EMAIL;TYPE=work:volume-357@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 358
+N:de volume 358;Contato;;;
+EMAIL;TYPE=work:volume-358@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 359
+N:de volume 359;Contato;;;
+EMAIL;TYPE=work:volume-359@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 360
+N:de volume 360;Contato;;;
+EMAIL;TYPE=work:volume-360@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 361
+N:de volume 361;Contato;;;
+EMAIL;TYPE=work:volume-361@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 362
+N:de volume 362;Contato;;;
+EMAIL;TYPE=work:volume-362@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 363
+N:de volume 363;Contato;;;
+EMAIL;TYPE=work:volume-363@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 364
+N:de volume 364;Contato;;;
+EMAIL;TYPE=work:volume-364@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 365
+N:de volume 365;Contato;;;
+EMAIL;TYPE=work:volume-365@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 366
+N:de volume 366;Contato;;;
+EMAIL;TYPE=work:volume-366@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 367
+N:de volume 367;Contato;;;
+EMAIL;TYPE=work:volume-367@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 368
+N:de volume 368;Contato;;;
+EMAIL;TYPE=work:volume-368@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 369
+N:de volume 369;Contato;;;
+EMAIL;TYPE=work:volume-369@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 370
+N:de volume 370;Contato;;;
+EMAIL;TYPE=work:volume-370@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 371
+N:de volume 371;Contato;;;
+EMAIL;TYPE=work:volume-371@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 372
+N:de volume 372;Contato;;;
+EMAIL;TYPE=work:volume-372@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 373
+N:de volume 373;Contato;;;
+EMAIL;TYPE=work:volume-373@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 374
+N:de volume 374;Contato;;;
+EMAIL;TYPE=work:volume-374@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 375
+N:de volume 375;Contato;;;
+EMAIL;TYPE=work:volume-375@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 376
+N:de volume 376;Contato;;;
+EMAIL;TYPE=work:volume-376@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 377
+N:de volume 377;Contato;;;
+EMAIL;TYPE=work:volume-377@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 378
+N:de volume 378;Contato;;;
+EMAIL;TYPE=work:volume-378@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 379
+N:de volume 379;Contato;;;
+EMAIL;TYPE=work:volume-379@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 380
+N:de volume 380;Contato;;;
+EMAIL;TYPE=work:volume-380@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 381
+N:de volume 381;Contato;;;
+EMAIL;TYPE=work:volume-381@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 382
+N:de volume 382;Contato;;;
+EMAIL;TYPE=work:volume-382@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 383
+N:de volume 383;Contato;;;
+EMAIL;TYPE=work:volume-383@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 384
+N:de volume 384;Contato;;;
+EMAIL;TYPE=work:volume-384@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 385
+N:de volume 385;Contato;;;
+EMAIL;TYPE=work:volume-385@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 386
+N:de volume 386;Contato;;;
+EMAIL;TYPE=work:volume-386@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 387
+N:de volume 387;Contato;;;
+EMAIL;TYPE=work:volume-387@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 388
+N:de volume 388;Contato;;;
+EMAIL;TYPE=work:volume-388@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 389
+N:de volume 389;Contato;;;
+EMAIL;TYPE=work:volume-389@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 390
+N:de volume 390;Contato;;;
+EMAIL;TYPE=work:volume-390@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 391
+N:de volume 391;Contato;;;
+EMAIL;TYPE=work:volume-391@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 392
+N:de volume 392;Contato;;;
+EMAIL;TYPE=work:volume-392@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 393
+N:de volume 393;Contato;;;
+EMAIL;TYPE=work:volume-393@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 394
+N:de volume 394;Contato;;;
+EMAIL;TYPE=work:volume-394@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 395
+N:de volume 395;Contato;;;
+EMAIL;TYPE=work:volume-395@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 396
+N:de volume 396;Contato;;;
+EMAIL;TYPE=work:volume-396@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 397
+N:de volume 397;Contato;;;
+EMAIL;TYPE=work:volume-397@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 398
+N:de volume 398;Contato;;;
+EMAIL;TYPE=work:volume-398@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 399
+N:de volume 399;Contato;;;
+EMAIL;TYPE=work:volume-399@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 400
+N:de volume 400;Contato;;;
+EMAIL;TYPE=work:volume-400@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 401
+N:de volume 401;Contato;;;
+EMAIL;TYPE=work:volume-401@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 402
+N:de volume 402;Contato;;;
+EMAIL;TYPE=work:volume-402@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 403
+N:de volume 403;Contato;;;
+EMAIL;TYPE=work:volume-403@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 404
+N:de volume 404;Contato;;;
+EMAIL;TYPE=work:volume-404@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 405
+N:de volume 405;Contato;;;
+EMAIL;TYPE=work:volume-405@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 406
+N:de volume 406;Contato;;;
+EMAIL;TYPE=work:volume-406@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 407
+N:de volume 407;Contato;;;
+EMAIL;TYPE=work:volume-407@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 408
+N:de volume 408;Contato;;;
+EMAIL;TYPE=work:volume-408@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 409
+N:de volume 409;Contato;;;
+EMAIL;TYPE=work:volume-409@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 410
+N:de volume 410;Contato;;;
+EMAIL;TYPE=work:volume-410@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 411
+N:de volume 411;Contato;;;
+EMAIL;TYPE=work:volume-411@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 412
+N:de volume 412;Contato;;;
+EMAIL;TYPE=work:volume-412@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 413
+N:de volume 413;Contato;;;
+EMAIL;TYPE=work:volume-413@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 414
+N:de volume 414;Contato;;;
+EMAIL;TYPE=work:volume-414@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 415
+N:de volume 415;Contato;;;
+EMAIL;TYPE=work:volume-415@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 416
+N:de volume 416;Contato;;;
+EMAIL;TYPE=work:volume-416@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 417
+N:de volume 417;Contato;;;
+EMAIL;TYPE=work:volume-417@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 418
+N:de volume 418;Contato;;;
+EMAIL;TYPE=work:volume-418@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 419
+N:de volume 419;Contato;;;
+EMAIL;TYPE=work:volume-419@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 420
+N:de volume 420;Contato;;;
+EMAIL;TYPE=work:volume-420@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 421
+N:de volume 421;Contato;;;
+EMAIL;TYPE=work:volume-421@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 422
+N:de volume 422;Contato;;;
+EMAIL;TYPE=work:volume-422@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 423
+N:de volume 423;Contato;;;
+EMAIL;TYPE=work:volume-423@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 424
+N:de volume 424;Contato;;;
+EMAIL;TYPE=work:volume-424@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 425
+N:de volume 425;Contato;;;
+EMAIL;TYPE=work:volume-425@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 426
+N:de volume 426;Contato;;;
+EMAIL;TYPE=work:volume-426@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 427
+N:de volume 427;Contato;;;
+EMAIL;TYPE=work:volume-427@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 428
+N:de volume 428;Contato;;;
+EMAIL;TYPE=work:volume-428@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 429
+N:de volume 429;Contato;;;
+EMAIL;TYPE=work:volume-429@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 430
+N:de volume 430;Contato;;;
+EMAIL;TYPE=work:volume-430@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 431
+N:de volume 431;Contato;;;
+EMAIL;TYPE=work:volume-431@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 432
+N:de volume 432;Contato;;;
+EMAIL;TYPE=work:volume-432@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 433
+N:de volume 433;Contato;;;
+EMAIL;TYPE=work:volume-433@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 434
+N:de volume 434;Contato;;;
+EMAIL;TYPE=work:volume-434@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 435
+N:de volume 435;Contato;;;
+EMAIL;TYPE=work:volume-435@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 436
+N:de volume 436;Contato;;;
+EMAIL;TYPE=work:volume-436@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 437
+N:de volume 437;Contato;;;
+EMAIL;TYPE=work:volume-437@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 438
+N:de volume 438;Contato;;;
+EMAIL;TYPE=work:volume-438@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 439
+N:de volume 439;Contato;;;
+EMAIL;TYPE=work:volume-439@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 440
+N:de volume 440;Contato;;;
+EMAIL;TYPE=work:volume-440@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 441
+N:de volume 441;Contato;;;
+EMAIL;TYPE=work:volume-441@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 442
+N:de volume 442;Contato;;;
+EMAIL;TYPE=work:volume-442@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 443
+N:de volume 443;Contato;;;
+EMAIL;TYPE=work:volume-443@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 444
+N:de volume 444;Contato;;;
+EMAIL;TYPE=work:volume-444@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 445
+N:de volume 445;Contato;;;
+EMAIL;TYPE=work:volume-445@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 446
+N:de volume 446;Contato;;;
+EMAIL;TYPE=work:volume-446@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 447
+N:de volume 447;Contato;;;
+EMAIL;TYPE=work:volume-447@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 448
+N:de volume 448;Contato;;;
+EMAIL;TYPE=work:volume-448@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 449
+N:de volume 449;Contato;;;
+EMAIL;TYPE=work:volume-449@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 450
+N:de volume 450;Contato;;;
+EMAIL;TYPE=work:volume-450@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 451
+N:de volume 451;Contato;;;
+EMAIL;TYPE=work:volume-451@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 452
+N:de volume 452;Contato;;;
+EMAIL;TYPE=work:volume-452@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 453
+N:de volume 453;Contato;;;
+EMAIL;TYPE=work:volume-453@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 454
+N:de volume 454;Contato;;;
+EMAIL;TYPE=work:volume-454@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 455
+N:de volume 455;Contato;;;
+EMAIL;TYPE=work:volume-455@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 456
+N:de volume 456;Contato;;;
+EMAIL;TYPE=work:volume-456@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 457
+N:de volume 457;Contato;;;
+EMAIL;TYPE=work:volume-457@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 458
+N:de volume 458;Contato;;;
+EMAIL;TYPE=work:volume-458@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 459
+N:de volume 459;Contato;;;
+EMAIL;TYPE=work:volume-459@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 460
+N:de volume 460;Contato;;;
+EMAIL;TYPE=work:volume-460@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 461
+N:de volume 461;Contato;;;
+EMAIL;TYPE=work:volume-461@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 462
+N:de volume 462;Contato;;;
+EMAIL;TYPE=work:volume-462@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 463
+N:de volume 463;Contato;;;
+EMAIL;TYPE=work:volume-463@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 464
+N:de volume 464;Contato;;;
+EMAIL;TYPE=work:volume-464@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 465
+N:de volume 465;Contato;;;
+EMAIL;TYPE=work:volume-465@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 466
+N:de volume 466;Contato;;;
+EMAIL;TYPE=work:volume-466@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 467
+N:de volume 467;Contato;;;
+EMAIL;TYPE=work:volume-467@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 468
+N:de volume 468;Contato;;;
+EMAIL;TYPE=work:volume-468@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 469
+N:de volume 469;Contato;;;
+EMAIL;TYPE=work:volume-469@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 470
+N:de volume 470;Contato;;;
+EMAIL;TYPE=work:volume-470@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 471
+N:de volume 471;Contato;;;
+EMAIL;TYPE=work:volume-471@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 472
+N:de volume 472;Contato;;;
+EMAIL;TYPE=work:volume-472@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 473
+N:de volume 473;Contato;;;
+EMAIL;TYPE=work:volume-473@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 474
+N:de volume 474;Contato;;;
+EMAIL;TYPE=work:volume-474@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 475
+N:de volume 475;Contato;;;
+EMAIL;TYPE=work:volume-475@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 476
+N:de volume 476;Contato;;;
+EMAIL;TYPE=work:volume-476@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 477
+N:de volume 477;Contato;;;
+EMAIL;TYPE=work:volume-477@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 478
+N:de volume 478;Contato;;;
+EMAIL;TYPE=work:volume-478@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 479
+N:de volume 479;Contato;;;
+EMAIL;TYPE=work:volume-479@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 480
+N:de volume 480;Contato;;;
+EMAIL;TYPE=work:volume-480@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 481
+N:de volume 481;Contato;;;
+EMAIL;TYPE=work:volume-481@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 482
+N:de volume 482;Contato;;;
+EMAIL;TYPE=work:volume-482@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 483
+N:de volume 483;Contato;;;
+EMAIL;TYPE=work:volume-483@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 484
+N:de volume 484;Contato;;;
+EMAIL;TYPE=work:volume-484@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 485
+N:de volume 485;Contato;;;
+EMAIL;TYPE=work:volume-485@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 486
+N:de volume 486;Contato;;;
+EMAIL;TYPE=work:volume-486@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 487
+N:de volume 487;Contato;;;
+EMAIL;TYPE=work:volume-487@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 488
+N:de volume 488;Contato;;;
+EMAIL;TYPE=work:volume-488@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 489
+N:de volume 489;Contato;;;
+EMAIL;TYPE=work:volume-489@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 490
+N:de volume 490;Contato;;;
+EMAIL;TYPE=work:volume-490@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 491
+N:de volume 491;Contato;;;
+EMAIL;TYPE=work:volume-491@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 492
+N:de volume 492;Contato;;;
+EMAIL;TYPE=work:volume-492@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 493
+N:de volume 493;Contato;;;
+EMAIL;TYPE=work:volume-493@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 494
+N:de volume 494;Contato;;;
+EMAIL;TYPE=work:volume-494@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 495
+N:de volume 495;Contato;;;
+EMAIL;TYPE=work:volume-495@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 496
+N:de volume 496;Contato;;;
+EMAIL;TYPE=work:volume-496@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 497
+N:de volume 497;Contato;;;
+EMAIL;TYPE=work:volume-497@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 498
+N:de volume 498;Contato;;;
+EMAIL;TYPE=work:volume-498@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 499
+N:de volume 499;Contato;;;
+EMAIL;TYPE=work:volume-499@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Contato de volume 500
+N:de volume 500;Contato;;;
+EMAIL;TYPE=work:volume-500@northwind-industries-holdings.example.com
+CATEGORIES:Volume (500)
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Grupo vazio (placeholder)
+N:;;;;
+EMAIL;TYPE=work:placeholder@example.org
+CATEGORIES:Sem membros
+END:VCARD

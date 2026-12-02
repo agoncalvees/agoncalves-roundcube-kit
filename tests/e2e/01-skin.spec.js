@@ -13,15 +13,19 @@ test.describe('Skin TRIADE', () => {
     expect(css).toContain('200 /skins/triade/styles/styles.min.css');
     expect(css).toContain('200 /skins/elastic/deps/bootstrap.min.css');
 
-    // Template sobrescrito (login.html): parede de marca + balcão
+    // Template sobrescrito (login.html): "imersão" - a parede cobre a página e o formulário fica sobre ela
     const wall = page.locator('.triade-wall');
     await expect(wall).toHaveAttribute('data-triade-brand', 'triade');
-    // Identidade TRIADE oficial: parede = imagem de fundo, sem textos
-    expect(await wall.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('login-fundo.webp');
-    await expect(page.locator('.triade-wall-mark, .triade-wall-notice, .triade-wall-directory')).toHaveCount(0);
-    const halves = await page.evaluate(() => [document.querySelector('.triade-wall'), document.querySelector('.triade-desk')].map((e) => Math.round(e.getBoundingClientRect().width)));
-    expect(Math.abs(halves[0] - halves[1])).toBeLessThanOrEqual(1); // 50% / 50%
-    expect(await wall.evaluate((el) => getComputedStyle(el).borderRadius)).toBe('0px');
+    // Identidade TRIADE oficial: parede = imagem de fundo, sem comunicado nem diretório
+    expect(await wall.evaluate((el) => getComputedStyle(el, '::before').backgroundImage)).toContain('login-fundo.webp');
+    await expect(page.locator('.triade-login-notice, .triade-login-directory, .triade-desk-tagline')).toHaveCount(0);
+    const [wallBox, deskBox, vw, vh] = await page.evaluate(() => [
+      document.querySelector('.triade-wall').getBoundingClientRect().toJSON(),
+      document.querySelector('.triade-desk').getBoundingClientRect().toJSON(),
+      innerWidth, innerHeight,
+    ]);
+    expect([Math.round(wallBox.width), Math.round(wallBox.height)]).toEqual([vw, vh]); // parede = página inteira
+    expect(Math.abs(deskBox.x + deskBox.width / 2 - vw / 2)).toBeLessThanOrEqual(1); // formulário centralizado
     await expect(page.locator('.triade-desk-title')).toHaveText('Entrar na sua conta');
 
     // Rótulos visíveis (acessibilidade) e campos com largura útil
@@ -41,12 +45,12 @@ test.describe('Skin TRIADE', () => {
     expect(await page.evaluate(() => window.TRIADE?.brand)).toBe('triade');
 
     // Logo e favicon oficiais da TRIADE
-    await expect(page.locator('#logo')).toHaveAttribute('src', /skins\/triade\/images\/triade-logotipo\.webp/);
+    await expect(page.locator('#logo')).toHaveAttribute('src', /skins\/triade\/images\/triade-logotipo-negativo\.webp/);
     await expect(page.locator('link[rel="shortcut icon"]')).toHaveAttribute('href', /skins\/triade\/images\/favicon\.png/);
 
-    // Botão principal com a cor primária TRIADE oficial (Elastic usa #37beff)
-    const btn = await page.locator('#rcmloginsubmit').evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(btn).toBe('rgb(15, 47, 128)');
+    // Botão principal no dourado oficial com texto azul-marinho (Elastic usa #37beff)
+    const btn = await page.locator('#rcmloginsubmit').evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
+    expect(btn).toEqual(['rgb(247, 167, 1)', 'rgb(0, 21, 48)']);
     await shot(page, '01-login-triade');
   });
 
@@ -70,5 +74,20 @@ test.describe('Skin TRIADE', () => {
     expect(menuBg).toBe('rgb(0, 21, 48)'); // azul-marinho do logotipo (Elastic: #2f3a3f)
     expect(await page.evaluate(() => window.rcmail.env.skin)).toBe('triade');
     await shot(page, '02-caixa-de-entrada');
+  });
+
+  // O Elastic deriva o modo escuro da cor principal; com a primária escura da
+  // marca, textos e botões sumiam no fundo. Aqui vêm das variantes "on-dark".
+  test('modo escuro mantém a marca e os textos legíveis', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await login(page, 'admin');
+    await expect(page.locator('html')).toHaveClass(/dark-mode/);
+    const style = (sel, prop) => page.locator(sel).first().evaluate((el, p) => getComputedStyle(el)[p], prop);
+    expect(await style('#layout-menu', 'backgroundColor')).toBe('rgb(0, 21, 48)'); // trilho na cor da marca
+    expect(await style('#taskmenu .action-buttons a', 'color')).toBe('rgb(254, 186, 45)'); // "Criar email" dourado
+    expect(await style('#mailboxlist li.selected > a', 'color')).toBe('rgb(150, 176, 243)'); // pasta selecionada
+    await page.goto('/?_task=mail&_action=compose');
+    expect(await style('.formbuttons button.btn-primary.send', 'backgroundColor')).toBe('rgb(59, 108, 232)'); // "Enviar"
+    await page.goto('/?_task=mail&_mbox=INBOX');
   });
 });

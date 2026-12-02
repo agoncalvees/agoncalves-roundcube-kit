@@ -13,3 +13,12 @@ $labels['triade_login_lead'] = 'Use seu e-mail corporativo e sua senha.';
 $labels['triade_directory_support'] = 'Suporte';
 $labels['triade_directory_phone'] = 'Telefone';
 $labels['triade_directory_help'] = 'Ajuda';
+
+// Lista de mensagens vazia (js/triade.js). $folder e $query são substituídos.
+$labels['triade_list_empty'] = 'Nenhuma mensagem em $folder.';
+$labels['triade_search_empty'] = 'Nenhum resultado para “$query” em $folder.';
+$labels['triade_search_empty_all'] = 'Nenhum resultado para “$query” em todas as pastas.';
+$labels['triade_filter_empty'] = 'Nenhuma mensagem com este filtro em $folder.';
+$labels['triade_contacts_empty'] = 'Nenhum contato em $folder.';
+$labels['triade_contacts_filter_empty'] = 'Nenhum contato encontrado com esta pesquisa.';
+$labels['triade_contacts_search_empty_all'] = 'Nenhum resultado para “$query” em todos os catálogos.';

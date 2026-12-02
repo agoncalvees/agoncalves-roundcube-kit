@@ -1,0 +1,189 @@
+/**
+ * Camada de marca do app (interface interna). A maior parte vem do mapeamento
+ * de variáveis em tokens/_elastic-map.less; aqui ficam só as regras que o
+ * Elastic não expõe por variável. Posições, ícones e rótulos não mudam.
+ */
+
+// Celular: o cabeçalho de cada painel usa a cor forte da marca, que no desktop
+// é o trilho do menu. Vale nos modos claro e escuro.
+@media screen and (max-width: @screen-width-small) {
+    #layout > div > .header,
+    html.dark-mode #layout > div > .header {
+        background-color: @triade-color-wall;
+        border-color: @triade-color-wall;
+        color: @triade-color-wall-ink;
+
+        .header-title,
+        a.button,
+        a.button:before {
+            color: @triade-color-wall-ink;
+        }
+
+        a.button.disabled,
+        a.button.disabled:before {
+            color: @triade-color-wall-ink-soft;
+            opacity: .6;
+        }
+
+        a.button:focus-visible {
+            outline: 2px solid @triade-color-accent;
+            outline-offset: -2px;
+        }
+    }
+}
+
+// Lista de mensagens: assunto e remetente em árabe/hebraico seguem a direção do
+// próprio texto. Sem isso, quando o texto não cabe, o começo (à direita) é que
+// some. O ícone de status continua à esquerda, como nas outras linhas.
+.messagelist td.subject {
+    span.fromto {
+        unicode-bidi: plaintext;
+        text-align: left;
+    }
+
+    span.subject {
+        display: flex;
+        align-items: flex-start;
+
+        > a {
+            min-width: 0;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            unicode-bidi: plaintext;
+            text-align: left;
+        }
+    }
+}
+
+// Barra de ferramentas em telas largas: o Elastic limita cada botão a 6rem, o que
+// corta rótulos em português ("Responder a todos" virava "Responder ...").
+@media screen and (min-width: (@screen-width-large + 1px)) {
+    .menu.toolbar a {
+        max-width: 8rem;
+    }
+}
+
+// Trilho do menu: "Configurações" cabe sem reticências.
+@media screen and (min-width: (@screen-width-medium + 1px)) {
+    #taskmenu a span.inner {
+        font-size: .75rem;
+    }
+}
+
+// Celular e zoom alto: o botão flutuante (Criar) não cobre a última linha da lista.
+@media screen and (max-width: @screen-width-small) {
+    #layout-list .scroller {
+        padding-bottom: (@floating-action-button-size + 1.5rem);
+    }
+}
+
+// Lista vazia ("Discreto", js/triade.js) em mensagens e contatos: uma linha no topo,
+// alinhada ao texto da lista, no lugar do "A lista está vazia." centralizado do Elastic.
+#messagelist ~ .listing-info,
+#contacts-table ~ .listing-info {
+    display: none !important;
+}
+
+.triade-list-empty {
+    margin: 0;
+    padding: 1.25rem 1rem 0 1.75rem;
+    font-size: .9375rem;
+    line-height: 1.5;
+    color: @color-list-secondary;
+
+    &[hidden] {
+        display: none;
+    }
+
+    b {
+        font-weight: 600;
+        color: @color-black;
+    }
+}
+
+.triade-list-empty-reset {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: @color-link;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    cursor: pointer;
+
+    &:hover {
+        color: @color-link-hover;
+    }
+
+    &:focus-visible {
+        outline: 2px solid @color-link;
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+}
+
+html.dark-mode {
+    .triade-list-empty {
+        color: @color-dark-hint;
+
+        b {
+            color: @color-dark-font;
+        }
+    }
+
+    .triade-list-empty-reset {
+        color: @triade-color-link-on-dark;
+
+        &:focus-visible {
+            outline-color: @triade-color-link-on-dark;
+        }
+    }
+}
+
+// Ficha do contato: URL ou e-mail sem pontos de quebra não empurra a página para o
+// lado no celular, e o rótulo ("Residencial") não encosta no valor.
+.contactfieldcontent {
+    overflow-wrap: anywhere;
+}
+
+// (o rótulo tem largura fixa de 6rem no celular e "Residencial" ocupa toda ela)
+.propform.grouped .row.input-group > .contactfieldcontent {
+    padding-left: .5rem;
+}
+
+// Abas (contato, identidade, preferências) em tela estreita: rolam para o lado com
+// o rótulo inteiro, em vez de virarem "Proprie… Pes… Anota…".
+@media screen and (max-width: @screen-width-xs) {
+    .nav-tabs {
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            flex: 0 0 auto;
+            overflow: visible;
+        }
+
+        .nav-link {
+            overflow: visible;
+            text-overflow: clip;
+        }
+    }
+}
+
+// Sugestões de destinatário: o core limita a 400px (mais estreito que o campo), e
+// com vários endereços da mesma pessoa a parte que os diferencia sumia.
+@media screen and (min-width: (@screen-width-small + 1px)) {
+    #rcmKSearchpane {
+        // até 56rem, deixando à esquerda espaço para menu e rótulos; nunca menor que o do core
+        max-width: ~"max(400px, min(56rem, calc(100vw - 18rem)))" !important;
+    }
+}

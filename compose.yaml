@@ -39,7 +39,7 @@ services:
         -Dgreenmail.setup.test.imap
         -Dgreenmail.hostname=0.0.0.0
         -Dgreenmail.users.login=email
-        -Dgreenmail.users=admin:${LAB_PASS_ADMIN}@triade.test,comercial:${LAB_PASS_COMERCIAL}@triade.test,suporte:${LAB_PASS_SUPORTE}@triade.test
+        -Dgreenmail.users=admin:${LAB_PASS_ADMIN}@triade.test,comercial:${LAB_PASS_COMERCIAL}@triade.test,suporte:${LAB_PASS_SUPORTE}@triade.test,aleksandra.wisniewska-kowalczyk:${LAB_PASS_LIMITES}@triade.test
     networks: [backend]
 
   roundcube:
@@ -94,6 +94,7 @@ services:
       LAB_PASS_ADMIN: ${LAB_PASS_ADMIN}
       LAB_PASS_COMERCIAL: ${LAB_PASS_COMERCIAL}
       LAB_PASS_SUPORTE: ${LAB_PASS_SUPORTE}
+      LAB_PASS_LIMITES: ${LAB_PASS_LIMITES}
       PYTHONDONTWRITEBYTECODE: "1"
     volumes:
       - ./lab/seed:/seed:ro

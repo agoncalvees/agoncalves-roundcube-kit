@@ -7,12 +7,11 @@
 	"config": {
 		"product_name": "Webmail GOBPB",
 		"triade_brand": "gobpb",
-		"triade_wall_mark": "GOBPB",
 		"triade_login_subtitle": "Webmail corporativo · identidade provisória",
 		"triade_support_email": "suporte@gobpb.test",
 		"triade_support_phone": "(00) 0000-0000",
 		"skin_logo": {
-			"login": "skins/triade_gobpb/images/logo.svg",
+			"login": "skins/triade_gobpb/images/logo-dark.svg",
 			"login[dark]": "skins/triade_gobpb/images/logo-dark.svg",
 			"*": "skins/triade_gobpb/images/logo-small.svg",
 			"[favicon]": "skins/triade_gobpb/images/favicon.svg"

@@ -12,3 +12,12 @@ $labels['triade_login_lead'] = 'Use your work email and password.';
 $labels['triade_directory_support'] = 'Support';
 $labels['triade_directory_phone'] = 'Phone';
 $labels['triade_directory_help'] = 'Help';
+
+// Empty message list (js/triade.js). $folder and $query are replaced.
+$labels['triade_list_empty'] = 'No messages in $folder.';
+$labels['triade_search_empty'] = 'No results for “$query” in $folder.';
+$labels['triade_search_empty_all'] = 'No results for “$query” in any folder.';
+$labels['triade_filter_empty'] = 'No messages match this filter in $folder.';
+$labels['triade_contacts_empty'] = 'No contacts in $folder.';
+$labels['triade_contacts_filter_empty'] = 'No contacts match this search.';
+$labels['triade_contacts_search_empty_all'] = 'No results for “$query” in any address book.';

@@ -7,12 +7,11 @@
 	"config": {
 		"product_name": "Webmail TERN",
 		"triade_brand": "tern",
-		"triade_wall_mark": "TERN",
 		"triade_login_subtitle": "Webmail corporativo · identidade provisória",
 		"triade_support_email": "suporte@tern.test",
 		"triade_support_phone": "(00) 0000-0000",
 		"skin_logo": {
-			"login": "skins/triade_tern/images/logo.svg",
+			"login": "skins/triade_tern/images/logo-dark.svg",
 			"login[dark]": "skins/triade_tern/images/logo-dark.svg",
 			"*": "skins/triade_tern/images/logo-small.svg",
 			"[favicon]": "skins/triade_tern/images/favicon.svg"

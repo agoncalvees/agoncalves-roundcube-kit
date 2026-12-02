@@ -8,6 +8,50 @@
 
 @color-main:                    @triade-color-primary;
 @color-taskmenu-background:     @triade-color-primary-strong;
-@color-taskmenu-button-action:  lighten(@triade-color-accent, 10%);
-@color-taskmenu-button-action-hover: lighten(@triade-color-accent, 20%);
+@color-taskmenu-button-action:  @triade-color-compose-on-rail;
+@color-taskmenu-button-action-hover: lighten(@triade-color-compose-on-rail, 10%);
 @color-link:                    @triade-color-primary;
+
+// Modo escuro. O Elastic deriva as cores escuras da cor principal escurecendo-a
+// (pensado para o azul-claro #37beff); com uma primária escura o resultado some
+// no fundo. Aqui elas vêm das variantes calculadas para fundo escuro.
+@color-dark-main:                    @triade-color-primary-on-dark;
+@color-dark-list-selected:           @triade-color-link-on-dark;
+@color-dark-information:             shade(@triade-color-primary-on-dark, 40%);
+@color-dark-input-border-focus:      @triade-color-primary-on-dark;
+@color-dark-scrollbar-thumb:         #7c949c;
+@color-dark-blockquote-0:            @triade-color-link-on-dark;
+
+// Camada de marca do app (modo claro). Os neutros do Elastic (cinza-azulado
+// #161b1d, #f4f4f4, #ddd) passam a vir da rampa derivada da cor da identidade:
+// o app inteiro ganha a matiz da marca sem mudar posição, ícone ou rótulo.
+@color-black:                        @triade-n-900;   // texto; os tons "shade" derivam daqui
+@color-black-shade-text:             tint(@color-black, @triade-secondary-tint);
+@color-border:                       @triade-n-200;
+@color-layout-header-background:     @triade-n-50;
+@color-searchbar-background:         @triade-n-50;
+@color-input-border:                 @triade-n-300;
+@color-input-placeholder:            mix(@triade-n-500, #ffffff, 55%);
+@color-attachmentlist-border:        @triade-n-100;
+@color-attachmentlist-background:    @triade-n-50;
+@color-messagepart-border:           @triade-n-100;
+@color-messagepart-background:       @triade-n-50;
+@color-image-upload-background:      @triade-n-50;
+@color-scrollbar-thumb:              @triade-n-300;
+@color-scrollbar-track:              @triade-n-50;
+@color-popover-mobile-dropbutton-background: @triade-n-50;
+@color-btn-secondary-background:     lighten(@color-black, 40%); // era 50%: texto branco a 3,5:1 ("Anexar um arquivo", "Cancelar")
+
+// Mensagem não lida: o ponto usa o destaque da marca (Elastic: amarelo genérico).
+@color-list-unread-status:           @triade-color-accent;
+
+// Derivações do Elastic que quebram com uma primária escura.
+@color-main-dark:                    @triade-color-primary-strong;   // era darken(35%) = preto (cabeçalho dos menus no celular)
+@color-datepicker-highlight-background: tint(@triade-color-primary, 85%); // era lighten(30%): texto azul sobre azul
+
+// Estados com texto branco ou texto colorido sobre branco/seleção: o Elastic usa
+// verde e vermelho claros (2,6:1 e 3,5:1). Valores ≥4,5:1 no branco e na seleção
+// de todas as identidades. @color-error fica: o "Sair" no trilho escuro precisa dele.
+@color-message-success:              #27803a;   // aviso verde, texto branco 4,96:1
+@color-list-flagged:                 #c02a27;   // mensagem sinalizada: ≥4,8:1 na seleção
+@color-btn-danger-background:        #c02a27;   // "Excluir" nos diálogos: texto branco 5,8:1

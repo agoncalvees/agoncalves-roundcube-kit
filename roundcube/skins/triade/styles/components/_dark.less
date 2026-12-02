@@ -1,0 +1,86 @@
+/**
+ * Modo escuro da interface (complementa o mapeamento de variáveis em
+ * tokens/_elastic-map.less). Só corrige os pontos em que o dark.less do Elastic
+ * usa a cor principal diretamente (pensada para um azul-claro) ou descarta a
+ * cor da marca. Posições, ícones e rótulos não mudam.
+ */
+
+html.dark-mode {
+    // O trilho do menu mantém a cor forte da marca, como no modo claro
+    // (o Elastic troca pelo fundo neutro). No celular o menu é um painel e segue o Elastic.
+    @media screen and (min-width: (@screen-width-xs + 1px)) {
+        #layout-menu {
+            background-color: @color-taskmenu-background;
+            border-right-color: @color-taskmenu-background;
+        }
+
+        // Rótulos brancos, como no modo claro: o cinza do Elastic sobre a cor da
+        // marca (item ativo) ficava abaixo de 4,5:1 nas identidades verde e azul.
+        #taskmenu a {
+            color: @color-taskmenu-button;
+        }
+
+        #taskmenu a.selected,
+        #taskmenu a:hover {
+            background-color: @color-taskmenu-button-selected-background;
+        }
+
+        // Modo escuro/Sobre/Sair: o Elastic pinta o fundo neutro escuro e a base do
+        // trilho perdia a cor da marca.
+        #layout-menu .special-buttons a:not(:focus) {
+            background: transparent;
+
+            &:hover {
+                background-color: @color-taskmenu-button-selected-background;
+            }
+        }
+    }
+
+    // "Criar email": o mesmo destaque do modo claro (o Elastic usa a cor principal).
+    #taskmenu .action-buttons a {
+        color: @color-taskmenu-button-action;
+
+        &:hover {
+            color: @color-taskmenu-button-action-hover;
+        }
+    }
+
+    // Botão principal: texto branco (o cinza-claro do Elastic ficava em 3,7:1).
+    .btn-primary,
+    .tox .tox-dialog__footer .tox-button:not(.tox-button--secondary) {
+        color: #fff;
+    }
+
+    // Avisos: texto branco sobre as cores escuras do Elastic (cinza ficava em 4:1).
+    #messagestack div,
+    #messagestack div i.icon:before {
+        color: #fff;
+    }
+
+    // Sinalizada: o vermelho escuro do modo claro some no fundo escuro.
+    .messagelist tr.flagged:not(.deleted) td,
+    .messagelist tr.flagged:not(.deleted) td.subject span.subject a,
+    .messagelist tr.flagged:not(.deleted) td.subject span.date,
+    .messagelist tr.flagged:not(.deleted) td.subject span.fromto,
+    .messagelist tr.flagged:not(.deleted) span.attachment span {
+        color: #ff9b98;   // 4,9:1 na seleção escura, 7,3:1 no fundo
+    }
+
+    // Pontos em que o dark.less usa @color-main diretamente.
+    .tox .tox-dialog__body-nav-item--active,
+    .ui-datepicker .ui-state-highlight,
+    .ui-datepicker.ui-widget-content .ui-state-highlight {
+        color: @triade-color-link-on-dark;
+    }
+}
+
+// Links comuns (ex.: remetente e "Detalhes" no cabeçalho da mensagem).
+// Especificidade igual à de um "a" simples (0,0,1): substitui só o link padrão
+// do Elastic e não passa por cima de menus e listas, estilizados explicitamente.
+:where(html.dark-mode) a:where(:not(.btn):not(.button)) {
+    color: @triade-color-link-on-dark;
+
+    &:hover {
+        color: lighten(@triade-color-link-on-dark, 8%);
+    }
+}

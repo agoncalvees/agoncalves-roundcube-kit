@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T18:00:00.000Z",
+  "title": "Design System: TRIADE Webmail",
+  "extensions": {
+    "colorMeta": {
+      "primary": { "role": "primary", "displayName": "Azul do Fundo Oficial" },
+      "primary-strong": { "role": "primary", "displayName": "Marinho do Logotipo" },
+      "accent": { "role": "secondary", "displayName": "Dourado do Símbolo" },
+      "neutral-900": { "role": "neutral", "displayName": "Tinta da Marca", "tonalRamp": ["#0e131b", "#1b212c", "#29313f", "#b8bdc5", "#d6dade", "#ebecee", "#f5f6f7", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "body": { "displayName": "Body", "purpose": "Base do Elastic (14px) em listas, leitura e formulários." },
+      "list-empty": { "displayName": "Estado vazio", "purpose": "Linha única no topo da lista vazia." },
+      "login-title": { "displayName": "Título do login", "purpose": "Nome do produto sobre a parede." }
+    },
+    "motion": [
+      { "name": "triade-ease-out", "value": "cubic-bezier(.23, 1, .32, 1)", "purpose": "Entrada do login e pressão do botão Entrar; desligado com prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "xs", "value": "480px" },
+      { "name": "small", "value": "768px" },
+      { "name": "medium", "value": "1024px" },
+      { "name": "large", "value": "1200px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal (Enviar, Salvar, Editar).",
+      "html": "<button class=\"ds-btn-primary\">Salvar</button>",
+      "css": ".ds-btn-primary { background: #0f2f80; color: #fff; border: 0; border-radius: .25rem; padding: .375rem .75rem; font: 600 14px 'Atkinson Hyperlegible Next', system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { background: #0c2668; } .ds-btn-primary:focus-visible { outline: 2px solid #0f2f80; outline-offset: 2px; }"
+    },
+    {
+      "name": "Botão de perigo",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Confirmação destrutiva em diálogos.",
+      "html": "<button class=\"ds-btn-danger\">Excluir</button>",
+      "css": ".ds-btn-danger { background: #c02a27; color: #fff; border: 0; border-radius: .25rem; padding: .375rem .75rem; font: 600 14px 'Atkinson Hyperlegible Next', system-ui, sans-serif; cursor: pointer; } .ds-btn-danger:hover { background: #a82421; } .ds-btn-danger:focus-visible { outline: 2px solid #c02a27; outline-offset: 2px; }"
+    },
+    {
+      "name": "Trilho do menu",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "Menu lateral na cor forte da marca, rótulos brancos, Criar em destaque.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-compose\" href=\"#\">Criar email</a><a class=\"ds-rail-item ds-active\" href=\"#\">E-mail</a><a class=\"ds-rail-item\" href=\"#\">Contatos</a></nav>",
+      "css": ".ds-rail { display: flex; flex-direction: column; width: 78px; background: #001530; font: 12px 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-rail a { padding: 1rem .25rem; text-align: center; text-decoration: none; color: #fff; } .ds-rail-compose { color: #feba2d !important; } .ds-rail-item:hover, .ds-active { background: #002b63; }"
+    },
+    {
+      "name": "Estado vazio Discreto",
+      "kind": "custom",
+      "refersTo": "list-empty",
+      "description": "Linha única no topo da lista vazia, com o nome do lugar e o atalho para limpar a busca.",
+      "html": "<p class=\"ds-empty\">Nenhum resultado para “xyzzy” em <b>Caixa de entrada</b>. <button class=\"ds-empty-reset\">Limpar pesquisa</button></p>",
+      "css": ".ds-empty { margin: 0; padding: 1.25rem 1rem 0 1.75rem; font: 15px/1.5 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: #6e7176; } .ds-empty b { font-weight: 600; color: #0e131b; } .ds-empty-reset { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: #0f2f80; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; } .ds-empty-reset:focus-visible { outline: 2px solid #0f2f80; outline-offset: 2px; border-radius: 2px; }"
+    },
+    {
+      "name": "Botão Entrar (login)",
+      "kind": "button",
+      "refersTo": "login-action",
+      "description": "Ação do login sobre a parede da marca.",
+      "html": "<button class=\"ds-login-action\">Entrar</button>",
+      "css": ".ds-login-action { background: #f7a701; color: #001530; border: 0; border-radius: .375rem; padding: .75rem 1.25rem; font: 700 17px 'Atkinson Hyperlegible Next', system-ui, sans-serif; cursor: pointer; transition: background-color .2s ease, transform 160ms cubic-bezier(.23, 1, .32, 1); } .ds-login-action:active { transform: scale(.97); } .ds-login-action:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Marca na frente, Roundcube por baixo",
+    "overview": "Cada cliente reconhece o webmail como produto da própria empresa sem perder nenhum hábito do Elastic. A marca entra por cor, parede do login, logo e matiz dos neutros; nunca pela reorganização da tela. Produto de operação, denso e sem decoração; acessibilidade medida por teste em cada identidade.",
+    "keyCharacteristics": [
+      "Uma base e identidades só por tokens, imagens e textos",
+      "Neutros derivados da cor forte da marca",
+      "Contraste AA medido por teste nos modos claro e escuro",
+      "Estado vazio Discreto em mensagens e contatos"
+    ],
+    "rules": [
+      { "name": "The Measured Contrast Rule", "body": "Cor de identidade que não dá 4,5:1 ganha variante própria (-on-dark, compose-on-rail, secondary-tint).", "section": "colors" },
+      { "name": "The Error Stays Bright Rule", "body": "@color-error não muda; vermelhos sobre claro usam flagged e btn-danger.", "section": "colors" },
+      { "name": "The Slashed Zero Stays Rule", "body": "O zero cortado da Atkinson é intencional; não misturar outra fonte nos dígitos.", "section": "typography" }
+    ],
+    "dos": [
+      "Do mudar identidade só em _brand.less, imagens e meta.json",
+      "Do rodar scripts/test.ps1 após mudar cores",
+      "Do usar o estado vazio Discreto em listas novas"
+    ],
+    "donts": [
+      "Don't mover ou renomear ações do Elastic",
+      "Don't editar o Elastic ou o core",
+      "Don't inventar logotipos oficiais",
+      "Don't animar ações de teclado ou de lista"
+    ]
+  }
+}

@@ -11,6 +11,8 @@ Uso:
   python seed.py              # popula somente se as caixas estiverem vazias
   python seed.py --reset      # apaga tudo (mensagens e pastas extras) e popula de novo
   python seed.py --check      # apenas mostra a contagem por pasta
+  python seed.py --limites    # (re)cria a conta de PIOR CASO (dados no limite do realista)
+  python seed.py --limites --se-vazia   # só cria se a conta estiver vazia (usado pelos testes)
 """
 import argparse
 import imaplib
@@ -38,6 +40,11 @@ ACCOUNTS = {
     "comercial": ("Comercial TRIADE", "comercial@triade.test", os.environ.get("LAB_PASS_COMERCIAL", "")),
     "suporte": ("Suporte TRIADE", "suporte@triade.test", os.environ.get("LAB_PASS_SUPORTE", "")),
 }
+# Conta de pior caso (ferramenta de desenvolvimento, fora das contas de demonstração):
+# nomes longos, sem nome, CJK, RTL, emoji, assuntos sem espaço, pastas profundas,
+# contadores grandes, vazia, uma mensagem. Não entra em report() nem nos testes.
+LIMITES = ("Aleksandra Wiśniewska-Kowalczyk", "aleksandra.wisniewska-kowalczyk@triade.test",
+           os.environ.get("LAB_PASS_LIMITES", ""))
 SPECIAL = ["Sent", "Drafts", "Junk", "Trash"]
 EXTRA = {"admin": ["Projetos", "Projetos.Infraestrutura"], "comercial": ["Clientes", "Clientes.Alfa"], "suporte": ["Chamados encerrados"]}
 
@@ -298,9 +305,138 @@ def plan():
     return boxes, smtp
 
 
+# ---------------------------------------------------------------- pior caso
+def imap_utf7(name):
+    """Nome de pasta em UTF-7 modificado (RFC 3501), para nomes com acento/CJK/emoji."""
+    out, buf = [], ""
+    def flush():
+        if buf:
+            b = buf.encode("utf-16-be")
+            import base64
+            out.append("&" + base64.b64encode(b).decode().rstrip("=").replace("/", ",") + "-")
+    for ch in name:
+        if 0x20 <= ord(ch) <= 0x7E:
+            flush(); buf = ""
+            out.append("&-" if ch == "&" else ch)
+        else:
+            buf += ch
+    flush()
+    return "".join(out)
+
+
+LIMITES_FOLDERS = [
+    "Clientes",
+    "Clientes.Northwind Industries Holdings — Contratos, Aditivos e Notificações Extrajudiciais 2026",
+    "Arquivo",
+    "Arquivo.2026",
+    "Arquivo.2026.Dezembro",
+    "Arquivo.2026.Dezembro.Semana 49",
+    "Arquivo.2026.Dezembro.Semana 49.Pendências do jurídico",
+    "Benachrichtigungseinstellungen",
+    "客户资料",
+    "🚀 Lançamentos",
+    "Vazia",
+    "Uma",
+    "Volume",
+]
+
+NORTHWIND = "northwind-industries-holdings.example.com"
+
+
+def plan_limites():
+    me = LIMITES[:2]
+    box = []
+    d = lambda days, h=9: (NOW - timedelta(days=days)).replace(hour=h, minute=14)
+
+    def add(sender, subject, body, date, flags=(), atts=(), html=None, to=None, cc=None, folder="INBOX", prio=None):
+        m = EmailMessage()
+        m["From"] = f"{sender[0]} <{sender[1]}>" if sender[0] else sender[1]
+        m["To"] = to or f"{me[0]} <{me[1]}>"
+        if cc:
+            m["Cc"] = cc
+        m["Subject"] = subject
+        m["Date"] = format_datetime(date)
+        m["Message-ID"] = make_msgid(domain="limites.test")
+        m["X-Triade-Seed"] = "limites"
+        if prio:
+            m["X-Priority"] = prio
+        m.set_content(body)
+        if html:
+            m.add_alternative(html, subtype="html")
+        for name in atts:
+            data, maintype, subtype = fake_attachment(name)
+            m.add_attachment(data, maintype=maintype, subtype=subtype, filename=name)
+        box.append((folder, list(flags), date, m))
+
+    aleks = ("Aleksandra Wiśniewska-Kowalczyk", f"aleksandra.wisniewska-kowalczyk@{NORTHWIND}")
+    many_to = ", ".join(f"{n} <{e}>" for n, e in PEOPLE) + ", " + ", ".join(
+        f"Equipe {i:02d} <equipe-{i:02d}@{NORTHWIND}>" for i in range(1, 25))
+
+    # Os primeiros da lista são os mais novos: cada um quebra uma coisa diferente.
+    add(aleks, "RES: ENC: RES: Proposta revisada de renovação do contrato anual de suporte e manutenção — versão final aprovada pelo jurídico (com anexos e aditivos)",
+        "Prezados,\n\nSeguem os documentos revisados.\n\nAtenciosamente,\nAleksandra",
+        d(0, 11), flags=["\\Flagged"], prio="1 (Highest)",
+        atts=["Q3 Board Deck — FINAL (revised) v12 [approved by legal].pdf", "IMG_20250914_183022_HDR_portrait_edited_edited.png",
+              "Contrato_Prestacao_Servicos_Suporte_Manutencao_Northwind_Industries_Holdings_2026_assinado.pdf",
+              "aditivo-01.pdf", "aditivo-02.pdf", "aditivo-03.pdf", "planilha-precos.csv", "cronograma.csv",
+              "notas.txt", "ata.pdf", "anexo-tecnico.pdf", "procuracao.pdf"],
+        to=many_to, cc=many_to)
+    add(("", f"bartholomew.fitzgerald@{NORTHWIND}"),
+        "Benachrichtigungseinstellungen_Konfigurationsänderung_Kundenportal_Produktivumgebung_v2",
+        "Sem nome de exibição: só o endereço.", d(0, 10))
+    add(("J", "j@b.test"), "Ok", "ok", d(0, 9), flags=["\\Seen"])
+    add(("王秀英", "wang.xiuying@kehu.example"), "季度报告已更新，请查收附件中的最终版本和财务摘要", "您好，\n\n附件是本季度的报告。", d(1), atts=["季度报告_最终版.pdf"])
+    add(("نور الهدى عبد الرحمن", "nour@example.org"), "تقرير المبيعات الشهري للربع الثالث — النسخة النهائية", "مرحبا،\n\nمرفق التقرير.", d(1, 15))
+    add(("Đặng Thị Ngọc Hân", "ngochan@example.org"), "Cập nhật lịch họp định kỳ hằng tuần của bộ phận kỹ thuật", "Chào anh chị,", d(2))
+    add(("👩🏽‍💻 Priya", "priya@example.org"), "🚀 Lançamento confirmado 🎉✅ — equipe 👩🏽‍💻👨🏿‍🔧", "Tudo pronto! 🎉", d(2, 14), flags=["\\Seen", "\\Answered"])
+    add(("Christopher Alexander Montgomery III", "cmontgomery@example.org"), "", "Mensagem sem assunto.", d(3), flags=["\\Seen"])
+    add(("Seán O'Brien-Ó Súilleabháin", "sean.obrien@example.org"), "<script>alert(1)</script> & **negrito** &amp; <b>tag</b>", "Texto com <b>tags</b> & entidades &amp;.", d(3, 16))
+    add(("Konstantin Oberhauser-Wettstein", "konstantin@example.org"), "Mensagem com data no futuro (relógio errado do remetente)", "Data em 2031.", datetime(2031, 3, 14, 9, 0, tzinfo=TZ), flags=["\\Seen"])
+    add(("Sistema Legado", "noreply@legado.example"), "Data zero (1970-01-01)", "Timestamp zero.", datetime(1970, 1, 1, 0, 0, tzinfo=timezone.utc), flags=["\\Seen"])
+    long_url = f"https://portal.{NORTHWIND}/workspaces/acme/projects/q3-launch/docs/9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f?tab=comments&filter=unresolved&highlight=true"
+    wide = "".join(f"<td style='padding:8px;border:1px solid #ccc'>Coluna {i} com conteúdo</td>" for i in range(1, 13))
+    add(("Newsletter Corporativa Northwind Industries Holdings", f"newsletter@{NORTHWIND}"), "Newsletter HTML com tabela larga, imagem panorâmica e link longo",
+        "Versão texto.", d(4),
+        html=f"<html><body><h1 style='font-size:40px'>Newsletter</h1><p>Acesse: <a href='{long_url}'>{long_url}</a></p>"
+             f"<table style='width:1400px;border-collapse:collapse'><tr>{wide}</tr></table>"
+             f"<p><img src='cid:none' width='4000' height='200' alt='banner panorâmico 4000x200'></p></body></html>")
+    log = "2026-12-01T03:14:07.123Z ERROR [worker-07] " + "/var/lib/aplicacao/fila/processamento/" + "a" * 0 + "lote-9f8e7d6c5b4a4c3d8e2f1a0b9c8d7e6f/" * 6 + "falha.json"
+    add(("Monitoramento", "alertas@monitor.example"), "Alerta: linha de log sem quebras", f"Log:\n{log}\n", d(5), flags=["\\Seen"])
+    add(("María José de la Cruz y Fernández", "mj.cruz@example.org"), "Re: Re: Re: Re: Re: Re: Re: Re: Re: Re: Re: Re: Re: Re: Re: Re: Ajuste no cronograma", "Mais uma resposta.", d(6), flags=["\\Seen", "\\Answered", "$Forwarded"])
+
+    # Pastas: hierarquia profunda, nomes longos, uma mensagem, volume.
+    add(aleks, "Contrato principal", "Arquivado.", d(30), flags=["\\Seen"], folder="Clientes.Northwind Industries Holdings — Contratos, Aditivos e Notificações Extrajudiciais 2026")
+    add(PEOPLE[0], "Pendência", "Arquivado.", d(10), folder="Arquivo.2026.Dezembro.Semana 49.Pendências do jurídico")
+    add(PEOPLE[1], "A única mensagem desta pasta", "Uma só.", d(8), flags=["\\Seen"], folder="Uma")
+    for i in range(1284):
+        p = PEOPLE[i % len(PEOPLE)]
+        add(p, f"Notificação automática nº {i + 1:04d} — processamento em lote", "Mensagem de volume.", d(i // 40 + 1, 8 + i % 10), folder="Volume")
+    return box
+
+
+def seed_limites():
+    if not LIMITES[2]:
+        raise SystemExit("LAB_PASS_LIMITES não definido (.env).")
+    reset("limites")
+    imap = connect("limites")
+    for f in SPECIAL + LIMITES_FOLDERS:
+        ensure_folder(imap, imap_utf7(f))
+    n = 0
+    for folder, flags, date, msg in sorted(plan_limites(), key=lambda x: x[2]):
+        typ, resp = imap.append(f'"{imap_utf7(folder)}"', "(" + " ".join(flags) + ")",
+                                imaplib.Time2Internaldate(date), msg.as_bytes())
+        if typ != "OK":
+            raise SystemExit(f"APPEND falhou em limites/{folder}: {resp}")
+        n += 1
+    for f in sorted(list_folders(imap)):
+        print(f"  {f} = {count(imap, f)}")
+    imap.logout()
+    print(f"Conta de pior caso: {LIMITES[1]} ({n} mensagens).")
+
+
 # ---------------------------------------------------------------- IMAP
 def connect(acc, retries=40):
-    _, email, password = ACCOUNTS[acc]
+    _, email, password = LIMITES if acc == "limites" else ACCOUNTS[acc]
     for attempt in range(retries):
         try:
             imap = imaplib.IMAP4(IMAP_HOST, IMAP_PORT)
@@ -368,10 +504,23 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reset", action="store_true")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--limites", action="store_true")
+    ap.add_argument("--se-vazia", action="store_true", help="com --limites: não recria se já houver mensagens")
     args = ap.parse_args()
 
     if args.check:
         report()
+        return 0
+
+    if args.limites:
+        if args.se_vazia:
+            imap = connect("limites")
+            n = count(imap, "INBOX")
+            imap.logout()
+            if n > 0:
+                print(f"Conta de pior caso já populada ({n} mensagens na INBOX).")
+                return 0
+        seed_limites()
         return 0
 
     if args.reset:
