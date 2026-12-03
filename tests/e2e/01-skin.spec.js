@@ -13,19 +13,23 @@ test.describe('Skin TRIADE', () => {
     expect(css).toContain('200 /skins/triade/styles/styles.min.css');
     expect(css).toContain('200 /skins/elastic/deps/bootstrap.min.css');
 
-    // Template sobrescrito (login.html): "imersão" - a parede cobre a página e o formulário fica sobre ela
+    // Template sobrescrito (login.html): modelo "painel" - imagem à esquerda, painel claro à direita
     const wall = page.locator('.triade-wall');
     await expect(wall).toHaveAttribute('data-triade-brand', 'triade');
     // Identidade TRIADE oficial: parede = imagem de fundo, sem comunicado nem diretório
-    expect(await wall.evaluate((el) => getComputedStyle(el, '::before').backgroundImage)).toContain('login-fundo.webp');
+    expect(await wall.evaluate((el) => getComputedStyle(el).backgroundImage)).toContain('login-fundo.webp');
     await expect(page.locator('.triade-login-notice, .triade-login-directory, .triade-desk-tagline')).toHaveCount(0);
     const [wallBox, deskBox, vw, vh] = await page.evaluate(() => [
       document.querySelector('.triade-wall').getBoundingClientRect().toJSON(),
       document.querySelector('.triade-desk').getBoundingClientRect().toJSON(),
       innerWidth, innerHeight,
     ]);
-    expect([Math.round(wallBox.width), Math.round(wallBox.height)]).toEqual([vw, vh]); // parede = página inteira
-    expect(Math.abs(deskBox.x + deskBox.width / 2 - vw / 2)).toBeLessThanOrEqual(1); // formulário centralizado
+    expect(Math.round(wallBox.x)).toBe(0); // imagem encostada à esquerda
+    expect(Math.round(deskBox.x + deskBox.width)).toBe(vw); // painel encostado à direita
+    expect(Math.round(wallBox.width + deskBox.width)).toBe(vw);
+    expect(deskBox.width).toBeGreaterThanOrEqual(352); // painel: clamp(22rem, 30vw, 30rem)
+    expect(deskBox.width).toBeLessThanOrEqual(480);
+    expect(Math.round(deskBox.height)).toBe(vh);
     await expect(page.locator('.triade-desk-title')).toHaveText('Entrar na sua conta');
 
     // Rótulos visíveis (acessibilidade) e campos com largura útil
@@ -45,12 +49,12 @@ test.describe('Skin TRIADE', () => {
     expect(await page.evaluate(() => window.TRIADE?.brand)).toBe('triade');
 
     // Logo e favicon oficiais da TRIADE
-    await expect(page.locator('#logo')).toHaveAttribute('src', /skins\/triade\/images\/triade-logotipo-negativo\.webp/);
+    await expect(page.locator('#logo')).toHaveAttribute('src', /skins\/triade\/images\/triade-logotipo\.webp/);
     await expect(page.locator('link[rel="shortcut icon"]')).toHaveAttribute('href', /skins\/triade\/images\/favicon\.png/);
 
-    // Botão principal no dourado oficial com texto azul-marinho (Elastic usa #37beff)
+    // Botão principal na cor primária com texto branco (Elastic usa #37beff)
     const btn = await page.locator('#rcmloginsubmit').evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color]);
-    expect(btn).toEqual(['rgb(247, 167, 1)', 'rgb(0, 21, 48)']);
+    expect(btn).toEqual(['rgb(15, 47, 128)', 'rgb(255, 255, 255)']);
     await shot(page, '01-login-triade');
   });
 

@@ -2,27 +2,30 @@
 <!--
 	TRIADE: sobrescreve skins/elastic/templates/login.html (Roundcube 1.6.20).
 	Derivado do Elastic (c) The Roundcube Dev Team - CC BY-SA 3.0.
-	Composição "imersão": a parede de marca (imagem de fundo da identidade sobre a
-	cor forte da marca) ocupa a página inteira e o formulário fica centralizado
-	sobre ela, sem cartão. Abaixo do formulário, só se configurados: comunicado do
-	cliente e diretório de suporte. Textos vêm de config e da localização da skin.
+	Modelo "painel" (padrão de todos os clientes): imagem da identidade ocupando a
+	área à esquerda e um painel claro à direita com logo, título, e-mail e senha na
+	mesma tela, botão Entrar e, se configurados, comunicado e contatos de suporte.
+	O painel vem primeiro no HTML (leitor de tela e Tab chegam ao formulário antes).
 -->
 
 <roundcube:add_label name="triade_login_username" />
+<roundcube:add_label name="triade_login_username_short" />
 <roundcube:add_label name="triade_login_failed" />
 <roundcube:add_label name="loginfailed" />
 
 <div id="layout-content" class="selected no-navbar triade-login" role="main">
-	<div class="triade-wall" aria-hidden="true" data-triade-brand="<roundcube:var name='config:triade_brand' />"></div>
-
-	<section class="triade-desk">
+	<section class="triade-desk"<roundcube:if condition="config:username_domain" /> data-username-domain="1"<roundcube:endif />>
 		<div class="triade-desk-inner">
 			<roundcube:object name="logo" src="/images/logo.svg" id="logo" alt="Logo" />
 			<roundcube:if condition="config:triade_login_subtitle" />
 				<p class="triade-desk-tagline"><roundcube:var name="config:triade_login_subtitle" /></p>
 			<roundcube:endif />
 			<h1 class="triade-desk-title"><roundcube:label name="triade_login_heading" /></h1>
-			<p class="triade-desk-lead"><roundcube:label name="triade_login_lead" /></p>
+			<roundcube:if condition="config:username_domain" />
+				<p class="triade-desk-lead"><roundcube:label name="triade_login_lead_short" /></p>
+			<roundcube:else />
+				<p class="triade-desk-lead"><roundcube:label name="triade_login_lead" /></p>
+			<roundcube:endif />
 			<div id="triade-login-alert" class="triade-login-alert" role="alert" hidden></div>
 			<roundcube:form id="login-form" name="login-form" method="post" class="propform">
 			<roundcube:object name="loginform" form="login-form" size="40" submit=true class="form-control" />
@@ -58,6 +61,8 @@
 			<roundcube:endif />
 		</div>
 	</section>
+
+	<div class="triade-wall" aria-hidden="true" data-triade-brand="<roundcube:var name='config:triade_brand' />"></div>
 </div>
 
 <noscript>

@@ -61,3 +61,27 @@ $config['password_db_dsn'] = '';
 $config['password_query'] = 'SELECT 1 FROM DUAL WHERE 1 = 0';
 $config['password_minimum_length'] = 12;
 
+// Igual à produção: tamanho máximo da mensagem final (anexos já codificados).
+$config['max_message_size'] = '150M';
+
+// Multiempresa como o servidor de produção: o isolamento por cliente é feito com blocos if por
+// HTTP_HOST neste mesmo arquivo (include_host_config fica desligado, como em produção).
+// localhost = demais clientes; 127.0.0.1 = webmail.tern.com.br.
+$config['include_host_config'] = false;
+
+// TERN_AUTH (simula o bloco já existente em produção): login só com o usuário,
+// o servidor completa o domínio.
+if (strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '', 2)[0]) === '127.0.0.1') {
+    $config['username_domain'] = 'triade.test';
+    $config['username_domain_forced'] = false;
+    $config['product_name'] = 'Webmail TERN';
+}
+
+// TERN_TRIADE_SKIN - mesmo trecho do pacote (scripts/package.ps1 -Identidade tern),
+// trocando só o host. Fica DEPOIS das definições globais de plugins e skins.
+if (strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '', 2)[0]) === '127.0.0.1') {
+    $config['skin'] = 'triade_tern';
+    $config['skins_allowed'] = ['triade_tern'];
+    $config['dont_override'] = array_values(array_unique(array_merge((array) ($config['dont_override'] ?? []), ['skin'])));
+    $config['plugins'] = array_values(array_unique(array_merge((array) ($config['plugins'] ?? []), ['triade'])));
+}

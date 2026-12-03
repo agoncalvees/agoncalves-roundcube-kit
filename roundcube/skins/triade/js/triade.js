@@ -49,12 +49,15 @@
         var userInput = document.getElementById('rcmloginuser');
 
         // O acesso é sempre pelo e-mail completo: o rótulo "Usuário" do core vira "E-mail".
-        if (userLabel && label('triade_login_username')) {
-            userLabel.textContent = label('triade_login_username');
+        // Com username_domain configurado o servidor completa o domínio: "Usuário ou e-mail".
+        var shortLogin = !!document.querySelector('.triade-desk[data-username-domain]');
+        var userText = label(shortLogin ? 'triade_login_username_short' : 'triade_login_username');
+        if (userLabel && userText) {
+            userLabel.textContent = userText;
         }
         if (userInput) {
             userInput.setAttribute('autocomplete', 'username');
-            userInput.setAttribute('inputmode', 'email');
+            if (!shortLogin) userInput.setAttribute('inputmode', 'email');
         }
 
         rc.addEventListener('message', function (e) {
@@ -500,10 +503,18 @@
         document.documentElement.classList.add('triade-reading-on');
 
         // Avatar com iniciais no lugar da silhueta genérica (foto real do contato fica).
+        // A foto começa apontando para o servidor e, sem foto, o onerror do Roundcube a troca
+        // pela silhueta: por isso conferimos agora e de novo quando a imagem carregar/falhar.
         var photo = header.querySelector('img.contactphoto');
-        if (photo && /contactpic\.svg$/.test(photo.getAttribute('src') || '')) {
+        function useInitials() {
+            if (!photo || photo.hidden || !/contactpic\.svg$/.test(photo.getAttribute('src') || '')) return;
             photo.hidden = true;
             header.insertBefore(el('span', { className: 'triade-avatar', 'aria-hidden': 'true', text: initials(msg.from) }), photo);
+        }
+        if (photo) {
+            photo.addEventListener('load', useInitials);
+            photo.addEventListener('error', function () { window.setTimeout(useInitials, 0); });
+            useInitials();
         }
 
         var summary = el('div', { className: 'triade-summary' });
@@ -620,16 +631,72 @@
         var ta = el('textarea', { 'aria-label': label('triade.qr_text'), rows: '4' });
         var discard = el('button', { type: 'button', className: 'btn btn-secondary triade-qr-discard', text: label('triade.qr_discard') });
         var send = el('button', { type: 'submit', className: 'btn btn-primary triade-qr-send', text: label('triade.qr_send') });
+        // Anexos: botão + arrastar e soltar; a lista mostra nome, tamanho e remover.
+        var files = [];
+        var fileInput = el('input', { type: 'file', multiple: 'multiple', className: 'triade-qr-file-input', tabindex: '-1', 'aria-hidden': 'true' });
+        var attach = el('button', { type: 'button', className: 'btn btn-secondary triade-qr-attach', text: label('triade.qr_attach'), title: label('triade.qr_attach_title') });
+        var fileList = el('ul', { className: 'triade-qr-files', 'aria-label': label('triade.qr_files'), hidden: 'hidden' });
         var box = el('form', { className: 'triade-qr-box', hidden: 'hidden' }, [
             el('div', { className: 'triade-qr-to' }, [toLine, ' · ', full]),
             ta,
-            el('div', { className: 'triade-qr-actions' }, [el('span', { className: 'triade-qr-hint', text: label('triade.qr_hint') }), el('span', { className: 'triade-qr-buttons' }, [discard, send])])
+            fileList,
+            fileInput,
+            el('div', { className: 'triade-qr-actions' }, [
+                el('span', { className: 'triade-qr-tools' }, [attach, el('span', { className: 'triade-qr-hint', text: label('triade.qr_hint') })]),
+                el('span', { className: 'triade-qr-buttons' }, [discard, send])
+            ])
         ]);
         var status = el('div', { className: 'triade-qr-status', role: 'status', 'aria-live': 'polite' });
         var section = el('section', { className: 'triade-qr', 'aria-label': label('triade.qr_region') }, [row, box, status]);
         sheet.appendChild(section);
 
         function setState(state) { section.setAttribute('data-state', state); }
+        // Tamanho legível no idioma do usuário (o JS do Roundcube 1.6 não tem show_bytes).
+        function bytes(n) {
+            var units = ['B', 'KB', 'MB', 'GB'], i = 0;
+            while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+            var lang = (rc.env.locale || 'pt_BR').replace('_', '-');
+            return new Intl.NumberFormat(lang, { maximumFractionDigits: i && n < 10 ? 1 : 0 }).format(n) + ' ' + units[i];
+        }
+        function renderFiles() {
+            fileList.textContent = '';
+            files.forEach(function (f, i) {
+                var remove = el('button', { type: 'button', className: 'triade-qr-file-remove', 'aria-label': label('triade.qr_remove_file', { name: f.name }), title: label('triade.qr_remove_file', { name: f.name }) });
+                remove.addEventListener('click', function () {
+                    files.splice(i, 1); renderFiles();
+                    (fileList.querySelector('.triade-qr-file-remove') || attach).focus();
+                });
+                fileList.appendChild(el('li', { className: 'triade-qr-file' }, [
+                    el('span', { className: 'triade-qr-file-name', text: f.name, title: f.name }),
+                    el('span', { className: 'triade-qr-file-size', text: bytes(f.size) }),
+                    remove
+                ]));
+            });
+            fileList.hidden = !files.length;
+        }
+        // Limites efetivos do servidor (plugin triade: upload_max_filesize, post_max_size,
+        // max_message_size e max_file_uploads). O servidor confere de novo com o corpo real.
+        function addFiles(list) {
+            var lim = (rc.env.triade && rc.env.triade.upload) || {};
+            var total = files.reduce(function (s, f) { return s + f.size; }, 0);
+            var problem = '';
+            Array.prototype.forEach.call(list || [], function (f) {
+                if (files.some(function (g) { return g.name === f.name && g.size === f.size; })) return;
+                if (lim.file && f.size > lim.file) {
+                    problem = label('triade.qr_file_too_big', { name: f.name, size: bytes(lim.file) }); return;
+                }
+                if (lim.count && files.length >= lim.count) {
+                    problem = label('triade.qr_too_many', { n: lim.count }); return;
+                }
+                if (lim.total && total + f.size > lim.total) {
+                    problem = label('triade.qr_too_big', { size: bytes(lim.total) }); return;
+                }
+                total += f.size; files.push(f);
+            });
+            renderFiles();
+            status.textContent = problem;
+        }
+        function clearFiles() { files = []; renderFiles(); }
         function open(replyAll) {
             all = !!replyAll;
             toLine.textContent = label('triade.qr_to', { list: all ? everyone.join(', ') : fromName });
@@ -639,11 +706,12 @@
         }
         function close() {
             box.hidden = true; row.hidden = false; ta.value = ''; store && store.removeItem(key);
+            clearFiles();
             setState('idle');
         }
         function cancelPending() {
             window.clearInterval(timer); timer = null;
-            ta.disabled = send.disabled = discard.disabled = false;
+            ta.disabled = send.disabled = discard.disabled = attach.disabled = false;
             status.textContent = '';
             setState('open');
             ta.focus();
@@ -652,11 +720,31 @@
             window.clearInterval(timer); timer = null;
             setState('sending');
             status.textContent = rc.gettext('sendingmessage');
-            rc.http_post('plugin.triade-quick-reply', { _uid: rc.env.uid, _mbox: rc.env.mailbox, _text: ta.value, _all: all ? 1 : '' }, rc.set_busy(true, 'sendingmessage'));
+            // multipart (FormData) para levar os anexos; a resposta é tratada pelo Roundcube como um POST comum.
+            var lock = rc.set_busy(true, 'sendingmessage');
+            var fd = new FormData();
+            fd.append('_uid', rc.env.uid);
+            fd.append('_mbox', rc.env.mailbox);
+            fd.append('_text', ta.value);
+            fd.append('_all', all ? '1' : '');
+            fd.append('_remote', '1');
+            fd.append('_unlock', lock);
+            files.forEach(function (f) { fd.append('_files[]', f, f.name); });
+            fd.append('_files_count', String(files.length)); // o PHP descarta, sem avisar, o que passar de max_file_uploads
+            window.jQuery.ajax({
+                type: 'POST', url: rc.url('plugin.triade-quick-reply'), data: fd,
+                processData: false, contentType: false, dataType: 'json',
+                headers: { 'X-Roundcube-Request': rc.env.request_token },
+                success: function (response) { rc.http_response(response); },
+                error: function (xhr, status, err) {
+                    rc.http_error(xhr, status, err, lock, 'plugin.triade-quick-reply');
+                    rc.triggerEvent('plugin.triade_qr_failed', {});
+                }
+            });
         }
         function submit() {
             if (!ta.value.trim()) { status.textContent = label('triade.qr_empty'); ta.focus(); return; }
-            ta.disabled = send.disabled = discard.disabled = true;
+            ta.disabled = send.disabled = discard.disabled = attach.disabled = true;
             setState('pending');
             left = QR_DELAY;
             var undo = el('button', { type: 'button', className: 'triade-qr-undo', text: label('triade.qr_undo') });
@@ -675,11 +763,41 @@
         allBtn && allBtn.addEventListener('click', function () { open(true); });
         fwdBtn.addEventListener('click', function () { rc.command('forward'); });
         discard.addEventListener('click', close);
+        attach.addEventListener('click', function () { fileInput.click(); });
+        fileInput.addEventListener('change', function () { addFiles(fileInput.files); fileInput.value = ''; attach.focus(); });
+        // Arrastar arquivos para a caixa de resposta.
+        var dragDepth = 0;
+        box.addEventListener('dragenter', function (e) {
+            if (!e.dataTransfer || Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') < 0) return;
+            e.preventDefault(); dragDepth++; box.classList.add('is-dragging');
+        });
+        box.addEventListener('dragover', function (e) { if (box.classList.contains('is-dragging')) e.preventDefault(); });
+        box.addEventListener('dragleave', function () { if (--dragDepth <= 0) { dragDepth = 0; box.classList.remove('is-dragging'); } });
+        box.addEventListener('drop', function (e) {
+            if (!box.classList.contains('is-dragging')) return;
+            e.preventDefault(); dragDepth = 0; box.classList.remove('is-dragging');
+            if (!ta.disabled) addFiles(e.dataTransfer.files);
+        });
         box.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
-        full.addEventListener('click', function () {
+        function openFull() {
             store && store.setItem('triade_qr_handoff', JSON.stringify({ at: Date.now(), text: ta.value }));
             store && store.removeItem(key);
             rc.command(all ? 'reply-all' : 'reply');
+        }
+        full.addEventListener('click', function () {
+            if (!files.length) { openFull(); return; }
+            // O texto vai para o editor completo, mas os arquivos não: avisa antes de sair.
+            var go = el('button', { type: 'button', className: 'triade-qr-undo', text: label('triade.qr_full_anyway') });
+            var stay = el('button', { type: 'button', className: 'triade-qr-full', text: label('triade.qr_full_stay') });
+            go.addEventListener('click', openFull);
+            stay.addEventListener('click', function () { status.textContent = ''; ta.focus(); });
+            status.textContent = '';
+            status.appendChild(el('span', { text: files.length === 1 ? label('triade.qr_full_file') : label('triade.qr_full_files', { n: files.length }) }));
+            status.appendChild(document.createTextNode(' '));
+            status.appendChild(go);
+            status.appendChild(document.createTextNode(' · '));
+            status.appendChild(stay);
+            go.focus();
         });
         ta.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submit(); }
@@ -696,7 +814,8 @@
 
         rc.addEventListener('plugin.triade_qr_sent', function () {
             store && store.removeItem(key);
-            box.hidden = true; ta.value = ''; ta.disabled = send.disabled = discard.disabled = false;
+            box.hidden = true; ta.value = ''; ta.disabled = send.disabled = discard.disabled = attach.disabled = false;
+            clearFiles();
             setState('sent');
             status.textContent = label('triade.qr_sent', { list: all ? everyone.join(', ') : fromName });
             row.hidden = false;
@@ -707,7 +826,7 @@
             } catch (e) { /* outra origem */ }
         });
         rc.addEventListener('plugin.triade_qr_failed', function () {
-            ta.disabled = send.disabled = discard.disabled = false;
+            ta.disabled = send.disabled = discard.disabled = attach.disabled = false;
             setState('open');
             status.textContent = label('triade.qr_failed');
             ta.focus();

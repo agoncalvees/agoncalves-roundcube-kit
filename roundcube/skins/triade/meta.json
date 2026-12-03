@@ -8,7 +8,7 @@
 	"config": {
 		"triade_brand": "triade",
 		"skin_logo": {
-			"login": "skins/triade/images/triade-logotipo-negativo.webp",
+			"login": "skins/triade/images/triade-logotipo.webp",
 			"login[dark]": "skins/triade/images/triade-logotipo-negativo.webp",
 			"*": "skins/triade/images/triade-simbolo-quadrado.webp",
 			"[favicon]": "skins/triade/images/favicon.png"

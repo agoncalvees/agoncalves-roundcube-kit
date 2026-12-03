@@ -576,6 +576,146 @@ li.triade-att:focus-within .triade-att-over {
     }
 }
 
+/* Anexos da resposta rápida */
+
+.triade-qr-tools {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0;
+}
+
+.triade-qr-box .btn.triade-qr-attach {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    border: 1px solid @triade-n-300;
+    background: transparent;
+    color: @triade-ink;
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            border-color: @triade-n-500;
+            background: @triade-n-50;
+            color: @triade-ink;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid @triade-color-primary;
+        outline-offset: 2px;
+        box-shadow: none;
+    }
+
+    &:before {
+        &:extend(.font-icon-class);
+        content: @fa-var-paperclip;
+        float: none;
+        width: auto;
+        height: auto;
+        margin: 0;
+        line-height: 1;
+    }
+}
+
+.triade-qr-file-input {
+    display: none;
+}
+
+.triade-qr-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+    margin: .625rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.triade-qr-file {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    max-width: 100%;
+    min-height: 2.25rem;
+    padding: 0 .25rem 0 .75rem;
+    border: 1px solid @triade-n-200;
+    border-radius: .5rem;
+    background: @triade-n-50;
+    font-size: .8125rem;
+
+    &:before {
+        &:extend(.font-icon-class);
+        content: @fa-var-paperclip;
+        float: none;
+        width: auto;
+        height: auto;
+        margin: 0;
+        line-height: 1;
+        color: @triade-ink-soft;
+    }
+}
+
+.triade-qr-file-name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: @triade-ink;
+}
+
+.triade-qr-file-size {
+    flex: none;
+    color: @triade-ink-soft;
+    font-variant-numeric: tabular-nums;
+}
+
+.triade-qr-file-remove {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: .375rem;
+    background: none;
+    color: @triade-ink-soft;
+    cursor: pointer;
+
+    &:before {
+        &:extend(.font-icon-class);
+        content: @fa-var-times;
+        float: none;
+        width: auto;
+        height: auto;
+        margin: 0;
+        line-height: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            background: @triade-n-100;
+            color: @triade-ink;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid @triade-color-primary;
+        outline-offset: 1px;
+    }
+}
+
+// Arrastando arquivos sobre a caixa de resposta
+.triade-qr-box.is-dragging textarea {
+    border-style: dashed;
+    background: @triade-n-50;
+}
+
 .triade-qr-status {
     font-size: .875rem;
     color: @triade-ink-soft;
@@ -756,6 +896,43 @@ html.dark-mode {
     .triade-qr-full,
     .triade-qr-undo {
         color: @triade-color-link-on-dark;
+    }
+
+    .triade-qr-box .btn.triade-qr-attach {
+        border-color: @color-dark-input-border;
+        color: @color-dark-font;
+
+        &:hover {
+            background: @color-dark-input-background-focus;
+            color: @color-dark-font;
+        }
+    }
+
+    .triade-qr-file {
+        border-color: @color-dark-border;
+        background: @color-dark-input-background;
+
+        &:before {
+            color: @color-dark-hint;
+        }
+    }
+
+    .triade-qr-file-name {
+        color: @color-dark-font;
+    }
+
+    .triade-qr-file-size,
+    .triade-qr-file-remove {
+        color: @color-dark-hint;
+    }
+
+    .triade-qr-file-remove:hover {
+        background: @color-dark-list-selected-background;
+        color: @color-dark-font;
+    }
+
+    .triade-qr-box.is-dragging textarea {
+        background: @color-dark-input-background-focus;
     }
 
     .triade-qr[data-state="sent"] .triade-qr-status {

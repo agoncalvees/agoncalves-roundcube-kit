@@ -42,3 +42,6 @@ $labels['triade_att_one'] = '1 anexo';
 $labels['triade_att_many'] = '$n anexos';
 $labels['triade_att_view'] = 'Ver';
 $labels['triade_att_download'] = 'Baixar';
+// Quando o servidor completa o domínio (username_domain), o usuário pode digitar só o nome.
+$labels['triade_login_username_short'] = 'Usuário ou e-mail';
+$labels['triade_login_lead_short'] = 'Use seu usuário (ou e-mail completo) e sua senha.';

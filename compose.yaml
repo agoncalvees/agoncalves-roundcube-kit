@@ -68,13 +68,15 @@ services:
       # password: somente para validar a UI do plugin sob a skin (troca de senha NÃO funciona no lab)
       # triade: plugin próprio da skin (Preferências > Aparência, configuração por cliente)
       ROUNDCUBEMAIL_PLUGINS: archive,zipdownload,markasjunk,password,triade
-      ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE: 10M
+      ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE: 100M # post_max_size e memória: lab/roundcube/php
       ROUNDCUBEMAIL_LOCALE: pt_BR.UTF-8 UTF-8
       # 1 = compila LESS no navegador (devel_mode do Roundcube); 0 = usa .min.css
       LAB_DEVEL_MODE: ${LAB_DEVEL_MODE:-0}
     volumes:
       # Configuração do laboratório (incluída automaticamente pelo entrypoint oficial)
       - ./lab/roundcube/config:/var/roundcube/config:ro
+      # Limites de PHP iguais aos de produção (upload 100M, post 150M, memória 512M)
+      - ./lab/roundcube/php/zz-triade-lab.ini:/usr/local/etc/php/conf.d/zz-triade-lab.ini:ro
       # Skins em desenvolvimento (bind mounts: edição no Windows reflete sem rebuild)
       - ./roundcube/skins/triade:/var/www/html/skins/triade:ro
       - ./roundcube/skins/triade_gobpb:/var/www/html/skins/triade_gobpb:ro

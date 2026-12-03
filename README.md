@@ -33,7 +33,8 @@ projeto Compose `triade-webmail`, separado de qualquer outro projeto da distro.
 .\scripts\seed.ps1 -Reset      # recria as mensagens fictícias (-Check só conta)
 .\scripts\seed.ps1 -Limites    # recria a conta de pior caso (nomes longos, RTL, 1.284 msgs; ~2 min)
 .\scripts\test.ps1             # verificações de infraestrutura + Playwright
-.\scripts\package.ps1          # gera dist\triade-skins-<versão>.tar.gz
+.\scripts\package.ps1          # gera dist\triade-skins-<versão>.tar.gz (todas as identidades)
+.\scripts\package.ps1 -Identidade tern   # só base + TERN + plugin + config-tern.inc.php
 .\scripts\start.ps1 -Skin triade_tern   # sobe com outra identidade como padrão
 ```
 

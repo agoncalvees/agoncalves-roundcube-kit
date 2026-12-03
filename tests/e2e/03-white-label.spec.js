@@ -28,9 +28,9 @@ async function gotoMail(page) {
 }
 
 const BRANDS = [
-  { skin: 'triade_gobpb', brand: 'gobpb', title: 'Webmail GOBPB', menu: 'rgb(31, 94, 58)' },
-  { skin: 'triade_tern', brand: 'tern', title: 'Webmail TERN', menu: 'rgb(11, 79, 108)' },
-  { skin: 'triade_danaus', brand: 'danaus', title: 'Webmail DANAUS', menu: 'rgb(90, 42, 14)' },
+  { skin: 'triade_gobpb', brand: 'gobpb', title: 'Webmail GOBPB', menu: 'rgb(31, 94, 58)', files: ['images/logo.svg', 'images/logo-small.svg', 'images/favicon.svg'], menuLogo: 'logo-small\.svg' },
+  { skin: 'triade_tern', brand: 'tern', title: 'Webmail TERN', menu: 'rgb(42, 43, 42)', files: ['images/tern-logo.webp', 'images/tern-logo-negativo.webp', 'images/tern-simbolo-negativo.webp', 'images/favicon.png'], menuLogo: 'tern-simbolo-negativo\.webp' },
+  { skin: 'triade_danaus', brand: 'danaus', title: 'Webmail DANAUS', menu: 'rgb(90, 42, 14)', files: ['images/logo.svg', 'images/logo-small.svg', 'images/favicon.svg'], menuLogo: 'logo-small\.svg' },
 ];
 
 test.describe.configure({ mode: 'serial', timeout: 120_000 }); // troca de skin recarrega a página: é lenta
@@ -41,8 +41,8 @@ test.describe('Arquitetura white-label (skins de identidade herdando triade)', (
       const r = await request.get(`/skins/triade/${f}`);
       expect(r.status(), `triade/${f}`).toBe(200);
     }
-    for (const s of BRANDS.map((b) => b.skin)) {
-      for (const f of ['styles/styles.min.css', 'images/logo.svg', 'images/logo-small.svg', 'images/favicon.svg']) {
+    for (const { skin: s, files } of BRANDS) {
+      for (const f of ['styles/styles.min.css', ...files]) {
         const r = await request.get(`/skins/${s}/${f}`);
         expect(r.status(), `${s}/${f}`).toBe(200);
       }
@@ -58,11 +58,11 @@ test.describe('Arquitetura white-label (skins de identidade herdando triade)', (
       expect(await page.evaluate(() => window.rcmail.env.skin)).toBe(b.skin);
       expect(await cssVar(page, '--triade-brand')).toBe(b.brand);
       expect(await page.locator('#layout-menu').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(b.menu);
-      await expect(page.locator('#layout-menu #logo')).toHaveAttribute('src', new RegExp(`skins/${b.skin}/images/logo-small\\.svg`));
+      await expect(page.locator('#layout-menu #logo')).toHaveAttribute('src', new RegExp(`skins/${b.skin}/images/${b.menuLogo}`));
       expect(await page.title()).toContain(b.title);
       // Painel de leitura vazio: watermark.html da triade, com o símbolo da identidade.
       await expect(page.locator('#messagecontframe')).toHaveAttribute('src', /skins\/triade\/watermark\.html/);
-      await expect(page.frameLocator('#messagecontframe').locator('#triade-mark')).toHaveAttribute('src', new RegExp(`skins/${b.skin}/images/logo-small\\.svg`));
+      await expect(page.frameLocator('#messagecontframe').locator('#triade-mark')).toHaveAttribute('src', new RegExp(`skins/${b.skin}/images/${b.menuLogo}`));
       // Contraste da marca no app: "Criar email" no trilho, contador de não lidas
       // (fundo = primária) e, no modo escuro, o item ativo do menu.
       expect(await textContrast(page.locator('#taskmenu a.compose'))).toBeGreaterThanOrEqual(4.5);

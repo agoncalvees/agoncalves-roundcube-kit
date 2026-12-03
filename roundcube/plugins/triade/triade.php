@@ -105,6 +105,8 @@ class triade extends rcube_plugin
                 'features' => $this->features(),
                 'density' => $this->density(),
                 'row_actions' => $this->row_actions(),
+                // Anexos da resposta rápida: limites efetivos do servidor (ver upload_limits()).
+                'upload' => array_intersect_key($this->upload_limits(), array_flip(['file', 'total', 'count'])),
             ]);
             // Lido por includes/layout.html da skin para a classe do <body>.
             $this->rc->output->set_env('triade_density', $this->density());
@@ -311,7 +313,85 @@ class triade extends rcube_plugin
         return $quote . "\n\n" . $text . ($sig ? "\n\n" . $sig : ''); // padrão do Roundcube: abaixo
     }
 
-    /** Ação AJAX: envia a resposta rápida. */
+    /** Reserva para cabeçalhos e partes MIME da mensagem (os anexos são somados à parte). */
+    const MIME_RESERVE = 65536;
+
+    /**
+     * Limites de anexo da resposta rápida, lidos do ambiente (nada fixo no código):
+     * - file:    upload_max_filesize (PHP) - por arquivo;
+     * - post:    post_max_size (PHP) - tudo o que o formulário envia de uma vez;
+     * - message: max_message_size (Roundcube) - mensagem final, já codificada;
+     * - count:   max_file_uploads (PHP) - quantidade de arquivos por envio;
+     * - total:   soma dos arquivos (tamanho original) que cabe nos dois limites de
+     *            conjunto, descontando a reserva MIME e a expansão do base64 (+33%).
+     * Zero significa "sem limite".
+     */
+    private function upload_limits()
+    {
+        $file = (int) parse_bytes(ini_get('upload_max_filesize'));
+        $post = (int) parse_bytes(ini_get('post_max_size'));
+        $message = (int) parse_bytes($this->rc->config->get('max_message_size'));
+        $totals = array_filter([
+            $post ? $post - self::MIME_RESERVE : 0,
+            $message ? (int) floor(($message - self::MIME_RESERVE) / 1.33) : 0,
+        ], function ($v) { return $v > 0; });
+        return [
+            'file' => $file,
+            'post' => $post,
+            'message' => $message,
+            'count' => (int) ini_get('max_file_uploads'),
+            'total' => $totals ? (int) min($totals) : 0,
+        ];
+    }
+
+    /** Tamanho que um anexo ocupa na mensagem: base64 (+33%), exceto message/rfc822 (8bit). */
+    private static function encoded_size(array $file)
+    {
+        return $file['mimetype'] == 'message/rfc822' ? $file['size'] : (int) ceil($file['size'] * 1.33);
+    }
+
+    /**
+     * Arquivos enviados com a resposta rápida (_files[]), já validados por arquivo e
+     * por quantidade, no formato de anexo do Roundcube (path, name, size, mimetype).
+     * O limite da mensagem inteira é conferido depois, quando o corpo já existe.
+     */
+    private function uploaded_files(callable $fail, array $limits)
+    {
+        $files = [];
+        $up = $_FILES['_files'] ?? null;
+        if (!$up || !is_array($up['name'])) {
+            return $files;
+        }
+        foreach ($up['name'] as $i => $name) {
+            $err = (int) $up['error'][$i];
+            $name = trim(rcube_charset::clean(basename(str_replace('\\', '/', (string) $name))));
+            $name = $name !== '' ? $name : 'anexo';
+            if ($err === UPLOAD_ERR_NO_FILE) {
+                continue;
+            }
+            if ($err === UPLOAD_ERR_INI_SIZE || $err === UPLOAD_ERR_FORM_SIZE) {
+                $fail('triade.qr_file_too_big', ['name' => $name, 'size' => $this->rc->show_bytes($limits['file'])]);
+            }
+            $tmp = $up['tmp_name'][$i];
+            if ($err !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) {
+                $fail('fileuploaderror');
+            }
+            $files[] = [
+                'path' => $tmp,
+                'name' => $name,
+                'size' => (int) filesize($tmp),
+                'mimetype' => rcube_mime::file_content_type($tmp, $name, (string) $up['type'][$i]),
+            ];
+        }
+        // O PHP descarta, sem erro, os arquivos além de max_file_uploads.
+        $sent = (int) ($_POST['_files_count'] ?? count($files));
+        if ($limits['count'] && $sent > $limits['count']) {
+            $fail('triade.qr_too_many', ['n' => $limits['count']]);
+        }
+        return $files;
+    }
+
+    /** Ação AJAX: envia a resposta rápida (com anexos opcionais, em multipart). */
     public function quick_reply()
     {
         $rc = $this->rc;
@@ -324,6 +404,13 @@ class triade extends rcube_plugin
             exit;
         };
 
+        $limits = $this->upload_limits();
+
+        // Envio maior que post_max_size: o PHP descarta o POST inteiro (texto incluído).
+        if (empty($_POST) && !empty($_SERVER['CONTENT_LENGTH'])) {
+            $fail('triade.qr_too_big', ['size' => $rc->show_bytes($limits['total'])]);
+        }
+
         $uid = (string) rcube_utils::get_input_string('_uid', rcube_utils::INPUT_POST);
         $mbox = (string) rcube_utils::get_input_string('_mbox', rcube_utils::INPUT_POST, true);
         $text = (string) rcube_utils::get_input_string('_text', rcube_utils::INPUT_POST, true);
@@ -335,6 +422,8 @@ class triade extends rcube_plugin
         if (!preg_match('/^\d+$/', $uid) || $mbox === '' || trim($text) === '') {
             $fail('triade.qr_empty');
         }
+
+        $files = $this->uploaded_files($fail, $limits);
 
         $rc->storage->set_folder($mbox);
         $message = new rcube_message($uid, $mbox);
@@ -384,7 +473,27 @@ class triade extends rcube_plugin
         if (!$headers) {
             $fail($error[0] ?? 'sendingfailed', $error[1] ?? []);
         }
-        $mime = $sendmail->create_message($headers, $this->reply_body($message, $text, $ident), false, []);
+        $body = $this->reply_body($message, $text, $ident);
+        // Mensagem final (corpo com a citação + anexos codificados) dentro do max_message_size,
+        // a mesma conta que o Roundcube faz ao anexar pelo Escrever.
+        if ($limits['message'] && $files) {
+            $size = strlen($body) + self::MIME_RESERVE;
+            foreach ($files as $file) {
+                $size += self::encoded_size($file);
+            }
+            if ($size > $limits['message']) {
+                $room = max(0, (int) floor(($limits['message'] - strlen($body) - self::MIME_RESERVE) / 1.33));
+                $fail('triade.qr_too_big', ['size' => $rc->show_bytes($room)]);
+            }
+        }
+        $mime = $sendmail->create_message($headers, $body, false, $files);
+        // Anexos do mesmo jeito que o Escrever (program/actions/mail/send.php).
+        $folding = (int) $rc->config->get('mime_param_folding');
+        foreach ($files as $file) {
+            $mime->addAttachment($file['path'], $file['mimetype'], $file['name'], true,
+                $file['mimetype'] == 'message/rfc822' ? '8bit' : 'base64', 'attachment', null, '', '',
+                $folding ? 'quoted-printable' : null, $folding == 2 ? 'quoted-printable' : null, '', RCUBE_CHARSET);
+        }
         if (!$sendmail->deliver_message($mime)) { // também marca a original como respondida
             $fail($error[0] ?? 'sendingfailed', $error[1] ?? []);
         }

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { login, shot, contrast, textContrast, ensureLimitesContacts } from './helpers.js';
+import { login, shot, contrast, textContrast, ensureLimitesContacts, ensureLimitesIdentity } from './helpers.js';
 
 // Regressões encontradas com a conta de pior caso (lab/seed/seed.py --limites):
 // nomes longos, texto RTL, pastas em 5 níveis, 1.284 mensagens. Cada teste trava
@@ -152,6 +152,7 @@ test.describe('Contatos - pior caso', () => {
     await contact.hover();
     await expect(contact).toHaveAttribute('title', /^Benachrichtigungseinstellungen-.+-Produktivumgebung$/);
 
+    await ensureLimitesIdentity(page);
     await page.goto('/?_task=settings&_action=identities');
     const identity = page.locator('#identities-table td.mail', { hasText: 'Diretoria Jurídica' });
     await identity.hover();
