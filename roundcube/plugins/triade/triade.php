@@ -46,7 +46,7 @@ class triade extends rcube_plugin
     /** Recursos ligados para o cliente: padrão do plugin + meta.json da identidade. */
     private function features()
     {
-        $defaults = ['density' => true];
+        $defaults = ['density' => true, 'row_actions' => true];
         $client = $this->rc->config->get('triade_features');
         $out = $defaults;
         if (is_array($client)) {
@@ -57,6 +57,19 @@ class triade extends rcube_plugin
             }
         }
         return $out;
+    }
+
+    /** O usuário pode mudar esta preferência? (recurso ligado e chave não travada) */
+    private function can_choose($feature, $pref)
+    {
+        $locked = (array) $this->rc->config->get('dont_override', []);
+        return $this->features()[$feature] && !in_array($pref, $locked, true);
+    }
+
+    /** Há alguma opção para mostrar na seção "Aparência"? */
+    private function has_options()
+    {
+        return $this->can_choose('density', 'triade_density') || $this->can_choose('row_actions', 'triade_row_actions');
     }
 
     private function valid_density($value)
@@ -74,10 +87,10 @@ class triade extends rcube_plugin
         return $this->valid_density($this->rc->config->get('triade_density')) ?: $default;
     }
 
-    private function can_choose_density()
+    /** Ações rápidas na linha: ligadas pelo cliente e não desligadas pelo usuário. */
+    private function row_actions()
     {
-        $locked = (array) $this->rc->config->get('dont_override', []);
-        return $this->features()['density'] && !in_array('triade_density', $locked, true);
+        return $this->features()['row_actions'] && $this->rc->config->get('triade_row_actions', true) !== false;
     }
 
     public function startup($args)
@@ -86,6 +99,7 @@ class triade extends rcube_plugin
             $this->rc->output->set_env('triade', [
                 'features' => $this->features(),
                 'density' => $this->density(),
+                'row_actions' => $this->row_actions(),
             ]);
             // Lido por includes/layout.html da skin para a classe do <body>.
             $this->rc->output->set_env('triade_density', $this->density());
@@ -95,7 +109,7 @@ class triade extends rcube_plugin
 
     public function sections_list($args)
     {
-        if ($this->active() && $this->can_choose_density()) {
+        if ($this->active() && $this->has_options()) {
             $this->add_texts('localization/');
             $args['list']['triade'] = ['id' => 'triade', 'section' => $this->gettext('appearance')];
         }
@@ -104,36 +118,50 @@ class triade extends rcube_plugin
 
     public function prefs_list($args)
     {
-        if ($args['section'] != 'triade' || !$this->active() || !$this->can_choose_density()) {
+        if ($args['section'] != 'triade' || !$this->active()) {
             return $args;
         }
         $this->add_texts('localization/');
+        $options = [];
 
-        $select = new html_select(['name' => '_triade_density', 'id' => 'rcmfd_triade_density']);
-        foreach (self::DENSITIES as $value) {
-            $select->add($this->gettext('density_' . $value), $value);
+        if ($this->can_choose('density', 'triade_density')) {
+            $select = new html_select(['name' => '_triade_density', 'id' => 'rcmfd_triade_density']);
+            foreach (self::DENSITIES as $value) {
+                $select->add($this->gettext('density_' . $value), $value);
+            }
+            $options['triade_density'] = [
+                'title' => html::label('rcmfd_triade_density', rcube::Q($this->gettext('density'))),
+                'content' => $select->show($this->density()),
+            ];
         }
 
-        $args['blocks']['list'] = [
-            'name' => rcube::Q($this->gettext('messagelist')),
-            'options' => [
-                'triade_density' => [
-                    'title' => html::label('rcmfd_triade_density', rcube::Q($this->gettext('density'))),
-                    'content' => $select->show($this->density()),
-                ],
-            ],
-        ];
+        if ($this->can_choose('row_actions', 'triade_row_actions')) {
+            $check = new html_checkbox(['name' => '_triade_row_actions', 'id' => 'rcmfd_triade_row_actions', 'value' => 1]);
+            $options['triade_row_actions'] = [
+                'title' => html::label('rcmfd_triade_row_actions', rcube::Q($this->gettext('row_actions'))),
+                'content' => $check->show($this->row_actions() ? 1 : 0),
+            ];
+        }
+
+        if ($options) {
+            $args['blocks']['list'] = ['name' => rcube::Q($this->gettext('messagelist')), 'options' => $options];
+        }
         return $args;
     }
 
     public function prefs_save($args)
     {
-        if ($args['section'] != 'triade' || !$this->active() || !$this->can_choose_density()) {
+        if ($args['section'] != 'triade' || !$this->active()) {
             return $args;
         }
-        $value = $this->valid_density(rcube_utils::get_input_string('_triade_density', rcube_utils::INPUT_POST));
-        if ($value) {
-            $args['prefs']['triade_density'] = $value;
+        if ($this->can_choose('density', 'triade_density')) {
+            $value = $this->valid_density(rcube_utils::get_input_string('_triade_density', rcube_utils::INPUT_POST));
+            if ($value) {
+                $args['prefs']['triade_density'] = $value;
+            }
+        }
+        if ($this->can_choose('row_actions', 'triade_row_actions')) {
+            $args['prefs']['triade_row_actions'] = !empty($_POST['_triade_row_actions']);
         }
         return $args;
     }

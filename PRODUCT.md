@@ -38,8 +38,9 @@ por herança nativa do Roundcube: a marca do cliente fica em primeiro plano, nã
   contatos, configurações) devem continuar funcionando; o tema não remove
   funcionalidade.
 - Sem modificar o Elastic nem o core; somente herança de skin.
-- Precisa conviver com o plugin **xskin** da produção (requisito confirmado;
-  comportamento do xskin ainda não analisado).
+- A produção usa o plugin **xskin** (pago). Ele não será analisado nem trazido
+  para o laboratório; a convivência só será vista na implantação
+  (`docs/compatibilidade-plugins.md` resume as fontes públicas).
 - Desktop e celular.
 - Para não gerar chamados de suporte, preservar: a posição dos elementos
   (menu à esquerda, pastas, lista e leitura como no Elastic), os ícones e
@@ -47,8 +48,8 @@ por herança nativa do Roundcube: a marca do cliente fica em primeiro plano, nã
 
 ## Brand Commitments
 
-- Existem **manuais de marca oficiais** dos clientes, a serem fornecidos.
-  Até lá, logos e cores são placeholders; não inventar logotipos oficiais.
+- Existem **manuais de marca oficiais** dos clientes; os de GOBPB, TERN e
+  DANAUS entram só na implantação de cada um. Até lá, logos e cores são placeholders; não inventar logotipos oficiais.
 - O tema é de autoria de Arthur Gonçalves, feito para a TRIADE.
 
 ## Evidence on Hand

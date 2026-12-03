@@ -35,6 +35,10 @@ produção foi copiada ou consultada; o servidor de produção não foi acessado
 
 ## xskin (plugin de terceiros)
 
+> **Decidido (2026-12-02): o xskin não será analisado nem trazido para o lab
+> (plugin pago).** Esta seção fica como registro; a convivência só será vista na
+> implantação.
+
 Plugin comercial do Roundcube Plus. Não existe no laboratório e o código não é
 público, então **nada aqui foi testado**. A análise abaixo (2026-12-02) usa só as
 páginas públicas do fabricante (fontes no fim da seção); papa1 não foi acessado.

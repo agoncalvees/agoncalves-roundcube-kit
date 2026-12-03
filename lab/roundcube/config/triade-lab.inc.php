@@ -30,6 +30,10 @@ $config['drafts_mbox'] = 'Drafts';
 $config['sent_mbox'] = 'Sent';
 $config['junk_mbox'] = 'Junk';
 $config['trash_mbox'] = 'Trash';
+// Plugin archive: pasta de arquivo (usada pelo botão "Arquivar" e pelas ações
+// rápidas na linha da skin TRIADE). Sem esta chave o botão não aparece.
+$config['archive_mbox'] = 'Archive';
+$config['default_folders'] = ['INBOX', 'Drafts', 'Sent', 'Junk', 'Trash', 'Archive'];
 $config['skip_deleted'] = true;
 $config['flag_for_deletion'] = false;
 

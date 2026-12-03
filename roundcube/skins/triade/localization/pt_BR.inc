@@ -22,3 +22,12 @@ $labels['triade_filter_empty'] = 'Nenhuma mensagem com este filtro em $folder.';
 $labels['triade_contacts_empty'] = 'Nenhum contato em $folder.';
 $labels['triade_contacts_filter_empty'] = 'Nenhum contato encontrado com esta pesquisa.';
 $labels['triade_contacts_search_empty_all'] = 'Nenhum resultado para “$query” em todos os catálogos.';
+
+// Ações rápidas na linha (js/triade.js)
+$labels['triade_ra_group'] = 'Ações da mensagem';
+$labels['triade_ra_archive'] = 'Arquivar';
+$labels['triade_ra_read'] = 'Marcar como lida';
+$labels['triade_ra_unread'] = 'Marcar como não lida';
+$labels['triade_ra_flag'] = 'Sinalizar';
+$labels['triade_ra_unflag'] = 'Remover sinalização';
+$labels['triade_ra_delete'] = 'Excluir';

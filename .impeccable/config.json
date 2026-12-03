@@ -8,6 +8,11 @@
         "value": "roboto",
         "createdAt": "2026-12-02T14:55:47.596Z",
         "reason": "Claude: Roboto is the font bundled with the inherited Roundcube Elastic skin; user's brief forbids the definitive redesign in this foundation stage; the font token (@triade-font-family) is the documented place to change it later"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "icons",
+        "createdAt": "2026-12-03T02:50:06.785Z"
       }
     ]
   }

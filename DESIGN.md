@@ -197,6 +197,13 @@ Raio de 0.25rem herdado do Elastic na interface interna; 0.375rem (`@triade-radi
 ### Estado vazio "Discreto" (assinatura)
 Uma linha `p.triade-list-empty[role=status]` no topo da lista, com o nome da pasta, catálogo ou grupo em negrito e, na busca, "Limpar pesquisa". Substitui o texto centralizado do Elastic e o aviso flutuante. Vale para mensagens e contatos. O painel de leitura vazio mostra o símbolo da identidade apagado (`watermark.html`).
 
+### Ações rápidas na linha
+Arquivar, lida/não lida, sinalizar e excluir à direita da mensagem, só com mouse
+(`hover` + ponteiro fino) ou pelo teclado (Tab na linha em foco). Ícones de 2rem na
+cor secundária, hover na primária (Excluir: vermelho de perigo), fundo da linha
+com degradê sobre o fim do assunto. Agem só na linha, sem selecionar nem abrir.
+Escondem a bandeira de contorno do Elastic para não duplicar "Sinalizar".
+
 ### Avisos (toasts)
 Só para o que a tela ainda não diz. Busca sem resultado e "N contatos encontrados" não geram aviso, porque a lista e o rodapé já informam.
 

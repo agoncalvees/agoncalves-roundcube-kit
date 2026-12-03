@@ -1,0 +1,145 @@
+// Ações rápidas na linha da lista de mensagens (js/triade.js, plugin triade).
+// Aparecem à direita da linha ao passar o mouse ou com a linha em foco pelo
+// teclado, cobrindo só a data dessa linha. Sem mouse (toque) não aparecem: lá o
+// caminho será deslizar a linha. A regra segue o ponteiro, não a largura: o
+// Elastic põe html.touch até 1024px mesmo em notebook com mouse.
+// A barra de cima não muda.
+
+@triade-ra-size: 2rem;
+@triade-ra-fade: 1.25rem;
+
+.triade-row-actions {
+    display: none;
+}
+
+html.triade-row-actions-on #messagelist {
+    td.subject {
+        position: relative;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        tbody tr:hover .triade-row-actions {
+            display: flex;
+        }
+    }
+
+    // (não tr:focus-within: o Roundcube põe o foco na célula da linha em foco)
+    .triade-row-actions:focus-within,
+    tbody tr.triade-ra-armed .triade-row-actions,
+    &.focus.triade-kbd tbody tr.focused .triade-row-actions {
+        display: flex;
+    }
+
+    // O Elastic mostra uma bandeira de contorno ao passar o mouse; com o botão
+    // "Sinalizar" ao lado ela ficaria duplicada. A bandeira de quem já está
+    // sinalizada continua (é estado, não ação).
+    @media (hover: hover) and (pointer: fine) {
+        tbody tr:hover:not(.flagged) td.flags span.unflagged:before {
+            visibility: hidden;
+        }
+    }
+
+    .triade-row-actions {
+        --triade-ra-bg: @color-layout-list-background;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        align-items: center;
+        gap: .125rem;
+        padding: 0 .25rem 0 @triade-ra-fade;
+        // Esmaece o fim do assunto em vez de cortá-lo seco
+        background: linear-gradient(to right, transparent, var(--triade-ra-bg) @triade-ra-fade);
+    }
+
+    tr.selected .triade-row-actions {
+        --triade-ra-bg: @color-list-selected-background;
+    }
+}
+
+html.dark-mode.triade-row-actions-on #messagelist {
+    .triade-row-actions {
+        --triade-ra-bg: @color-dark-background;
+    }
+
+    tr.selected .triade-row-actions {
+        --triade-ra-bg: @color-dark-list-selected-background;
+    }
+}
+
+.triade-ra {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: @triade-ra-size;
+    height: @triade-ra-size;
+    padding: 0;
+    border: 0;
+    border-radius: .25rem;
+    background: transparent;
+    color: @color-list-secondary;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+
+    &:before {
+        font-family: 'Icons';
+        font-style: normal;
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    &:hover {
+        color: @color-main;
+        background-color: fade(@color-main, 10%);
+    }
+
+    &:focus-visible {
+        outline: 2px solid @color-main;
+        outline-offset: -2px;
+    }
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.triade-ra-archive:before { .font-icon-solid(@fa-var-archive); }
+.triade-ra-read:before { .font-icon-regular(@fa-var-envelope); }
+tr.unread .triade-ra-read:before { .font-icon-regular(@fa-var-envelope-open); }
+.triade-ra-flag:before { .font-icon-regular(@fa-var-flag); }
+tr.flagged .triade-ra-flag:before { .font-icon-solid(@fa-var-flag); }
+.triade-ra-delete:before { .font-icon-regular(@fa-var-trash-alt); }
+
+.triade-ra-delete:hover {
+    color: @color-btn-danger-background;
+    background-color: fade(@color-btn-danger-background, 10%);
+}
+
+html.dark-mode {
+    .triade-ra {
+        color: @color-dark-font;
+
+        &:hover,
+        &:focus-visible {
+            color: #fff;
+            background-color: fade(#fff, 12%);
+        }
+
+        &:focus-visible {
+            outline-color: #fff;
+        }
+    }
+
+    .triade-ra-delete:hover {
+        color: #ff9b98;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .triade-ra {
+        transition: none;
+    }
+}
