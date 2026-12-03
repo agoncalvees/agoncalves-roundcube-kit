@@ -142,7 +142,9 @@ destaque raro; o resto é neutro com a matiz da marca.
 ### Named Rules
 **The Measured Contrast Rule.** Toda cor nova de identidade precisa dar ≥4,5:1 para texto e ≥3:1 para borda/foco, nos dois modos. Se a cor da marca não atinge, a identidade define uma variante (`-on-dark`, `compose-on-rail`, `secondary-tint`) em vez de aceitar a falha.
 
-**The Error Stays Bright Rule.** `@color-error` do Elastic não muda: o "Sair" no trilho escuro precisa do vermelho claro. Os vermelhos sobre fundo claro usam `@color-list-flagged` e `@color-btn-danger-background`.
+**The Error Stays Bright Rule.** `@color-error` do Elastic não muda. O "Sair" no trilho tem o rótulo na cor dos outros botões do trilho (o vermelho não passava 4,5:1 nos trilhos das identidades) e só o ícone em coral claro (`@triade-color-logout-icon`, #ff9b98). Os vermelhos sobre fundo claro usam `@color-list-flagged` e `@color-btn-danger-background`.
+
+**The Secondary Text Rule.** Texto secundário (remetente/data/tamanho na linha selecionada, tamanho de anexo) usa `@triade-secondary-tint-selected` para manter 4,5:1 também sobre o fundo de seleção; no escuro, `@color-dark-font`. O `@color-dark-hint` do Elastic foi clareado para #a6b8bb pelo mesmo motivo. Medido pelo teste de acessibilidade (axe) em `tests/e2e/08-acessibilidade.spec.js`.
 
 ## Typography
 

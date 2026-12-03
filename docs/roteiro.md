@@ -141,8 +141,8 @@ calcula as variantes de contraste (`-on-dark`, `compose-on-rail`,
 
 | Item | Como | Tam. |
 |---|---|---|
-| Regressão visual por identidade | Capturas de referência aprovadas; o teste compara e aponta diferença | M |
-| Acessibilidade automática | axe-core nas telas principais dentro do Playwright, nas 4 identidades | P |
+| ~~Regressão visual por identidade~~ | Feito: `tests/e2e/09-regressao-visual.spec.js` compara login, caixa (claro/escuro), Escrever e Aparência nas 4 identidades; o que muda sozinho fica mascarado. Referências por sistema (gerar as do Windows com `--update-snapshots`) | M |
+| ~~Acessibilidade automática~~ | Feito: `tests/e2e/08-acessibilidade.spec.js` (axe, WCAG 2.1 AA) nas telas principais e nas 4 identidades, claro e escuro; exceções do Elastic/core listadas no próprio teste | P |
 | Atualização do Roundcube | Ao subir de versão, `templates/UPSTREAM.sha256` mostra quais overrides precisam ser revistos; roteiro escrito | P |
 | Contatos de pior caso por script | `seed.ps1 -Limites` também importa `limites-contatos.vcf` (hoje só os testes importam) | P |
 | Aprender com as sessões | `/learn-taste` ao fim de cada etapa grande, para as regras de design virarem padrão | P |
@@ -187,7 +187,7 @@ sem alarme falso.
 4. **Fase 2**: revisão mobile e deslizar (reaproveita as ações da Fase 1).
 5. **Fase 3**: itens P, um por vez, entre as features maiores.
 6. **Fase 4**: quando houver 2 ou 3 features desligáveis, juntar em configuração.
-7. **Fase 5**: regressão visual e axe já no começo da Fase 1 (em andamento, 2026-12-03).
+7. **Fase 5**: regressão visual e axe feitos em 2026-12-03; o resto da fase segue em paralelo.
 8. **Fase 6**: remetente externo, nome falsificado e link enganoso primeiro.
 
 ## Fora do escopo (por enquanto)

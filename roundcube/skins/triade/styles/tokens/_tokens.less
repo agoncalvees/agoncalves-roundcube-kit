@@ -43,6 +43,13 @@
 // Texto secundário (remetente, data, dicas) = texto clareado nesta proporção.
 // Elastic: 40%. Identidades cuja matiz clareia mais baixam o valor para manter ≥4,5:1.
 @triade-secondary-tint:        40%;
+// Texto secundário (remetente, data) na linha selecionada: o fundo da seleção
+// é tingido, então o cinza precisa ser mais escuro para manter 4,5:1.
+@triade-secondary-tint-selected: (@triade-secondary-tint - 15%);
+// "Sair" no trilho: rótulo branco como os outros itens e ícone em coral claro.
+// O vermelho do Elastic (@color-error) não dá 4,5:1 sobre trilhos verde, azul ou
+// marrom; o ícone precisa só de 3:1.
+@triade-color-logout-icon:     #ff9b98;
 
 // Superfícies
 @triade-color-wall:            @triade-color-primary-strong;

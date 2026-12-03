@@ -187,3 +187,54 @@ html.dark-mode {
         max-width: ~"max(400px, min(56rem, calc(100vw - 18rem)))" !important;
     }
 }
+
+// Remetente, data e tamanho na linha selecionada: contraste ≥4,5:1 sobre o fundo
+// tingido da seleção (claro e escuro).
+.messagelist tr.selected:not(.flagged) td.subject span.fromto,
+.messagelist tr.selected:not(.flagged) td.subject span.fromto a,
+.messagelist tr.selected:not(.flagged) td.subject span.date,
+.messagelist tr.selected:not(.flagged) td.subject span.size {
+    color: tint(@color-black, @triade-secondary-tint-selected);
+}
+
+html.dark-mode .messagelist tr.selected:not(.flagged) td.subject {
+    span.fromto,
+    span.fromto a,
+    span.date,
+    span.size {
+        color: @color-dark-font;
+    }
+}
+
+// Cabeçalho da leitura: o endereço do remetente é link; além da cor, ganha um
+// sublinhado leve para não depender só da cor (WCAG 1.4.1).
+#message-header .header a.rcmContactAddress,
+#message-header .header-headers a.rcmContactAddress {
+    text-decoration: underline;
+    text-decoration-color: fade(@color-main, 45%);
+    text-underline-offset: .15em;
+}
+
+// "Sair" no trilho: rótulo legível em qualquer cor de identidade; o ícone
+// continua avermelhado para sinalizar a ação. (Elastic usa @color-error com
+// !important; aqui a especificidade maior vence.)
+html #taskmenu a.logout {
+    color: @color-taskmenu-button !important;
+
+    &:before {
+        color: @triade-color-logout-icon;
+    }
+}
+
+// Nome e tamanho da imagem anexada (leitura): contraste ≥4,5:1 sobre o fundo
+// tingido do quadro, nos dois modos.
+p.image-attachment span,
+.attachmentslist li .attachment-size {
+    color: tint(@color-black, @triade-secondary-tint-selected);
+}
+
+html.dark-mode p.image-attachment span,
+html.dark-mode .attachmentslist li .attachment-size {
+    color: @color-dark-font;
+}
+

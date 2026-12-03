@@ -410,6 +410,41 @@
         document.documentElement.classList.add('triade-row-actions-on');
     }
 
+    // Acessibilidade: nomes que faltam no markup do Elastic, sem editar o Elastic.
+    // (Os papéis ARIA da barra e das listas ficam como estão: o Roundcube os usa
+    // para fechar menus e navegar; ver tests/e2e/08-acessibilidade.spec.js.)
+    function a11yNames() {
+        // Setas "Opções de responder a todos/encaminhar": o texto existe, mas escondido.
+        document.querySelectorAll('a.dropdown:not([aria-label])').forEach(function (a) {
+            var text = (a.textContent || '').trim() || a.title || label('options');
+            if (text) {
+                a.setAttribute('aria-label', text);
+            }
+        });
+        // Espaçador da barra: decorativo.
+        document.querySelectorAll('.toolbar li.spacer[role="menuitem"]').forEach(function (li) {
+            li.setAttribute('role', 'none');
+        });
+        // Escrever: campos de destinatário (o rótulo aponta para o textarea escondido)
+        // e corpo da mensagem (rótulo só para leitor de tela, mas oculto).
+        document.querySelectorAll('.recipient-input input:not([aria-label])').forEach(function (input) {
+            var row = input.closest('.form-group');
+            var lbl = row && row.querySelector('label');
+            if (lbl && lbl.textContent.trim()) {
+                input.setAttribute('aria-label', lbl.textContent.trim());
+            }
+        });
+        var body = document.getElementById('composebody');
+        var bodyLabel = document.querySelector('label[for="composebody"]');
+        if (body && bodyLabel && !body.getAttribute('aria-label')) {
+            body.setAttribute('aria-label', bodyLabel.textContent.trim());
+        }
+    }
+
+    if (rc && rc.env && rc.env.task !== 'login') {
+        rc.addEventListener('init', function () { window.setTimeout(a11yNames, 0); });
+    }
+
     if (rc && rc.env && rc.env.task === 'mail' && document.getElementById('messagelist')) {
         emptyState(document.getElementById('messagelist'), function () { return rc.message_list; },
             ['triade_list_empty', 'triade_filter_empty', 'triade_search_empty', 'triade_search_empty_all']);
