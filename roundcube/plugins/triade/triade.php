@@ -6,7 +6,10 @@
  * A skin cuida do visual; este plugin cuida do que precisa do servidor:
  * - preferências do usuário em Configurações > Preferências > Aparência;
  * - configuração por cliente (meta.json > config da identidade) exposta ao JS
- *   em rcmail.env.triade, com padrões seguros quando faltar.
+ *   em rcmail.env.triade, com padrões seguros quando faltar;
+ * - leitura "Folha": dados do remetente/destinatários para o cabeçalho
+ *   (rcmail.env.triade_msg) e a resposta rápida no fim da mensagem, enviada
+ *   pelo mesmo caminho do Roundcube (SMTP, cópia em Enviados, marca de respondida).
  *
  * Regras: não cria tabela no banco (usa as preferências do Roundcube), não faz
  * nada quando a skin ativa não é da família triade, e cada recurso pode ser
@@ -35,6 +38,8 @@ class triade extends rcube_plugin
         $this->add_hook('preferences_sections_list', [$this, 'sections_list']);
         $this->add_hook('preferences_list', [$this, 'prefs_list']);
         $this->add_hook('preferences_save', [$this, 'prefs_save']);
+        $this->add_hook('message_load', [$this, 'message_load']);
+        $this->register_action('plugin.triade-quick-reply', [$this, 'quick_reply']);
     }
 
     /** A skin ativa é triade ou uma identidade triade_<cliente>? */
@@ -46,7 +51,7 @@ class triade extends rcube_plugin
     /** Recursos ligados para o cliente: padrão do plugin + meta.json da identidade. */
     private function features()
     {
-        $defaults = ['density' => true, 'row_actions' => true];
+        $defaults = ['density' => true, 'row_actions' => true, 'quick_reply' => true];
         $client = $this->rc->config->get('triade_features');
         $out = $defaults;
         if (is_array($client)) {
@@ -164,5 +169,230 @@ class triade extends rcube_plugin
             $args['prefs']['triade_row_actions'] = !empty($_POST['_triade_row_actions']);
         }
         return $args;
+    }
+
+    // ------------------------------------------------------------------
+    // Leitura "Folha"
+    // ------------------------------------------------------------------
+
+    /** Endereços das identidades do usuário (minúsculos). */
+    private function my_addresses()
+    {
+        $out = [];
+        foreach ((array) $this->rc->user->list_emails() as $row) {
+            $out[] = strtolower($row['email']);
+        }
+        return $out;
+    }
+
+    /** Lista de endereços do cabeçalho como [['name'=>, 'email'=>, 'me'=>bool], ...]. */
+    private function people($value, $charset)
+    {
+        $mine = $this->my_addresses();
+        $out = [];
+        foreach ((array) rcube_mime::decode_address_list((string) $value, null, true, $charset) as $a) {
+            if (empty($a['mailto'])) {
+                continue;
+            }
+            $out[] = [
+                'name' => trim((string) ($a['name'] ?? '')),
+                'email' => $a['mailto'],
+                'me' => in_array(strtolower($a['mailto']), $mine, true),
+            ];
+        }
+        return $out;
+    }
+
+    /**
+     * Destinatários da resposta: [to => [...], cc => [...]] (strings "Nome <email>").
+     * Responder: Reply-To ou remetente. Todos: + Para e Cc. Os endereços do próprio
+     * usuário saem; se a mensagem é do próprio usuário (Enviados), responde ao Para.
+     */
+    private function reply_recipients($headers, $all)
+    {
+        $charset = $headers->charset;
+        $primary = $headers->get('mail-reply-to') ?: ($headers->replyto ?: $headers->from);
+        $seen = [];
+        $pick = function ($list) use (&$seen) {
+            $out = [];
+            foreach ($list as $p) {
+                $key = strtolower($p['email']);
+                if ($p['me'] || isset($seen[$key])) {
+                    continue;
+                }
+                $seen[$key] = true;
+                $out[] = format_email_recipient($p['email'], $p['name']);
+            }
+            return $out;
+        };
+
+        $to = $pick($this->people($primary, $charset));
+        if (!$to) {
+            $to = $pick($this->people($headers->to, $charset));
+        }
+        if (!$to) { // mensagem de si para si: responde a si mesmo, como o Roundcube
+            foreach ($this->people($primary, $charset) as $p) {
+                $to[] = format_email_recipient($p['email'], $p['name']);
+                $seen[strtolower($p['email'])] = true;
+            }
+        }
+        $cc = $all ? $pick(array_merge($this->people($headers->to, $charset), $this->people($headers->cc, $charset))) : [];
+
+        return ['to' => $to, 'cc' => $cc];
+    }
+
+    /** A resposta rápida vale para esta mensagem? */
+    private function quick_reply_allowed($mbox)
+    {
+        return $this->active() && $this->features()['quick_reply']
+            && $mbox !== (string) $this->rc->config->get('drafts_mbox');
+    }
+
+    /** Ao abrir uma mensagem: dados para o cabeçalho e para a resposta rápida. */
+    public function message_load($args)
+    {
+        $message = $args['object'] ?? null;
+        if (!$this->active() || empty($message->headers) || !in_array($this->rc->action, ['show', 'preview'], true)) {
+            return $args;
+        }
+        $h = $message->headers;
+        $from = $this->people($h->from, $h->charset);
+        $all = $this->reply_recipients($h, true);
+        $this->add_texts('localization/', true);
+        $this->rc->output->set_env('triade_msg', [
+            'from' => $from[0] ?? null,
+            'to' => $this->people($h->to, $h->charset),
+            'cc' => $this->people($h->cc, $h->charset),
+            'timestamp' => (int) $h->timestamp,
+            'quick_reply' => $this->quick_reply_allowed((string) $message->folder),
+            'reply_all' => count($all['to']) + count($all['cc']) > 1,
+        ]);
+        return $args;
+    }
+
+    /** Corpo em texto simples: texto do usuário, assinatura e citação conforme reply_mode. */
+    private function reply_body($message, $text, $ident)
+    {
+        $rc = $this->rc;
+        $text = rtrim(str_replace("\r\n", "\n", $text));
+
+        $sig = '';
+        if (in_array((int) $rc->config->get('show_sig', 1), [1, 3], true) && !empty($ident)) {
+            $raw = !empty($ident['html_signature']) && !empty($ident['signature'])
+                ? $rc->html2text($ident['signature'], ['width' => 0, 'links' => false])
+                : (string) ($ident['signature'] ?? '');
+            $raw = trim(str_replace("\r\n", "\n", $raw));
+            if ($raw !== '') {
+                $sig = ($rc->config->get('sig_separator', true) ? "-- \n" : '') . $raw;
+            }
+        }
+
+        $mode = (int) $rc->config->get('reply_mode', 0);
+        if ($mode === -1) {
+            return $text . ($sig ? "\n\n" . $sig : '');
+        }
+
+        $h = $message->headers;
+        $from = $this->people($h->from, $h->charset);
+        $sender = $from ? ($from[0]['name'] ?: $from[0]['email']) : '';
+        $intro = $rc->gettext(['name' => 'mailreplyintro', 'vars' => [
+            'date' => $rc->format_date($h->date, $rc->config->get('date_long')),
+            'sender' => $sender,
+        ]]);
+        $original = trim(str_replace("\r\n", "\n", (string) $message->first_text_part()));
+        $quoted = implode("\n", array_map(function ($line) {
+            return ($line !== '' && $line[0] === '>') ? '>' . $line : rtrim('> ' . $line);
+        }, explode("\n", $original)));
+        $quote = $intro . "\n" . $quoted;
+
+        if ($mode > 0) { // resposta acima da citação
+            return $text . ($sig ? "\n\n" . $sig : '') . "\n\n" . $quote;
+        }
+        return $quote . "\n\n" . $text . ($sig ? "\n\n" . $sig : ''); // padrão do Roundcube: abaixo
+    }
+
+    /** Ação AJAX: envia a resposta rápida. */
+    public function quick_reply()
+    {
+        $rc = $this->rc;
+        $out = $rc->output;
+        $this->add_texts('localization/');
+        $fail = function ($label, $vars = []) use ($out) {
+            $out->command('plugin.triade_qr_failed', []);
+            $out->show_message($label, 'error', $vars);
+            $out->send();
+            exit;
+        };
+
+        $uid = (string) rcube_utils::get_input_string('_uid', rcube_utils::INPUT_POST);
+        $mbox = (string) rcube_utils::get_input_string('_mbox', rcube_utils::INPUT_POST, true);
+        $text = (string) rcube_utils::get_input_string('_text', rcube_utils::INPUT_POST, true);
+        $all = !empty($_POST['_all']);
+
+        if (!$this->quick_reply_allowed($mbox)) {
+            $fail('triade.qr_unavailable');
+        }
+        if (!preg_match('/^\d+$/', $uid) || $mbox === '' || trim($text) === '') {
+            $fail('triade.qr_empty');
+        }
+
+        $rc->storage->set_folder($mbox);
+        $message = new rcube_message($uid, $mbox);
+        if (empty($message->headers)) {
+            $fail('messageopenerror');
+        }
+        $h = $message->headers;
+        $recipients = $this->reply_recipients($h, $all);
+        if (!$recipients['to']) {
+            $fail('norecipientwarning');
+        }
+        $ident = rcmail_sendmail::identity_select($message, null, rcmail_sendmail::MODE_REPLY);
+        if (empty($ident['identity_id'])) {
+            $fail('nofromaddress');
+        }
+
+        $subject = trim((string) $h->subject);
+        if (!preg_match('/^(re|aw|sv|antw|res)\s*:/i', $subject)) {
+            $subject = 'Re: ' . $subject;
+        }
+
+        // rcmail_sendmail lê os campos do POST, como no envio pelo Escrever.
+        foreach (['_cc', '_bcc', '_mdn', '_dsn', '_priority', '_store_target', '_replyto', '_followupto', '_charset'] as $k) {
+            unset($_POST[$k]);
+        }
+        $_POST['_to'] = implode(', ', $recipients['to']);
+        $_POST['_cc'] = implode(', ', $recipients['cc']);
+        $_POST['_subject'] = $subject;
+        $_POST['_from'] = $ident['identity_id'];
+
+        $error = null;
+        $sendmail = new rcmail_sendmail([
+            'mode' => rcmail_sendmail::MODE_REPLY,
+            'reply_uid' => $uid,
+            'mailbox' => $mbox,
+            'reply_msgid' => $h->messageID,
+            'references' => trim(trim((string) $h->references) . ' ' . $h->messageID),
+        ], [
+            'sendmail' => true,
+            'error_handler' => function ($label = 'sendingfailed', $type = 'error', $vars = []) use (&$error) {
+                $error = [$label, (array) $vars];
+                return false;
+            },
+        ]);
+
+        $headers = $sendmail->headers_input();
+        if (!$headers) {
+            $fail($error[0] ?? 'sendingfailed', $error[1] ?? []);
+        }
+        $mime = $sendmail->create_message($headers, $this->reply_body($message, $text, $ident), false, []);
+        if (!$sendmail->deliver_message($mime)) { // também marca a original como respondida
+            $fail($error[0] ?? 'sendingfailed', $error[1] ?? []);
+        }
+        if (!$sendmail->save_message($mime) && !$rc->config->get('no_save_sent_messages')) {
+            $out->show_message('errorsavingsent', 'warning');
+        }
+
+        $out->command('plugin.triade_qr_sent', ['uid' => $uid]);
+        $out->send();
     }
 }

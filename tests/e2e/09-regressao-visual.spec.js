@@ -3,7 +3,7 @@ import { login } from './helpers.js';
 
 // Regressão visual: compara telas com capturas de referência aprovadas
 // (tests/e2e/09-regressao-visual.spec.js-snapshots/). Cobre a "moldura" da marca
-// em cada identidade: login, trilho, pastas, barra, Escrever e Configurações.
+// em cada identidade: login, trilho, pastas, barra, leitura, Escrever e Configurações.
 // O que muda sozinho (datas, contadores, linhas da lista) fica mascarado.
 //
 // Mudou o visual de propósito? Confira as diferenças no relatório
@@ -12,7 +12,7 @@ import { login } from './helpers.js';
 // As referências dependem do sistema (sufixo -darwin, -win32, -linux): numa
 // máquina nova, gere as dela com o mesmo comando antes de usar o teste.
 
-test.describe.configure({ mode: 'serial', timeout: 240_000 });
+test.describe.configure({ mode: 'serial', timeout: 480_000 });
 test.use({ reducedMotion: 'reduce' });
 
 const SHOT = { maxDiffPixelRatio: 0.002, animations: 'disabled', caret: 'hide' };
@@ -56,6 +56,16 @@ test('telas internas por identidade', async ({ page }) => {
         await expect(page.locator('#messagelist tbody tr').first()).toBeVisible();
         await page.evaluate(() => document.fonts.ready);
         await expect(page).toHaveScreenshot(`caixa-${skin}-${scheme}.png`, { ...SHOT, mask: dynamicMail(page) });
+
+        // Leitura "Folha": a data relativa ("há 12 dias") muda sozinha.
+        await page.locator('#messagelist tbody tr', { hasText: 'Manual do usuário atualizado' }).first().locator('td.subject').click();
+        const f = page.frameLocator('#messagecontframe');
+        await expect(f.locator('.triade-sheet .triade-qr')).toBeVisible();
+        await expect(f.locator('.triade-att-prev').first()).toBeVisible();
+        await page.mouse.move(5, 5);
+        await expect(page).toHaveScreenshot(`leitura-${skin}-${scheme}.png`, {
+          ...SHOT, mask: [...dynamicMail(page), f.locator('time.triade-when')],
+        });
       }
       await page.emulateMedia({ colorScheme: 'light' });
 

@@ -30,3 +30,14 @@ $labels['triade_ra_unread'] = 'Mark as unread';
 $labels['triade_ra_flag'] = 'Flag';
 $labels['triade_ra_unflag'] = 'Remove flag';
 $labels['triade_ra_delete'] = 'Delete';
+
+// "Sheet" reading view (templates/message.html, js/triade.js)
+$labels['triade_more_options'] = 'More options';
+$labels['triade_sending_details'] = 'Sending details';
+$labels['triade_all_headers'] = 'All headers';
+$labels['triade_view_plain'] = 'View as plain text';
+$labels['triade_view_html'] = 'View as HTML';
+$labels['triade_att_one'] = '1 attachment';
+$labels['triade_att_many'] = '$n attachments';
+$labels['triade_att_view'] = 'View';
+$labels['triade_att_download'] = 'Download';

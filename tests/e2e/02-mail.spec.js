@@ -33,8 +33,12 @@ test.describe('Funcionalidades de e-mail (Roundcube real + GreenMail)', () => {
 
   test('conversa com respostas (Re:) presente na caixa', async ({ page }) => {
     await login(page, 'comercial');
-    await expect(page.locator('#messagelist tbody tr', { hasText: 'Re: Proposta comercial - Cliente Alfa' })).toBeVisible();
+    // Pesquisa: os testes de ações rápidas e resposta rápida criam mensagens nesta
+    // caixa e empurram as semeadas para as páginas seguintes.
+    await search(page, 'Proposta comercial');
+    await expect(page.locator('#messagelist tbody tr', { hasText: 'Re: Proposta comercial - Cliente Alfa' }).first()).toBeVisible();
     await openFolder(page, 'Sent');
+    await search(page, 'Proposta comercial');
     await expect(page.locator('#messagelist tbody tr', { hasText: 'Re: Proposta comercial - Cliente Alfa' }).first()).toBeVisible();
   });
 

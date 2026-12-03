@@ -1,0 +1,764 @@
+// Leitura "Folha" (templates/message.html + js/triade.js + plugin triade).
+// A mensagem é um cartão sobre fundo tingido: cabeçalho com avatar de iniciais,
+// texto com largura de leitura, anexos em miniatura e resposta rápida no fim.
+// Escolhida entre três protótipos em 2026-12-03 (ver DESIGN.md).
+// E-mails em HTML mantêm o visual de quem enviou; o cartão só os emoldura.
+
+@triade-sheet-pad-x:      1.625rem;
+@triade-sheet-radius:     .875rem;
+@triade-ink:              @color-black;
+@triade-ink-soft:         tint(@color-black, @triade-secondary-tint-selected);
+@triade-ink-faint:        tint(@color-black, @triade-secondary-tint);
+@triade-primary-tint:     mix(@triade-color-primary, #ffffff, 7%);
+@triade-att-prev-height:  5.75rem;
+@triade-ease-out:         cubic-bezier(.23, 1, .32, 1);
+
+.triade-reading {
+    background: @triade-n-50;
+    padding: 1.25rem 1.375rem 2rem;
+}
+
+.triade-sheet {
+    max-width: 60rem;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid @triade-n-100;
+    border-radius: @triade-sheet-radius;
+    box-shadow: 0 1px 2px fade(@triade-color-primary-strong, 5%), 0 4px 16px fade(@triade-color-primary-strong, 4%);
+}
+
+// ---------- cabeçalho ----------
+.triade-reading #message-header {
+    margin: 0;
+    padding: 1.375rem @triade-sheet-pad-x 1.125rem;
+    border-bottom: 1px solid @triade-n-100;
+
+    & > .subject {
+        margin: 0 0 1rem;
+        font-size: 1.25rem;
+        line-height: 1.3;
+        font-weight: 700;
+        color: @triade-ink;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+
+        a.extwin {
+            display: none; // está no menu "Mais opções"
+        }
+    }
+
+    & > .header {
+        align-items: flex-start;
+        gap: .75rem;
+
+        img.contactphoto {
+            width: 2.75rem;
+            height: 2.75rem;
+            margin: 0;
+            flex: none;
+        }
+    }
+
+    .header-content {
+        min-height: 0;
+        min-width: 0;
+        padding-top: .125rem;
+    }
+
+    // Os links do Elastic continuam no HTML para o ui.js; ficam no menu "Mais opções".
+    // Links que plugins acrescentam em "headerlinks" continuam visíveis.
+    .header-links {
+        margin: 0;
+
+        & > a.headers-details,
+        & > a.headers-summary,
+        & > a.headers-all,
+        & > a.plain,
+        & > a.html {
+            display: none;
+        }
+    }
+
+    .header-headers {
+        margin-top: .5rem;
+        font-size: .84375rem;
+
+        .header-title {
+            color: @triade-ink-soft;
+            font-weight: 600;
+        }
+    }
+}
+
+html.triade-reading-on .triade-reading #message-header .header-summary {
+    display: none;
+}
+
+.triade-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: @triade-primary-tint;
+    color: darken(@triade-color-primary, 6%); // ≥4,5:1 sobre o fundo nas identidades mais claras
+    font-weight: 700;
+    font-size: .9375rem;
+    letter-spacing: .02em;
+}
+
+.triade-summary {
+    line-height: 1.4;
+}
+
+.triade-from {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: .4rem;
+    font-size: .9375rem;
+
+    .triade-from-name,
+    #message-header & .adr a.rcmContactAddress {
+        font-weight: 700;
+        color: @triade-ink;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.triade-from-addr {
+    font-size: .8125rem;
+    color: @triade-ink-faint;
+    overflow-wrap: anywhere;
+}
+
+.triade-to {
+    font-size: .84375rem;
+    color: @triade-ink-soft;
+}
+
+.triade-recips-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: @triade-n-300;
+    text-underline-offset: .15em;
+    cursor: pointer;
+
+    &:hover {
+        color: @triade-ink;
+    }
+}
+
+.triade-msg-tools {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    margin-left: auto;
+    flex: none;
+}
+
+.triade-when {
+    font-size: .8125rem;
+    color: @triade-ink-soft;
+    white-space: nowrap;
+    margin-right: .125rem;
+}
+
+a.triade-msg-more {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border-radius: .5rem;
+    color: @triade-ink-soft;
+    text-decoration: none;
+    transition: background-color 150ms ease, transform 160ms @triade-ease-out;
+
+    &:before {
+        &:extend(.font-icon-class);
+        content: @fa-var-ellipsis-h;
+        margin: 0;
+        width: auto;
+        height: auto;
+        line-height: 1;
+    }
+
+    span.inner {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    &:active {
+        transform: scale(.95);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            background: @triade-n-100;
+            color: @triade-ink;
+        }
+    }
+}
+
+#triade-message-menu {
+    a.triade-mi-plain:before {
+        &:extend(.font-icon-class);
+        content: @fa-var-align-justify;
+    }
+
+    a.triade-mi-html:before {
+        &:extend(.font-icon-class);
+        content: @fa-var-image;
+    }
+}
+
+// ---------- texto ----------
+.triade-reading #message-content {
+    padding: 1.375rem @triade-sheet-pad-x .5rem;
+
+    .rightcol {
+        min-width: 0;
+        display: flow-root; // contém as imagens flutuantes do Elastic
+    }
+
+    .leftcol {
+        clear: both;
+    }
+}
+
+// As miniaturas dos anexos já mostram as imagens: sem a prévia grande repetida
+// no fim do texto (p.image-attachment do Elastic).
+html.triade-att-tiles .triade-reading p.image-attachment {
+    display: none;
+}
+
+// Texto simples: fonte da marca e largura de leitura (o Elastic usa monoespaçada 13px).
+.triade-reading .message-part {
+    div.pre {
+        max-width: 68ch;
+        font-family: @triade-font-family;
+        font-size: .96875rem;
+        line-height: 1.65;
+        color: @triade-n-700;
+        overflow-wrap: anywhere;
+    }
+
+    span.sig {
+        color: @triade-ink-faint;
+        font-size: .9em;
+    }
+}
+
+.triade-reading .message-htmlpart {
+    font-size: .9375rem;
+}
+
+// ---------- anexos ----------
+.triade-reading .leftcol.triade-att-on {
+    padding: .25rem @triade-sheet-pad-x 1.375rem;
+}
+
+.triade-att-head {
+    margin: .625rem 0;
+    font-size: .8125rem;
+    font-weight: 700;
+    color: @triade-ink-soft;
+}
+
+.triade-reading #message-content .leftcol.triade-att-on .attachmentslist {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: .75rem;
+    margin: 0;
+    background: none;
+    border: 0;
+
+    li.triade-att {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        line-height: 1.3;
+        white-space: normal;
+        border: 1px solid @triade-n-200;
+        border-radius: .625rem;
+        overflow: hidden;
+        background: #fff;
+
+        &:before {
+            display: none; // ícone do Elastic: a miniatura faz esse papel
+        }
+
+        a.filename {
+            display: flex;
+            flex-direction: column;
+            height: auto;
+            min-width: 0;
+            padding: .5rem 2.25rem .5rem .625rem;
+            line-height: 1.3;
+            color: @triade-ink;
+        }
+
+        .attachment-name {
+            display: block;
+            font-size: .8125rem;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .attachment-size {
+            font-size: .75rem;
+        }
+
+        a.dropdown {
+            position: absolute;
+            right: .25rem;
+            bottom: .375rem;
+            height: 1.75rem;
+            line-height: 1.75rem;
+        }
+    }
+}
+
+.triade-att-prev {
+    display: grid;
+    place-items: center;
+    height: @triade-att-prev-height;
+    background: @triade-n-50;
+    border-bottom: 1px solid @triade-n-100;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.triade-ftype {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 3rem;
+    border-radius: .375rem;
+    background: @triade-n-500;
+    color: #fff;
+    font-size: .6875rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+// Cores de tipo: texto branco ≥4,5:1 em todas.
+.triade-ftype-pdf      { background: #b3261e; }
+.triade-ftype-sheet    { background: #1d7a46; }
+.triade-ftype-doc      { background: #1f5fae; }
+.triade-ftype-slides   { background: #b4520f; }
+.triade-ftype-archive  { background: #6b4fa1; }
+.triade-ftype-calendar,
+.triade-ftype-contact,
+.triade-ftype-mail     { background: @triade-color-primary; }
+
+.triade-att-over {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: @triade-att-prev-height;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    background: fade(#fff, 86%);
+    opacity: 0;
+    transition: opacity 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    li.triade-att:hover .triade-att-over {
+        opacity: 1;
+    }
+}
+
+li.triade-att:focus-within .triade-att-over {
+    opacity: 1;
+}
+
+.triade-att-act {
+    height: 1.875rem;
+    padding: 0 .65rem;
+    border: 1px solid @triade-n-200;
+    border-radius: .4375rem;
+    background: #fff;
+    font: inherit;
+    font-size: .78125rem;
+    font-weight: 700;
+    color: @triade-n-700;
+    cursor: pointer;
+    transition: transform 160ms @triade-ease-out;
+
+    &:active {
+        transform: scale(.97);
+    }
+
+    &:focus-visible {
+        outline: 2px solid @triade-color-primary;
+        outline-offset: 2px;
+    }
+}
+
+// ---------- resposta rápida ----------
+.triade-qr {
+    padding: 1rem @triade-sheet-pad-x 1.25rem;
+    border-top: 1px solid @triade-n-100;
+
+    [hidden] {
+        display: none !important;
+    }
+}
+
+.triade-qr-row {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+
+    .btn {
+        flex: none;
+        white-space: nowrap;
+
+        &:before {
+            &:extend(.font-icon-class);
+            margin: 0 .4rem 0 0;
+            width: auto;
+            height: auto;
+            line-height: 1;
+            float: none;
+        }
+    }
+
+    // Botões discretos (contorno), como no protótipo: a ação principal é o campo.
+    .btn.btn-secondary {
+        background: #fff;
+        border: 1px solid @triade-n-200;
+        color: @triade-n-700;
+        font-weight: 600;
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: @triade-n-50;
+                border-color: @triade-n-300;
+            }
+        }
+    }
+
+    .triade-qr-all:before { content: @fa-var-reply-all; }
+    .triade-qr-fwd:before { content: @fa-var-share; }
+}
+
+.triade-qr-open {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    height: 2.5rem;
+    padding: 0 .9rem;
+    border: 1px solid @triade-n-200;
+    border-radius: .625rem;
+    background: @triade-n-50;
+    color: @triade-ink-soft;
+    font: inherit;
+    font-size: .875rem;
+    text-align: left;
+    cursor: text;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    transition: border-color 150ms ease, background-color 150ms ease;
+
+    &:before {
+        &:extend(.font-icon-class);
+        content: @fa-var-reply;
+        margin: 0;
+        width: auto;
+        height: auto;
+        line-height: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover {
+            border-color: @triade-n-300;
+            background: #fff;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid @triade-color-primary;
+        outline-offset: 2px;
+    }
+}
+
+.triade-qr-to {
+    margin-bottom: .5rem;
+    font-size: .8125rem;
+    color: @triade-ink-soft;
+}
+
+.triade-qr-full,
+.triade-qr-undo {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: @triade-color-primary;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+    cursor: pointer;
+}
+
+.triade-qr-undo {
+    font-weight: 700;
+}
+
+.triade-qr-box textarea {
+    display: block;
+    width: 100%;
+    min-height: 7rem;
+    resize: vertical;
+    padding: .7rem .85rem;
+    border: 1px solid @triade-color-primary;
+    border-radius: .625rem;
+    outline: 3px solid fade(@triade-color-primary, 12%);
+    font: inherit;
+    font-size: 16px; // em px: no celular o Elastic reduz o rem; abaixo de 16px a tela dá zoom ao focar
+    line-height: 1.55;
+    color: @triade-ink;
+    background: #fff;
+
+    &:disabled {
+        opacity: .7;
+    }
+}
+
+.triade-qr-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .625rem;
+}
+
+.triade-qr-buttons {
+    display: flex;
+    gap: .5rem;
+}
+
+.triade-qr-hint {
+    font-size: .78125rem;
+    color: @triade-ink-faint;
+
+    @media (pointer: coarse) {
+        visibility: hidden;
+    }
+}
+
+.triade-qr-status {
+    font-size: .875rem;
+    color: @triade-ink-soft;
+
+    &:not(:empty) {
+        margin-top: .625rem;
+    }
+
+    .triade-qr[data-state="sent"] & {
+        color: @color-message-success;
+        font-weight: 600;
+
+        &:before {
+            &:extend(.font-icon-class);
+            content: @fa-var-check;
+            float: none;
+            display: inline-block;
+            width: auto;
+            height: auto;
+            margin: 0 .4rem 0 0;
+            line-height: 1;
+        }
+    }
+}
+
+// ---------- celular: o cartão ocupa tudo ----------
+// (a media query vale para a largura do iframe da leitura, que no computador
+// já fica abaixo de 768px; por isso o corte é o de celular)
+@media (max-width: @screen-width-xs) {
+    .triade-reading {
+        padding: 0;
+    }
+
+    .triade-sheet {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .triade-reading #message-header,
+    .triade-reading #message-content,
+    .triade-reading .leftcol.triade-att-on,
+    .triade-qr {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .triade-when-rel,
+    .triade-qr-row .btn {
+        font-size: 0; // só o ícone
+    }
+
+    .triade-qr-row .btn:before {
+        font-size: 1rem;
+        margin: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a.triade-msg-more,
+    .triade-att-over,
+    .triade-att-act,
+    .triade-qr-open {
+        transition: none;
+    }
+}
+
+// ---------- modo escuro ----------
+html.dark-mode {
+    .triade-reading {
+        background: @color-dark-background;
+    }
+
+    .triade-sheet {
+        background: lighten(@color-dark-background, 4%);
+        border-color: @color-dark-border;
+        box-shadow: none;
+    }
+
+    .triade-reading #message-header,
+    .triade-qr,
+    .triade-att-prev {
+        border-color: @color-dark-list-border;
+    }
+
+    .triade-reading #message-header > .subject,
+    #message-header .triade-from .adr a.rcmContactAddress,
+    .triade-from-name {
+        color: @color-dark-font;
+    }
+
+    .triade-qr-row .btn.btn-secondary {
+        background: @color-dark-background;
+        border-color: @color-dark-border;
+        color: @color-dark-font;
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: @color-dark-list-selected-background;
+            }
+        }
+    }
+
+    .triade-from-addr,
+    .triade-to,
+    .triade-when,
+    .triade-att-head,
+    .triade-qr-to,
+    .triade-qr-hint,
+    .triade-qr-status,
+    .triade-reading .message-part span.sig {
+        color: @color-dark-hint;
+    }
+
+    .triade-avatar {
+        background: @color-dark-list-selected-background;
+        color: @triade-color-link-on-dark;
+    }
+
+    a.triade-msg-more {
+        color: @color-dark-hint;
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: @color-dark-list-selected-background;
+                color: @color-dark-font;
+            }
+        }
+    }
+
+    .triade-reading .message-part div.pre {
+        color: @color-dark-font;
+    }
+
+    .triade-reading #message-content .leftcol.triade-att-on .attachmentslist li.triade-att {
+        background: @color-dark-background;
+        border-color: @color-dark-border;
+
+        a.filename {
+            color: @color-dark-font;
+        }
+    }
+
+    .triade-att-prev {
+        background: darken(@color-dark-background, 3%);
+    }
+
+    .triade-att-over {
+        background: fade(@color-dark-background, 86%);
+    }
+
+    .triade-att-act {
+        background: lighten(@color-dark-background, 4%);
+        border-color: @color-dark-border;
+        color: @color-dark-font;
+    }
+
+    .triade-qr-open {
+        background: @color-dark-background;
+        border-color: @color-dark-border;
+        color: @color-dark-hint;
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background: @color-dark-input-background-focus;
+                border-color: @color-dark-input-border;
+            }
+        }
+    }
+
+    .triade-qr-box textarea {
+        background: @color-dark-input-background;
+        color: @color-dark-font;
+        border-color: @triade-color-primary-on-dark;
+        outline-color: fade(@triade-color-primary-on-dark, 25%);
+    }
+
+    .triade-qr-full,
+    .triade-qr-undo {
+        color: @triade-color-link-on-dark;
+    }
+
+    .triade-qr[data-state="sent"] .triade-qr-status {
+        color: #7fd08f;
+    }
+}

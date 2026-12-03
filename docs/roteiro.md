@@ -105,8 +105,8 @@ Hoje o produto ainda "vira Roundcube" em algumas telas.
 | **Impressão com marca** | `print.less` com logo e rodapé da identidade | Mensagem impressa sai com o logo do cliente | P |
 | **Tela "Sobre"** | Nome do produto, suporte e créditos (Elastic CC BY-SA, Roundcube GPL) | Licenças visíveis e marca do cliente na frente | P |
 | Assinatura padrão por identidade (opcional) | Modelo de assinatura sugerido por cliente | Depende de plugin | M |
-| **Cabeçalho da leitura** | Avatar, nome em destaque, endereço secundário, selo de externo (Fase 6) | Mesmas informações do Elastic, mais legíveis | M |
-| Leitura confortável (desktop) | Largura máxima de linha em texto puro, espaçamento no corpo | Texto puro não passa de ~80 caracteres por linha | P |
+| ~~**Cabeçalho da leitura**~~ | Feito na leitura "Folha" (2026-12-03): avatar, nome em destaque, endereço secundário, data relativa, menu ⋯, anexos em miniatura e resposta rápida. Falta o selo de externo (Fase 6) | Mesmas informações do Elastic, mais legíveis | M |
+| ~~Leitura confortável (desktop)~~ | Feito na "Folha": texto puro na fonte da marca, máx. 68ch | Texto puro não passa de ~80 caracteres por linha | P |
 | Telas de Configurações | Pior caso e estado vazio (identidades, respostas, pastas) | `/break-ui` sem quebras | M |
 | Carregamento | Esqueleto de linhas no lugar de "Carregando…", sem animação chamativa | `prefers-reduced-motion` respeitado | P |
 | Rolagem e foco | Barras de rolagem e anel de foco consistentes com a marca nos dois modos | Contraste ≥3:1 | P |

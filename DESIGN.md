@@ -206,6 +206,29 @@ cor secundária, hover na primária (Excluir: vermelho de perigo), fundo da linh
 com degradê sobre o fim do assunto. Agem só na linha, sem selecionar nem abrir.
 Escondem a bandeira de contorno do Elastic para não duplicar "Sinalizar".
 
+### Leitura "Folha"
+Escolhida em 2026-12-03 entre três protótipos (Sereno, Folha, Editorial). A mensagem
+é um cartão branco (raio .875rem, borda `@triade-n-100`, sombra leve tingida da
+marca) sobre o fundo `@triade-n-50`; no escuro, cartão um tom acima do fundo do
+Elastic, sem sombra. Ordem dentro do cartão: assunto (1,25rem, 700) → remetente
+(avatar com iniciais na primária sobre tinta 7%, nome em negrito, endereço
+discreto, "para você, … e mais N" que abre os cabeçalhos do Elastic, data curta
+"· há N dias" com a data completa no título) → texto → anexos → resposta rápida.
+- Detalhes, Cabeçalhos, Texto simples/HTML, Nova janela e Imprimir ficam no menu
+  "Mais opções" (⋯); os links do Elastic continuam no HTML, ocultos.
+- Texto simples usa a fonte da marca (não monoespaçada) com no máximo 68ch.
+  E-mail em HTML mantém o visual de quem enviou.
+- Anexos: miniaturas em grade (imagem real via `_thumb=1`; nos outros, selo do
+  tipo com cor por família: PDF vermelho, planilha verde, documento azul…), "Ver"
+  e "Baixar" ao passar o mouse ou focar. A prévia grande de imagem do Elastic no
+  fim do texto some (seria repetida).
+- Resposta rápida: campo "Responder a Fulano…", botões de contorno "Todos" e
+  "Encaminhar". Envio com 5 s para desfazer; Ctrl+Enter envia; o texto fica
+  guardado na sessão ao trocar de mensagem; "abrir editor completo" leva o texto
+  para o Escrever. Campo em 16px (o celular não dá zoom).
+- Até 480px o cartão ocupa a largura toda, sem borda nem raio. (O iframe da
+  leitura no computador já tem menos de 768px: não use esse corte aqui.)
+
 ### Avisos (toasts)
 Só para o que a tela ainda não diz. Busca sem resultado e "N contatos encontrados" não geram aviso, porque a lista e o rodapé já informam.
 

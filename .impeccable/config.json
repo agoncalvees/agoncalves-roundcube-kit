@@ -13,6 +13,12 @@
         "rule": "design-system-font",
         "value": "icons",
         "createdAt": "2026-12-03T02:50:06.785Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "@Triade-Font-Family",
+        "createdAt": "2026-12-03T03:44:13.000Z",
+        "reason": "Claude: @triade-font-family is the documented brand font token (Atkinson Hyperlegible Next, DESIGN.md typography); the detector reads the variable name as a font"
       }
     ]
   }

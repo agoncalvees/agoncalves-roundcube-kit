@@ -31,3 +31,14 @@ $labels['triade_ra_unread'] = 'Marcar como não lida';
 $labels['triade_ra_flag'] = 'Sinalizar';
 $labels['triade_ra_unflag'] = 'Remover sinalização';
 $labels['triade_ra_delete'] = 'Excluir';
+
+// Leitura "Folha" (templates/message.html, js/triade.js)
+$labels['triade_more_options'] = 'Mais opções';
+$labels['triade_sending_details'] = 'Detalhes do envio';
+$labels['triade_all_headers'] = 'Cabeçalhos completos';
+$labels['triade_view_plain'] = 'Ver em texto simples';
+$labels['triade_view_html'] = 'Ver em HTML';
+$labels['triade_att_one'] = '1 anexo';
+$labels['triade_att_many'] = '$n anexos';
+$labels['triade_att_view'] = 'Ver';
+$labels['triade_att_download'] = 'Baixar';
