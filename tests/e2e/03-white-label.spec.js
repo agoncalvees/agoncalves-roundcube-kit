@@ -11,7 +11,9 @@ async function setSkin(page, skin) {
     page.evaluate(() => window.rcmail.command('save')),
   ]);
   // Ao trocar a skin o Roundcube recarrega a página; aguarda esse reload terminar.
-  await page.waitForTimeout(1500);
+  // A troca de skin recarrega a página; só segue quando ela já voltou com a skin nova
+  // (senão a recarga atropela a próxima navegação e a tela fica nas preferências).
+  await page.waitForFunction((s) => window.rcmail && window.rcmail.env && window.rcmail.env.skin === s, skin, { timeout: 30_000 });
   await page.waitForLoadState('load');
 }
 

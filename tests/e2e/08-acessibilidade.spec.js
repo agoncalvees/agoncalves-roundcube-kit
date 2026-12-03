@@ -38,7 +38,9 @@ async function setSkin(page, skin) {
     page.waitForResponse((r) => r.request().method() === 'POST' && (r.request().postData() || '').includes('save-prefs')),
     page.evaluate(() => window.rcmail.command('save')),
   ]);
-  await page.waitForTimeout(1500);
+  // A troca de skin recarrega a página; só segue quando ela já voltou com a skin nova
+  // (senão a recarga atropela a próxima navegação e a tela fica nas preferências).
+  await page.waitForFunction((s) => window.rcmail && window.rcmail.env && window.rcmail.env.skin === s, skin, { timeout: 30_000 });
   await page.waitForLoadState('load');
 }
 
